@@ -20,6 +20,15 @@ async def test_real_returned_passages_and_questions_produce_a_complete_quiz(
         (Path(__file__).parent / "data/returned-passages.json").read_text()
     )
     responses = [*trace["responses"], completion(json.dumps(review()))]
+    # Preserve real research and Question content, adapting the historical
+    # generation envelope to the passage-selection protocol. Review is synthetic.
+    message = responses[1]["choices"][0]["message"]
+    generated = json.loads(message["content"])
+    for question in generated["questions"]:
+        question["citations"] = [
+            {"passage_id": citation["passage_id"]} for citation in question["citations"]
+        ]
+    message["content"] = json.dumps(generated)
     calls = []
 
     async def provider(request):

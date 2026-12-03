@@ -68,14 +68,14 @@ include a safe `validation_check` code without quotes, Questions or credentials.
    This does not imply the complete Source was inspected.
 3. A separate schema-constrained generation call creates five Questions. Pydantic
    validates exact count, four distinct choices A–D, a valid correct-answer ID,
-   explanations, unique Question wording/IDs, and genuine Source/passage/quote
-   references. Quote matching permits only whitespace runs to vary within one retained passage;
-   the public Citation is then replaced with the exact original substring. Words,
-   punctuation, case and excerpt boundaries must still match.
+   explanations and unique Question wording/IDs. Each Citation selects a passage ID
+   from an enum of the retained evidence. The server independently rejects unknown
+   IDs and attaches the corresponding Source and full passage verbatim; the model
+   cannot supply a quote or Source ID. Each passage remains continuous and bounded.
 4. A separate schema-constrained model review checks support, ambiguity,
    distinct learning points, easy English and Source suitability for all five
    Questions. Every check must pass. Model review remains fallible; deterministic
-   quote matching alone does not establish factual support.
+   attaching a genuine passage alone does not establish factual support.
 
 At most **three paid calls**, no automatic retries or repair, a **90-second
 application deadline**, **1 MB** response limit per call, and output-token limits
@@ -89,7 +89,9 @@ Actual prompts are constants in [backend/pipeline.py](backend/pipeline.py).
 The starting model is a configurable latency/cost candidate, not a quality
 benchmark winner. The actual live results and initial failed setting are in
 [the acceptance evidence](docs/evidence/issue-2.md). A false rejection caused by
-PDF line wrapping is documented in [the quote-validation fix](docs/evidence/quote-validation-fix.md).
+PDF line wrapping is documented in [the historical quote fix](docs/evidence/quote-validation-fix.md).
+The subsequent genuine paraphrase rejection and passage-selection repair are in
+[the CI and rejection follow-up](docs/evidence/ci-and-citation-selection.md).
 
 Python's [OpenAPI contract](docs/api.openapi.json) generates the frontend types:
 

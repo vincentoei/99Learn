@@ -182,7 +182,7 @@ async def test_invalid_candidates_are_withheld_without_repair(monkeypatch, fault
     assert "quiz" not in response.json()
     checks = {
         "bad_reference": "evidence_reference",
-        "fake_quote": "evidence_quote",
+        "fake_quote": "question_schema",
         "four_questions": "question_schema",
         "duplicate_question": "question_wording",
         "negative_review": "review_rejected",
@@ -372,13 +372,13 @@ async def test_quote_words_punctuation_and_word_boundaries_cannot_be_rewritten(
     response, calls = await generate_with_fixture(monkeypatch, mutate)
     assert response.status_code == 422
     assert response.json()["outcome"] == "invalid_candidate"
-    assert response.json()["validation_check"] == "evidence_quote"
+    assert response.json()["validation_check"] == "question_schema"
     assert "quiz" not in response.json()
     assert len(calls) == 2
 
 
 @pytest.mark.asyncio
-async def test_whitespace_alignment_cannot_shorten_a_quote_below_public_schema(
+async def test_provider_cannot_supply_a_padded_quote(
     monkeypatch,
 ):
     def mutate(body, result):
@@ -393,6 +393,6 @@ async def test_whitespace_alignment_cannot_shorten_a_quote_below_public_schema(
 
     response, calls = await generate_with_fixture(monkeypatch, mutate)
     assert response.status_code == 422
-    assert response.json()["validation_check"] == "evidence_quote"
+    assert response.json()["validation_check"] == "question_schema"
     assert "quiz" not in response.json()
     assert len(calls) == 2

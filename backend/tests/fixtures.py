@@ -74,9 +74,7 @@ def candidate(evidence):
                 "explanation": text,
                 "citations": [
                     {
-                        "source_id": sources[i]["id"],
                         "passage_id": sources[i]["passages"][0]["id"],
-                        "quote": text,
                     }
                 ],
             }

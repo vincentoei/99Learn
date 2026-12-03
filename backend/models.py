@@ -62,13 +62,12 @@ class Citation(Contract):
     quote: Annotated[str, Field(min_length=12, max_length=1600)]
 
 
-class Question(Contract):
+class QuestionContent(Contract):
     id: str
     text: Text
     choices: Annotated[list[Choice], Field(min_length=4, max_length=4)]
     correct_choice_id: Literal["A", "B", "C", "D"]
     explanation: Text
-    citations: Annotated[list[Citation], Field(min_length=1, max_length=3)]
 
     @field_validator("choices")
     @classmethod
@@ -80,6 +79,22 @@ class Question(Contract):
                 "Four distinct choices with unique identifiers are required"
             )
         return choices
+
+
+class Question(QuestionContent):
+    citations: Annotated[list[Citation], Field(min_length=1, max_length=3)]
+
+
+class PassageSelection(Contract):
+    passage_id: str
+
+
+class GeneratedQuestion(QuestionContent):
+    citations: Annotated[list[PassageSelection], Field(min_length=1, max_length=3)]
+
+
+class GeneratedCandidate(Contract):
+    questions: Annotated[list[GeneratedQuestion], Field(min_length=5, max_length=5)]
 
 
 class Candidate(Contract):

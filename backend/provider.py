@@ -36,7 +36,7 @@ class OpenRouter:
         system: str,
         content: str,
         max_tokens: int,
-        schema: type[BaseModel] | None = None,
+        schema: type[BaseModel] | dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "model": self.model,
@@ -54,7 +54,9 @@ class OpenRouter:
                 "json_schema": {
                     "name": "candidate" if stage == "generation" else "review",
                     "strict": True,
-                    "schema": schema.model_json_schema(),
+                    "schema": schema
+                    if isinstance(schema, dict)
+                    else schema.model_json_schema(),
                 },
             }
         else:

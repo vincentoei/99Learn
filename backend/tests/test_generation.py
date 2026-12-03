@@ -375,3 +375,24 @@ async def test_quote_words_punctuation_and_word_boundaries_cannot_be_rewritten(
     assert response.json()["validation_check"] == "evidence_quote"
     assert "quiz" not in response.json()
     assert len(calls) == 2
+
+
+@pytest.mark.asyncio
+async def test_whitespace_alignment_cannot_shorten_a_quote_below_public_schema(
+    monkeypatch,
+):
+    def mutate(body, result):
+        if (
+            "plugins" not in body
+            and body["response_format"]["json_schema"]["name"] == "candidate"
+        ):
+            message = result["choices"][0]["message"]
+            data = json.loads(message["content"])
+            data["questions"][0]["citations"][0]["quote"] = "sales             use"
+            message["content"] = json.dumps(data)
+
+    response, calls = await generate_with_fixture(monkeypatch, mutate)
+    assert response.status_code == 422
+    assert response.json()["validation_check"] == "evidence_quote"
+    assert "quiz" not in response.json()
+    assert len(calls) == 2

@@ -9,6 +9,7 @@ from pydantic import HttpUrl, ValidationError
 
 from models import (
     Candidate,
+    Citation,
     Metadata,
     Passage,
     Quiz,
@@ -162,7 +163,12 @@ async def generate_quiz(provider: OpenRouter, started: float, deadline: float) -
             matched = verbatim_quote(citation.quote, text)
             if matched is None:
                 raise invalid_candidate("evidence_quote")
-            citation.quote = matched
+            try:
+                citation.quote = Citation.model_validate(
+                    {**citation.model_dump(), "quote": matched}
+                ).quote
+            except ValidationError as exc:
+                raise invalid_candidate("evidence_quote") from exc
     reviewed = await provider.complete(
         "review",
         REVIEW_PROMPT,

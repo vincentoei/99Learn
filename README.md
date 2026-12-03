@@ -137,6 +137,24 @@ attempt and never treated as a successful Quiz.
 Do not confuse fixture passes, model judgments, or agent inspection with human
 review. No human quality review has been performed or claimed in this slice.
 
+## CI
+
+[GitHub Actions CI](.github/workflows/ci.yml) runs on pull requests to `main`,
+pushes to `main`, and manual dispatch:
+
+- **API:** locked Python installation, public API/provider-boundary tests,
+  strict Python typechecking and Ruff.
+- **Frontend:** locked npm installation, independent Score tests, TypeScript
+  checking and a production Next.js build.
+- **Browser and contract:** regenerates the shared OpenAPI/TypeScript contract
+  and rejects drift, then runs Chromium against the local Next.js/FastAPI flow
+  with a fixture provider. Screenshots and failure traces are retained for seven days.
+
+CI uses the pinned Node/Python/uv versions and immutable action revisions. It
+needs no OpenRouter, shared-demo-code or Vercel secrets and makes no paid provider
+requests. Live-provider probes remain explicit manual commands; a green fixture
+run does not establish provider availability or Question quality.
+
 ## Vercel deployment
 
 Two projects from this repository:

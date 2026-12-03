@@ -18,6 +18,13 @@ type Session = {
 };
 const STORAGE_KEY = "99learn-session-v1";
 
+function hasSelectedChoice(
+  question: Quiz["questions"][number],
+  answers: Answers,
+) {
+  return question.choices.some((choice) => choice.id === answers[question.id]);
+}
+
 export default function Page() {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
@@ -44,7 +51,7 @@ export default function Page() {
           typeof saved.submitted === "boolean" &&
           (!saved.submitted ||
             saved.quiz.questions.every((q) =>
-              q.choices.some((c) => c.id === saved.answers[q.id]),
+              hasSelectedChoice(q, saved.answers),
             ))
         ) {
           setSession(saved);
@@ -118,7 +125,7 @@ export default function Page() {
 
   const answered = session
     ? session.quiz.questions.filter((q) =>
-        q.choices.some((c) => c.id === session.answers[q.id]),
+        hasSelectedChoice(q, session.answers),
       ).length
     : 0;
   const question = session?.quiz.questions[session.index];
@@ -306,9 +313,11 @@ export default function Page() {
               {session.quiz.questions.map((q, index) => (
                 <button
                   key={q.id}
-                  aria-label={`Question ${index + 1}, ${session.answers[q.id] ? "answered" : "unanswered"}`}
+                  aria-label={`Question ${index + 1}, ${hasSelectedChoice(q, session.answers) ? "answered" : "unanswered"}`}
                   aria-current={session.index === index ? "step" : undefined}
-                  className={session.answers[q.id] ? "answered" : ""}
+                  className={
+                    hasSelectedChoice(q, session.answers) ? "answered" : ""
+                  }
                   onClick={() => setSession({ ...session, index })}
                 >
                   {index + 1}

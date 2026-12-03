@@ -90,3 +90,10 @@ Secret check: exact configured key/code values and provider-key patterns were
 absent from staged public files and all 21 production client assets. `.env` and
 `challenge2.md` were excluded from staging. Existing untracked domain docs remain
 untouched.
+
+[Two-axis code review](code-review.md) found no substantive standards or spec
+violations. Two optional consistency improvements were applied: a shared answered
+Question predicate and a shared typed failure outcome. The 36 API tests, four
+Score tests, four browser tests (latest run 6.6s), both typechecks and contract
+regeneration passed after those changes. Provider prompts/settings and evidence
+gates did not change, so no additional paid request was made for the refactors.

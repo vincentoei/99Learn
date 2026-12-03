@@ -5,13 +5,13 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
-from models import CallRecord
+from models import CallRecord, FailureOutcome
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 
 
 class PipelineFailure(Exception):
-    def __init__(self, outcome: str, message: str, status: int = 502):
+    def __init__(self, outcome: FailureOutcome, message: str, status: int = 502):
         self.outcome, self.message, self.status = outcome, message, status
 
 

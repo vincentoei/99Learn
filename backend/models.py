@@ -7,6 +7,13 @@ DEFAULT_TOPIC: Final = (
     "Property valuation fundamentals: comparable sales, location and condition"
 )
 Text = Annotated[str, Field(min_length=1, max_length=1600)]
+FailureOutcome = Literal[
+    "access_denied",
+    "evidence_shortfall",
+    "provider_failure",
+    "timeout",
+    "invalid_candidate",
+]
 
 
 class Contract(BaseModel):
@@ -119,12 +126,6 @@ class GenerationSuccess(Contract):
 
 
 class GenerationFailure(Contract):
-    outcome: Literal[
-        "access_denied",
-        "evidence_shortfall",
-        "provider_failure",
-        "timeout",
-        "invalid_candidate",
-    ]
+    outcome: FailureOutcome
     message: str
     metadata: Metadata | None = None

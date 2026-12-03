@@ -1,11 +1,11 @@
 // One paid browser request through the deployed Next.js -> FastAPI pipeline.
-// Run: PLAYWRIGHT_BROWSERS_PATH=... node scripts/hosted_browser_smoke.mjs <frontend-origin>
+// Run: node scripts/hosted_browser_smoke.mjs <frontend-origin> [output-json]
 // Uses the local ignored .env code. Never prints credentials or request headers.
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(resolve(root, "frontend/package.json"));
@@ -22,6 +22,14 @@ const settings = Object.fromEntries(
 const code = settings.DEMO_ACCESS_CODE;
 assert(code, "Set DEMO_ACCESS_CODE in the ignored root .env first.");
 const origin = new URL(process.argv[2]).origin;
+const destination = resolve(
+  root,
+  process.argv[3] ?? "docs/evidence/hosted-browser.json",
+);
+const screenshotPrefix = process.argv[3]
+  ? basename(destination, ".json")
+  : "hosted";
+mkdirSync(dirname(destination), { recursive: true });
 const result = {
   kind: "real_hosted_browser_attempt",
   attempted_at: new Date().toISOString(),
@@ -132,7 +140,10 @@ try {
     0,
   );
   await page.screenshot({
-    path: resolve(root, "docs/evidence/screenshots/hosted-quiz-mobile.png"),
+    path: resolve(
+      root,
+      `docs/evidence/screenshots/${screenshotPrefix}-quiz-mobile.png`,
+    ),
     fullPage: true,
   });
   await page.getByRole("button", { name: "Submit Quiz", exact: true }).click();
@@ -169,7 +180,10 @@ try {
     ).includes(code),
   );
   await page.screenshot({
-    path: resolve(root, "docs/evidence/screenshots/hosted-result-mobile.png"),
+    path: resolve(
+      root,
+      `docs/evidence/screenshots/${screenshotPrefix}-result-mobile.png`,
+    ),
     fullPage: true,
   });
   result.checks.push(
@@ -193,10 +207,7 @@ try {
     if (settings[name])
       serialized = serialized.replaceAll(settings[name], "[REDACTED]");
   }
-  writeFileSync(
-    resolve(root, "docs/evidence/hosted-browser.json"),
-    serialized + "\n",
-  );
+  writeFileSync(destination, serialized + "\n");
   console.log(
     JSON.stringify({
       outcome: result.outcome,

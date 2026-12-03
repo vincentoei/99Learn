@@ -14,6 +14,15 @@ FailureOutcome = Literal[
     "timeout",
     "invalid_candidate",
 ]
+ValidationCheck = Literal[
+    "question_schema",
+    "question_identifiers",
+    "question_wording",
+    "evidence_reference",
+    "evidence_quote",
+    "review_schema",
+    "review_rejected",
+]
 
 
 class Contract(BaseModel):
@@ -129,3 +138,4 @@ class GenerationFailure(Contract):
     outcome: FailureOutcome
     message: str
     metadata: Metadata | None = None
+    validation_check: ValidationCheck | None = None

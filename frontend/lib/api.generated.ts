@@ -101,6 +101,18 @@ export interface components {
       /** Message */
       message: string;
       metadata?: components["schemas"]["Metadata"] | null;
+      /** Validation Check */
+      validation_check?:
+        | (
+            | "question_schema"
+            | "question_identifiers"
+            | "question_wording"
+            | "evidence_reference"
+            | "evidence_quote"
+            | "review_schema"
+            | "review_rejected"
+          )
+        | null;
     };
     /** GenerationRequest */
     GenerationRequest: {

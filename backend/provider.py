@@ -5,14 +5,22 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
-from models import CallRecord, FailureOutcome
+from models import CallRecord, FailureOutcome, ValidationCheck
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 
 
 class PipelineFailure(Exception):
-    def __init__(self, outcome: FailureOutcome, message: str, status: int = 502):
+    def __init__(
+        self,
+        outcome: FailureOutcome,
+        message: str,
+        status: int = 502,
+        *,
+        validation_check: ValidationCheck | None = None,
+    ):
         self.outcome, self.message, self.status = outcome, message, status
+        self.validation_check = validation_check
 
 
 class OpenRouter:

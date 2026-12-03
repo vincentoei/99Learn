@@ -180,6 +180,16 @@ async def test_invalid_candidates_are_withheld_without_repair(monkeypatch, fault
     assert response.status_code in (422, 502)
     assert response.json()["outcome"] in ("invalid_candidate", "provider_failure")
     assert "quiz" not in response.json()
+    checks = {
+        "bad_reference": "evidence_reference",
+        "fake_quote": "evidence_quote",
+        "four_questions": "question_schema",
+        "duplicate_question": "question_wording",
+        "negative_review": "review_rejected",
+        "coerced_review": "review_schema",
+    }
+    if fault in checks:
+        assert response.json()["validation_check"] == checks[fault]
     assert len(calls) <= 3
 
 
@@ -314,3 +324,54 @@ async def test_malformed_provider_response_returns_failure_without_a_quiz(
     assert response.json()["outcome"] == "provider_failure"
     assert "quiz" not in response.json()
     assert len(calls) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("separator", ["\n", "\r\n", "\t", "\u00a0"])
+async def test_quote_line_wrapping_preserves_the_original_evidence(
+    monkeypatch, separator
+):
+    def mutate(body, result):
+        if "plugins" in body:
+            citation = result["choices"][0]["message"]["annotations"][0]["url_citation"]
+            citation["content"] = citation["content"].replace(
+                "sold similar", f"sold{separator}similar"
+            )
+
+    response, _ = await generate_with_fixture(monkeypatch, mutate)
+    assert response.status_code == 200, response.json().get("message")
+    quiz = response.json()["quiz"]
+    text = quiz["sources"][0]["passages"][0]["text"]
+    quote = quiz["questions"][0]["citations"][0]["quote"]
+    assert f"sold{separator}similar" in text
+    assert quote == text
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "Comparable sales use old similar properties to estimate value.",
+        "Comparable sales use recently sold similar properties to estimate value!",
+        "Comparable sales use recently soldsimilar properties to estimate value.",
+    ],
+)
+async def test_quote_words_punctuation_and_word_boundaries_cannot_be_rewritten(
+    monkeypatch, quote
+):
+    def mutate(body, result):
+        if (
+            "plugins" not in body
+            and body["response_format"]["json_schema"]["name"] == "candidate"
+        ):
+            message = result["choices"][0]["message"]
+            data = json.loads(message["content"])
+            data["questions"][0]["citations"][0]["quote"] = quote
+            message["content"] = json.dumps(data)
+
+    response, calls = await generate_with_fixture(monkeypatch, mutate)
+    assert response.status_code == 422
+    assert response.json()["outcome"] == "invalid_candidate"
+    assert response.json()["validation_check"] == "evidence_quote"
+    assert "quiz" not in response.json()
+    assert len(calls) == 2

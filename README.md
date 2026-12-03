@@ -54,7 +54,8 @@ fixed Topic, five Questions and easy Difficulty. Missing or invalid codes are
 rejected in FastAPI before any provider request. Other Topic/count/Difficulty
 values are rejected in this slice. Responses distinguish `success`,
 `access_denied`, `evidence_shortfall`, `invalid_candidate`, `provider_failure`
-and `timeout`; failures never include a candidate Quiz.
+and `timeout`; failures never include a candidate Quiz. Validation rejections
+include a safe `validation_check` code without quotes, Questions or credentials.
 
 1. One research call uses the OpenRouter web plugin with **explicit Exa** and
    at most five results. Only returned `url_citation.content` is evidence;
@@ -68,7 +69,9 @@ and `timeout`; failures never include a candidate Quiz.
 3. A separate schema-constrained generation call creates five Questions. Pydantic
    validates exact count, four distinct choices A–D, a valid correct-answer ID,
    explanations, unique Question wording/IDs, and genuine Source/passage/quote
-   references. A quote must be an exact substring of one retained passage.
+   references. Quote matching permits only whitespace runs to vary within one retained passage;
+   the public Citation is then replaced with the exact original substring. Words,
+   punctuation, case and excerpt boundaries must still match.
 4. A separate schema-constrained model review checks support, ambiguity,
    distinct learning points, easy English and Source suitability for all five
    Questions. Every check must pass. Model review remains fallible; deterministic
@@ -85,7 +88,8 @@ without prompts, credentials or arbitrary provider error bodies.
 Actual prompts are constants in [backend/pipeline.py](backend/pipeline.py).
 The starting model is a configurable latency/cost candidate, not a quality
 benchmark winner. The actual live results and initial failed setting are in
-[the acceptance evidence](docs/evidence/issue-2.md).
+[the acceptance evidence](docs/evidence/issue-2.md). A false rejection caused by
+PDF line wrapping is documented in [the quote-validation fix](docs/evidence/quote-validation-fix.md).
 
 Python's [OpenAPI contract](docs/api.openapi.json) generates the frontend types:
 

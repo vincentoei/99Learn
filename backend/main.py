@@ -105,6 +105,7 @@ def create_app(
                 content={
                     "outcome": failure.outcome,
                     "message": failure.message,
+                    "validation_check": failure.validation_check,
                     "metadata": metadata(
                         provider, started, min(deadline_seconds, 90)
                     ).model_dump(mode="json"),

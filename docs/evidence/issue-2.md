@@ -12,11 +12,11 @@ Started from fetched, fast-forwarded `main` at `71766ed`, branch
 | 2 | Request the default five-Question easy Quiz; truthful loading/actionable failure | `frontend/app/page.tsx` requests `{}` from the public API. `test_default_quiz_retains_evidence_and_requires_positive_review` and the generated-Quiz browser journey pass. Browser checks cover elapsed loading, a provider failure and invalid access code with inputs retained. Only the representative valuation Topic is supported in this ticket. |
 | 3 | Server checks access code before paid work; secrets stay server-side | FastAPI dependency validates with constant-time comparison. Tests cover missing, invalid and missing configured code; provider boundary asserts zero requests. Root `.env` is ignored; code is not stored in sessionStorage, API records or frontend configuration. Exact configured secret values are checked against public artifacts and the production client output before commit. |
 | 4 | Configurable model; one explicitly Exa research call; real excerpts and honest metadata | Final [real run](live-probe.json): `openai/gpt-5.4-mini`, OpenAI provider, five Sources, 18 separate passages. Research plugin pins `engine: exa`, `max_results: 5`. Only `url_citation.content` is retained; model prose is ignored. Content-derived IDs, Source URLs/titles and UTC retrieval timestamps are retained. All live Publication dates are unknown. Missing excerpts return shortfall; fixtures verify date retention and future/invalid dates stay unknown. |
-| 5 | Structured generation and independent positive review; invalid candidates withheld | Strict Pydantic/OpenRouter schemas enforce five Questions, four distinct A–D choices, valid answer IDs, explanations and citations. API checks references, exact continuous quotes, unique IDs and wording. Five individual review decisions plus approval must all pass. Fixtures cover fabricated quotes, bad references, duplicate choices/Questions, invalid answer IDs, four-Question output, rejected/missing/failed/coerced review, refusal and incomplete output. Final live run passed all checks. One earlier live candidate was withheld; its output was not exposed to the Learner. Semantic support and source suitability remain fallible model judgments. |
+| 5 | Structured generation and independent positive review; invalid candidates withheld | Strict Pydantic/OpenRouter schemas enforce five Questions, four distinct A–D choices, valid answer IDs, explanations and citations. API checks references, verbatim returned quotes after whitespace-only alignment within one continuous passage, unique IDs and wording. Five individual review decisions plus approval must all pass. Fixtures cover fabricated quotes, bad references, duplicate choices/Questions, invalid answer IDs, four-Question output, rejected/missing/failed/coerced review, refusal and incomplete output. Final live run passed all checks. One earlier live candidate was withheld; its output was not exposed to the Learner. Semantic support and source suitability remain fallible model judgments. |
 | 6 | One Question; preserved navigation; progress; no incomplete submit; correctness hidden | The generated-Quiz browser test traverses Next.js → FastAPI → fixture OpenRouter, checks disabled incomplete submission, keyboard selection, backward navigation, progress and preserved answers after reload. It asserts no correct-answer or evidence UI before submission. The browser intentionally receives the answer key for self-study. |
 | 7 | TypeScript equal-weight Score and complete evidence-bearing Results; session only | Four Score tests use literal expectations: 5/5=100%, 0/5=0%, 3/5=60%, incomplete throws. No timing input exists. Browser checks the 3/5 Result, all selections/correct answers, explanations, expanded passage, Source link, unknown Publication date, separate retrieval time and Result restoration. State uses tab sessionStorage; no database. |
 | 8 | Bounded pipeline, deadline/output limits, actual settings/usage | Maximum three paid calls; no repair/retry/fallback loop. `asyncio.timeout` spans the pipeline with 90 seconds maximum. Provider output caps: 1 MB per response; 1,500/6,500/2,200 output tokens; retained context 1,600 characters per span, 16,000 total. API test cancels a delayed boundary under a shortened test deadline. Metadata contains actual model/provider and numeric usage/cost when returned. Final live elapsed time: 13.045 seconds. Local rewrite timeout is 95 seconds. Deployed Python function timeout is verified at 95s; actual hosted 90s expiry was not induced (see deployment smoke). |
-| 9 | Public API fixture tests, denied codes, valid/evidence-free output, independent scoring and browser journey | **36 API tests**, **4 TypeScript Score tests**, **4 browser tests** pass. API tests substitute only the external HTTP transport. Browser generation/attempt/Result journey uses the full application and fixture provider; the loading/failure test separately stubs the browser response. These fixture passes are distinct from the live runs below. |
+| 9 | Public API fixture tests, denied codes, valid/evidence-free output, independent scoring and browser journey | **44 API tests**, **4 TypeScript Score tests**, **4 browser tests** pass. API tests substitute only the external HTTP transport. Browser generation/attempt/Result journey uses the full application and fixture provider; the loading/failure test separately stubs the browser response. These fixture passes are distinct from the live runs below. |
 | 10 | Early bounded real integration; retain actual result/failure, excerpts, latency and usage | The first real request and corrected success ran before extended UI implementation. All four actual attempts are retained below, including failure and rejected candidate. Final supported path succeeds with explicitly selected Exa and structured generation/review. Initial model/settings failure was corrected, not hidden. No repeated automatic generation or repair was introduced. |
 | 11 | Attempt early Vercel frontend/backend smoke; record result; local reproducibility | [Deployment smoke](deployment-smoke.md) retains the initial missing-credentials failure and the subsequent authenticated deployment. Both projects are now live; backend/frontend health and rejected codes pass. A real hosted browser generation/attempt/Result journey succeeds in 13.022s. Deployed function timeout is 95s. **Not induced:** actual hosted 90s expiry; cancellation is fixture-tested. No deployment protection change was needed. |
 
@@ -50,7 +50,7 @@ model review and agent visual inspection are separate; no human review is claime
 
 ## Validation
 
-- `uv run --no-env-file --directory backend python -m pytest`: 36 passed.
+- `uv run --no-env-file --directory backend python -m pytest`: 44 passed after the PDF-whitespace regression fix.
 - `uv run --no-env-file --directory backend mypy main.py models.py provider.py pipeline.py`: clean.
 - `uv run --no-env-file --directory backend ruff check .`: clean.
 - `npm --prefix frontend test`: 4 passed.
@@ -106,11 +106,28 @@ records remote builds, same-origin routing and access checks, the actual deploye
 95-second Python function timeout, one withheld candidate and a second successful
 real browser attempt. The successful request took 13.022s end-to-end (12.137s
 backend), returned five Questions / five Sources / 14 passages, and reported
-US$0.020905. Both hosted attempts together reported US$0.038012; all six local
-and hosted development attempts total US$0.09645875 in available usage.cost
+US$0.020905. Both hosted attempts together reported US$0.038012; the six local
+and hosted development attempts recorded at that point total US$0.09645875 in available usage.cost
 values, plus the initial HTTP 404's unknown charge. These are observations,
 not a reliability estimate or billing reconciliation.
 
 The public application source did not change for hosting. Upload exclusions and
 a one-request browser smoke script were added; no fixtures/test provider were
 deployed. Manual human review of the live Questions remains the user's next step.
+
+## PDF line-wrapping rejection fix
+
+The user subsequently reported two rejected hosted attempts. A captured real
+provider response reproduced the identical HTTP 422 message in a deterministic
+public-API replay. Two supported quotes differed from their retained PDF
+passages only by line-wrapping whitespace. The validator now locates the same
+content with whitespace-only flexibility inside a single passage and returns
+the original verbatim substring. It still rejects changed words, punctuation,
+missing word separators, fabricated references and excerpt-gap bridges.
+
+[Bug diagnosis, regression and live verification](quote-validation-fix.md)
+records the reproduction and fix separately from the earlier historical runs.
+There are now 44 API tests, plus the existing four Score and four browser tests.
+The shared public failure contract includes a safe `validation_check` category
+so future genuine rejections can be distinguished without exposing content or
+credentials. No retry/repair loop or extra call was added.

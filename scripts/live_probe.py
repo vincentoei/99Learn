@@ -4,6 +4,7 @@ Run from the repository root: uv run --directory backend python ../scripts/live_
 Never records credentials or request headers. Retains structured candidates for diagnosis.
 """
 
+import argparse
 import asyncio
 import json
 import os
@@ -59,6 +60,19 @@ class RecordingTransport(httpx.AsyncBaseTransport):
                         if isinstance(usage.get(k), (int, float))
                     }
                     message = data.get("choices", [{}])[0].get("message", {})
+                    record["provider_response"] = {
+                        "model": record["model"],
+                        "provider": data.get("provider"),
+                        "usage": record["usage"],
+                        "choices": [
+                            {
+                                "finish_reason": data["choices"][0].get(
+                                    "finish_reason"
+                                ),
+                                "message": message,
+                            }
+                        ],
+                    }
                     record["sources"] = [
                         s.model_dump(mode="json") for s in retain_sources(message)
                     ]
@@ -85,6 +99,9 @@ class RecordingTransport(httpx.AsyncBaseTransport):
 
 
 async def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
     transport = RecordingTransport()
     app = create_app(transport=transport)
     started = time.monotonic()
@@ -110,7 +127,11 @@ async def main():
         value = os.environ.get(name)
         if value:
             serialized = serialized.replace(value, "[REDACTED]")
-    destination = Path(__file__).resolve().parents[1] / "docs/evidence/live-probe.json"
+    destination = (
+        args.output
+        or Path(__file__).resolve().parents[1] / "docs/evidence/live-probe.json"
+    )
+    destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(serialized + "\n")
     print(
         json.dumps(

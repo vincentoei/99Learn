@@ -292,6 +292,26 @@
                 "type": "null"
               }
             ]
+          },
+          "validation_check": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "question_schema",
+                  "question_identifiers",
+                  "question_wording",
+                  "evidence_reference",
+                  "evidence_quote",
+                  "review_schema",
+                  "review_rejected"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Check"
           }
         },
         "additionalProperties": false,

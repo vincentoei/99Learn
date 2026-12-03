@@ -1,0 +1,130 @@
+from datetime import date, datetime
+from typing import Annotated, Final, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
+
+DEFAULT_TOPIC: Final = (
+    "Property valuation fundamentals: comparable sales, location and condition"
+)
+Text = Annotated[str, Field(min_length=1, max_length=1600)]
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
+
+
+class GenerationRequest(Contract):
+    topic: Literal[
+        "Property valuation fundamentals: comparable sales, location and condition"
+    ] = DEFAULT_TOPIC
+    difficulty: Literal["easy"] = "easy"
+    count: Literal[5] = 5
+
+
+class Passage(Contract):
+    id: str
+    text: Text
+
+
+class Source(Contract):
+    id: str
+    url: HttpUrl
+    title: Text
+    retrieved_at: datetime
+    publication_date: date | None
+    passages: list[Passage]
+
+
+class Choice(Contract):
+    id: Literal["A", "B", "C", "D"]
+    text: Text
+
+
+class Citation(Contract):
+    source_id: str
+    passage_id: str
+    quote: Annotated[str, Field(min_length=12, max_length=1600)]
+
+
+class Question(Contract):
+    id: str
+    text: Text
+    choices: Annotated[list[Choice], Field(min_length=4, max_length=4)]
+    correct_choice_id: Literal["A", "B", "C", "D"]
+    explanation: Text
+    citations: Annotated[list[Citation], Field(min_length=1, max_length=3)]
+
+    @field_validator("choices")
+    @classmethod
+    def distinct_choices(cls, choices: list[Choice]) -> list[Choice]:
+        if {c.id for c in choices} != {"A", "B", "C", "D"} or len(
+            {c.text.casefold() for c in choices}
+        ) != 4:
+            raise ValueError(
+                "Four distinct choices with unique identifiers are required"
+            )
+        return choices
+
+
+class Candidate(Contract):
+    questions: Annotated[list[Question], Field(min_length=5, max_length=5)]
+
+
+class QuestionReview(Contract):
+    question_id: str
+    supported: bool
+    single_answer: bool
+    distinct_learning_point: bool
+    easy_english: bool
+    suitable_source: bool
+
+
+class Review(Contract):
+    approved: bool
+    questions: Annotated[list[QuestionReview], Field(min_length=5, max_length=5)]
+
+
+class CallRecord(Contract):
+    stage: str
+    requested_model: str
+    actual_model: str | None
+    provider: str | None
+    max_tokens: int
+    temperature: float | None
+    reasoning_effort: str
+    elapsed_ms: int
+    status: str
+    usage: dict[str, int | float | None]
+
+
+class Metadata(Contract):
+    generated_at: datetime
+    elapsed_ms: int
+    deadline_seconds: float
+    search_engine: Literal["exa"] = "exa"
+    calls: list[CallRecord]
+    review_notice: str = "Model review is fallible and does not guarantee correctness."
+
+
+class Quiz(Candidate):
+    topic: str
+    difficulty: Literal["easy"] = "easy"
+    sources: list[Source]
+    metadata: Metadata
+
+
+class GenerationSuccess(Contract):
+    outcome: Literal["success"] = "success"
+    quiz: Quiz
+
+
+class GenerationFailure(Contract):
+    outcome: Literal[
+        "access_denied",
+        "evidence_shortfall",
+        "provider_failure",
+        "timeout",
+        "invalid_candidate",
+    ]
+    message: str
+    metadata: Metadata | None = None

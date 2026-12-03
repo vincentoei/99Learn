@@ -1,0 +1,712 @@
+{
+  "kind": "real_openrouter_attempt",
+  "attempted_at": "2026-12-03T16:13:42.875935+00:00",
+  "elapsed_ms": 13045,
+  "http_status": 200,
+  "provider_records": [
+    {
+      "http_status": 200,
+      "elapsed_ms": 4648,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 2212,
+        "completion_tokens": 525,
+        "total_tokens": 2737,
+        "cost": 0.0110215
+      },
+      "sources": [
+        {
+          "id": "s-ae4afe211f0a1938",
+          "url": "https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf",
+          "title": "15. Appraisal and Valuation",
+          "retrieved_at": "2026-12-03T16:13:34.478989Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-4fb60965d7c2a5dc",
+              "text": "determine: the condition of improvements at time of sale, not as of date of inspection; room arrangement and \nroom count so that the utility of the data may be compared to the subject property; yard improvements and their"
+            },
+            {
+              "id": "p-4a67f06f0375fbd2",
+              "text": "For nearly comparable"
+            }
+          ]
+        },
+        {
+          "id": "s-fd03a55795d9c018",
+          "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+          "title": "Comparable evidence in real estate valuation",
+          "retrieved_at": "2026-12-03T16:13:34.478989Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-ad0775e7a9ef5752",
+              "text": "### 2 General principles of comparable evidence\n\nA comparable can be defined as an item of information used during the valuation process as \nevidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being"
+            },
+            {
+              "id": "p-73e8f1f4bad503e4",
+              "text": "Comparable evidence is widely used in real estate valuation, even though comparables may not always meet the criteria set out in section 2. There are several reasons for this.\n\n\u2022 A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. \n\u2022 A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. \n\u2022 Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not provide evidence of the asset\u2019s current market value. \n\u2022 A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. \n\u2022 Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. \n\nFor all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore"
+            },
+            {
+              "id": "p-e8f6ddf81d31822a",
+              "text": "However, even in the most transparent \nmarkets, full details of sales and lettings are rarely publicly available."
+            },
+            {
+              "id": "p-73bdc00e12f39a31",
+              "text": "are often complex, and the headline data alone rarely provide sufficient evidence, so it is \nvital to gain as much information as possible from each comparable transaction in order that \nit may be effectively applied to the asset being valued. The accuracy of published data should \ntherefore be confirmed where possible and full details of reported transactions should be \nestablished."
+            },
+            {
+              "id": "p-208f31497abe7578",
+              "text": "incorporated into the analysis of the evidence."
+            },
+            {
+              "id": "p-98196a7480b6882f",
+              "text": "for example, of new house sales or in retail or office lettings."
+            },
+            {
+              "id": "p-76ee7a45e0bdb601",
+              "text": "6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledg"
+            },
+            {
+              "id": "p-90f596a596b0b487",
+              "text": "Building age and condition\n\nThis will have a clear impact on value and will reflect the cost and time in bringing a building of poor condition up to an acceptable level.\n\nBuilding specification and layout\n\nSpecification and layout will have an impact on the usability of a building and on the price that an occupier will be prepared to pay to rent or buy."
+            },
+            {
+              "id": "p-2ab3bc5ac26c0c67",
+              "text": "Energy efficiency and the flexibility and adaptability of a \nbuilding as technology and user requirements continue to \nevolve may, increasingly, have a material effect on value."
+            },
+            {
+              "id": "p-8b49853d2ccf1a5a",
+              "text": "Location Location affects the value of almost all types of real estate. A \nnew office building in New York City, for example, will have a \nhigher value per unit size than a similar building in Albany, New \nYork \u2013 despite the latter being the state capital. Location can \nalso be crucial on a much smaller scale: in the retail market a \ndifference in location of just a few metres can make a major \ndifference to the value of a shop."
+            }
+          ]
+        },
+        {
+          "id": "s-1dd26aee332dae6e",
+          "url": "https://www.mckissock.com/blog/appraisal/the-sales-comparison-approach-a-cornerstone-of-real-estate-appraisal/",
+          "title": "The Sales Comparison Approach to Appraisal | McKissock Learning",
+          "retrieved_at": "2026-12-03T16:13:34.478989Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-e8c48c2987d3f8bb",
+              "text": "2. Verification of Data: It is crucial to verify the accuracy of the data collected."
+            },
+            {
+              "id": "p-67ffa3f33961ac49",
+              "text": "Selection of Comparables: The appraiser selects properties that are most similar to the subject property."
+            },
+            {
+              "id": "p-1b15c02a2d90abc0",
+              "text": "4. Adjustments for Differences: Adjustments are made"
+            }
+          ]
+        },
+        {
+          "id": "s-b5b69467e9a7162b",
+          "url": "https://selling-guide.fanniemae.com/sel/b4-1.3-08/comparable-sales",
+          "title": "Comparable Sales | Fannie Mae",
+          "retrieved_at": "2026-12-03T16:13:34.478989Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-8d4e01c4030f08cb",
+              "text": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+            },
+            {
+              "id": "p-9a10090751c53d6b",
+              "text": "If this situation arises, the appraiser must not expand the neighborhood boundaries just to encompass"
+            }
+          ]
+        },
+        {
+          "id": "s-5af2675dde4cb6f7",
+          "url": "https://www.mckissock.com/blog/appraisal/appraisal-adjustments-types-methods-and-cheat-sheet/",
+          "title": "Appraisal Adjustments Guide | McKissock Learning",
+          "retrieved_at": "2026-12-03T16:13:34.478989Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-33a42f4a89c030c5",
+              "text": "Even within the same market area, properties in different neighborhoods\u2014or even different blocks\u2014may vary in value due to factors like school quality, proximity ... These adjustments help reflect how location influences buyer behavior and property value."
+            }
+          ]
+        }
+      ],
+      "provider_error": null
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 5812,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 3034,
+        "completion_tokens": 949,
+        "total_tokens": 3983,
+        "cost": 0.006546
+      },
+      "sources": [],
+      "provider_error": null,
+      "structured_output": {
+        "questions": [
+          {
+            "id": "q1",
+            "text": "What should a comparable sale be like, according to the guidance?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "It should be very similar or, if possible, identical to the item being valued."
+              },
+              {
+                "id": "B",
+                "text": "It should always be much older than the subject property."
+              },
+              {
+                "id": "C",
+                "text": "It should be in a different city from the subject property."
+              },
+              {
+                "id": "D",
+                "text": "It should never be verified."
+              }
+            ],
+            "correct_choice_id": "A",
+            "explanation": "The RICS guidance says comparable evidence should be very similar or, if possible, identical to the item being valued.",
+            "citations": [
+              {
+                "source_id": "s-fd03a55795d9c018",
+                "passage_id": "p-ad0775e7a9ef5752",
+                "quote": "very similar or, if possible, identical to the item being valued"
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "text": "What factors are named as reasons to adjust comparable evidence?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Only the color of the building and the number of windows."
+              },
+              {
+                "id": "B",
+                "text": "Only weather and holiday season."
+              },
+              {
+                "id": "C",
+                "text": "Location, building specification, condition, and size."
+              },
+              {
+                "id": "D",
+                "text": "Only the owner's personal taste."
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The passage on making adjustments says adjustments may be needed for differences in location, building specification, condition, and size, among other factors.",
+            "citations": [
+              {
+                "source_id": "s-fd03a55795d9c018",
+                "passage_id": "p-76ee7a45e0bdb601",
+                "quote": "These include location, building specification, condition and size"
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "text": "According to the Fannie Mae guidance, what physical characteristics should comparable sales have?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "They should have similar physical and legal characteristics compared to the subject property."
+              },
+              {
+                "id": "B",
+                "text": "They should always be larger than the subject property."
+              },
+              {
+                "id": "C",
+                "text": "They should have no legal characteristics at all."
+              },
+              {
+                "id": "D",
+                "text": "They should be from a different market area only."
+              }
+            ],
+            "correct_choice_id": "A",
+            "explanation": "Fannie Mae says comparable sales should have similar physical and legal characteristics when compared to the subject property.",
+            "citations": [
+              {
+                "source_id": "s-b5b69467e9a7162b",
+                "passage_id": "p-8d4e01c4030f08cb",
+                "quote": "Comparable sales should have similar physical and legal characteristics when compared to the subject property."
+              }
+            ]
+          },
+          {
+            "id": "q4",
+            "text": "What does the RICS text say about full details of sales and lettings?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "They are always publicly available in full."
+              },
+              {
+                "id": "B",
+                "text": "They are rarely publicly available."
+              },
+              {
+                "id": "C",
+                "text": "They are never useful in valuation."
+              },
+              {
+                "id": "D",
+                "text": "They are only available for new houses."
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The RICS passage states that even in the most transparent markets, full details of sales and lettings are rarely publicly available.",
+            "citations": [
+              {
+                "source_id": "s-fd03a55795d9c018",
+                "passage_id": "p-e8f6ddf81d31822a",
+                "quote": "full details of sales and lettings are rarely publicly available"
+              }
+            ]
+          },
+          {
+            "id": "q5",
+            "text": "What does the RICS guidance say about location in real estate value?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Location never affects value."
+              },
+              {
+                "id": "B",
+                "text": "Location only matters for retail shops."
+              },
+              {
+                "id": "C",
+                "text": "Location affects the value of almost all types of real estate."
+              },
+              {
+                "id": "D",
+                "text": "Location matters only when a building is new."
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The RICS passage clearly says location affects the value of almost all types of real estate.",
+            "citations": [
+              {
+                "source_id": "s-fd03a55795d9c018",
+                "passage_id": "p-8b49853d2ccf1a5a",
+                "quote": "Location affects the value of almost all types of real estate."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 2580,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 3920,
+        "completion_tokens": 244,
+        "total_tokens": 4164,
+        "cost": 0.004038
+      },
+      "sources": [],
+      "provider_error": null,
+      "structured_output": {
+        "approved": true,
+        "questions": [
+          {
+            "question_id": "q1",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true
+          },
+          {
+            "question_id": "q2",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true
+          },
+          {
+            "question_id": "q3",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true
+          },
+          {
+            "question_id": "q4",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true
+          },
+          {
+            "question_id": "q5",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true
+          }
+        ]
+      }
+    }
+  ],
+  "response": {
+    "outcome": "success",
+    "quiz": {
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What should a comparable sale be like, according to the guidance?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "It should be very similar or, if possible, identical to the item being valued."
+            },
+            {
+              "id": "B",
+              "text": "It should always be much older than the subject property."
+            },
+            {
+              "id": "C",
+              "text": "It should be in a different city from the subject property."
+            },
+            {
+              "id": "D",
+              "text": "It should never be verified."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "The RICS guidance says comparable evidence should be very similar or, if possible, identical to the item being valued.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-ad0775e7a9ef5752",
+              "quote": "very similar or, if possible, identical to the item being valued"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "What factors are named as reasons to adjust comparable evidence?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Only the color of the building and the number of windows."
+            },
+            {
+              "id": "B",
+              "text": "Only weather and holiday season."
+            },
+            {
+              "id": "C",
+              "text": "Location, building specification, condition, and size."
+            },
+            {
+              "id": "D",
+              "text": "Only the owner's personal taste."
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "The passage on making adjustments says adjustments may be needed for differences in location, building specification, condition, and size, among other factors.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-76ee7a45e0bdb601",
+              "quote": "These include location, building specification, condition and size"
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "According to the Fannie Mae guidance, what physical characteristics should comparable sales have?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "They should have similar physical and legal characteristics compared to the subject property."
+            },
+            {
+              "id": "B",
+              "text": "They should always be larger than the subject property."
+            },
+            {
+              "id": "C",
+              "text": "They should have no legal characteristics at all."
+            },
+            {
+              "id": "D",
+              "text": "They should be from a different market area only."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "Fannie Mae says comparable sales should have similar physical and legal characteristics when compared to the subject property.",
+          "citations": [
+            {
+              "source_id": "s-b5b69467e9a7162b",
+              "passage_id": "p-8d4e01c4030f08cb",
+              "quote": "Comparable sales should have similar physical and legal characteristics when compared to the subject property."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "What does the RICS text say about full details of sales and lettings?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "They are always publicly available in full."
+            },
+            {
+              "id": "B",
+              "text": "They are rarely publicly available."
+            },
+            {
+              "id": "C",
+              "text": "They are never useful in valuation."
+            },
+            {
+              "id": "D",
+              "text": "They are only available for new houses."
+            }
+          ],
+          "correct_choice_id": "B",
+          "explanation": "The RICS passage states that even in the most transparent markets, full details of sales and lettings are rarely publicly available.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-e8f6ddf81d31822a",
+              "quote": "full details of sales and lettings are rarely publicly available"
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "text": "What does the RICS guidance say about location in real estate value?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Location never affects value."
+            },
+            {
+              "id": "B",
+              "text": "Location only matters for retail shops."
+            },
+            {
+              "id": "C",
+              "text": "Location affects the value of almost all types of real estate."
+            },
+            {
+              "id": "D",
+              "text": "Location matters only when a building is new."
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "The RICS passage clearly says location affects the value of almost all types of real estate.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-8b49853d2ccf1a5a",
+              "quote": "Location affects the value of almost all types of real estate."
+            }
+          ]
+        }
+      ],
+      "topic": "Property valuation fundamentals: comparable sales, location and condition",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "id": "s-ae4afe211f0a1938",
+          "url": "https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf",
+          "title": "15. Appraisal and Valuation",
+          "retrieved_at": "2026-12-03T16:13:34.480296Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-4fb60965d7c2a5dc",
+              "text": "determine: the condition of improvements at time of sale, not as of date of inspection; room arrangement and \nroom count so that the utility of the data may be compared to the subject property; yard improvements and their"
+            },
+            {
+              "id": "p-4a67f06f0375fbd2",
+              "text": "For nearly comparable"
+            }
+          ]
+        },
+        {
+          "id": "s-fd03a55795d9c018",
+          "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+          "title": "Comparable evidence in real estate valuation",
+          "retrieved_at": "2026-12-03T16:13:34.480296Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-ad0775e7a9ef5752",
+              "text": "### 2 General principles of comparable evidence\n\nA comparable can be defined as an item of information used during the valuation process as \nevidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being"
+            },
+            {
+              "id": "p-73e8f1f4bad503e4",
+              "text": "Comparable evidence is widely used in real estate valuation, even though comparables may not always meet the criteria set out in section 2. There are several reasons for this.\n\n\u2022 A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. \n\u2022 A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. \n\u2022 Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not provide evidence of the asset\u2019s current market value. \n\u2022 A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. \n\u2022 Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. \n\nFor all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore"
+            },
+            {
+              "id": "p-e8f6ddf81d31822a",
+              "text": "However, even in the most transparent \nmarkets, full details of sales and lettings are rarely publicly available."
+            },
+            {
+              "id": "p-73bdc00e12f39a31",
+              "text": "are often complex, and the headline data alone rarely provide sufficient evidence, so it is \nvital to gain as much information as possible from each comparable transaction in order that \nit may be effectively applied to the asset being valued. The accuracy of published data should \ntherefore be confirmed where possible and full details of reported transactions should be \nestablished."
+            },
+            {
+              "id": "p-208f31497abe7578",
+              "text": "incorporated into the analysis of the evidence."
+            },
+            {
+              "id": "p-98196a7480b6882f",
+              "text": "for example, of new house sales or in retail or office lettings."
+            },
+            {
+              "id": "p-76ee7a45e0bdb601",
+              "text": "6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledg"
+            },
+            {
+              "id": "p-90f596a596b0b487",
+              "text": "Building age and condition\n\nThis will have a clear impact on value and will reflect the cost and time in bringing a building of poor condition up to an acceptable level.\n\nBuilding specification and layout\n\nSpecification and layout will have an impact on the usability of a building and on the price that an occupier will be prepared to pay to rent or buy."
+            },
+            {
+              "id": "p-2ab3bc5ac26c0c67",
+              "text": "Energy efficiency and the flexibility and adaptability of a \nbuilding as technology and user requirements continue to \nevolve may, increasingly, have a material effect on value."
+            },
+            {
+              "id": "p-8b49853d2ccf1a5a",
+              "text": "Location Location affects the value of almost all types of real estate. A \nnew office building in New York City, for example, will have a \nhigher value per unit size than a similar building in Albany, New \nYork \u2013 despite the latter being the state capital. Location can \nalso be crucial on a much smaller scale: in the retail market a \ndifference in location of just a few metres can make a major \ndifference to the value of a shop."
+            }
+          ]
+        },
+        {
+          "id": "s-1dd26aee332dae6e",
+          "url": "https://www.mckissock.com/blog/appraisal/the-sales-comparison-approach-a-cornerstone-of-real-estate-appraisal/",
+          "title": "The Sales Comparison Approach to Appraisal | McKissock Learning",
+          "retrieved_at": "2026-12-03T16:13:34.480296Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-e8c48c2987d3f8bb",
+              "text": "2. Verification of Data: It is crucial to verify the accuracy of the data collected."
+            },
+            {
+              "id": "p-67ffa3f33961ac49",
+              "text": "Selection of Comparables: The appraiser selects properties that are most similar to the subject property."
+            },
+            {
+              "id": "p-1b15c02a2d90abc0",
+              "text": "4. Adjustments for Differences: Adjustments are made"
+            }
+          ]
+        },
+        {
+          "id": "s-b5b69467e9a7162b",
+          "url": "https://selling-guide.fanniemae.com/sel/b4-1.3-08/comparable-sales",
+          "title": "Comparable Sales | Fannie Mae",
+          "retrieved_at": "2026-12-03T16:13:34.480296Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-8d4e01c4030f08cb",
+              "text": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+            },
+            {
+              "id": "p-9a10090751c53d6b",
+              "text": "If this situation arises, the appraiser must not expand the neighborhood boundaries just to encompass"
+            }
+          ]
+        },
+        {
+          "id": "s-5af2675dde4cb6f7",
+          "url": "https://www.mckissock.com/blog/appraisal/appraisal-adjustments-types-methods-and-cheat-sheet/",
+          "title": "Appraisal Adjustments Guide | McKissock Learning",
+          "retrieved_at": "2026-12-03T16:13:34.480296Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-33a42f4a89c030c5",
+              "text": "Even within the same market area, properties in different neighborhoods\u2014or even different blocks\u2014may vary in value due to factors like school quality, proximity ... These adjustments help reflect how location influences buyer behavior and property value."
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "generated_at": "2026-12-03T16:13:42.875108Z",
+        "elapsed_ms": 13043,
+        "deadline_seconds": 90.0,
+        "search_engine": "exa",
+        "calls": [
+          {
+            "stage": "research",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 1500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 4648,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 2212,
+              "completion_tokens": 525,
+              "total_tokens": 2737,
+              "cost": 0.0110215
+            }
+          },
+          {
+            "stage": "generation",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 6500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 5812,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 3034,
+              "completion_tokens": 949,
+              "total_tokens": 3983,
+              "cost": 0.006546
+            }
+          },
+          {
+            "stage": "review",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 2200,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 2580,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 3920,
+              "completion_tokens": 244,
+              "total_tokens": 4164,
+              "cost": 0.004038
+            }
+          }
+        ],
+        "review_notice": "Model review is fallible and does not guarantee correctness."
+      }
+    }
+  }
+}

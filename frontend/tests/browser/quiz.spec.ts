@@ -1,0 +1,156 @@
+import { test, expect } from "@playwright/test";
+
+test("Learner can request the default Quiz", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Build your property knowledge." }),
+  ).toBeVisible();
+  await page.getByLabel("Demo access code").fill("browser-test-code");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(
+    page.getByRole("heading", { name: /what is true about comparable sales/i }),
+  ).toBeVisible();
+});
+
+test("complete generated Quiz preserves answers, hides correctness and reveals evidence in Results", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByLabel("Demo access code").fill("browser-test-code");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(
+    page.getByText("Question 1 of 5", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Submit Quiz" }),
+  ).toBeDisabled();
+  await expect(page.getByText("Correct answer", { exact: true })).toHaveCount(
+    0,
+  );
+  await expect(page.getByText("Evidence from", { exact: false })).toHaveCount(
+    0,
+  );
+  await page.getByRole("radio").first().focus();
+  await page.keyboard.press("Space");
+  await page.getByRole("button", { name: "Next Question" }).click();
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
+  await expect(page.getByRole("radio").first()).toBeChecked();
+  expect(
+    await page.evaluate(() => sessionStorage.getItem("99learn-session-v1")),
+  ).not.toContain("browser-test-code");
+  await page.reload();
+  await expect(page.getByRole("radio").first()).toBeChecked();
+  // Fixture answer key is A on every Question. Choose B on q2 and q4: 3/5.
+  for (let index = 1; index < 5; index++) {
+    await page.getByRole("button", { name: "Next Question" }).click();
+    await page
+      .getByRole("radio")
+      .nth(index === 1 || index === 3 ? 1 : 0)
+      .check();
+  }
+  await expect(
+    page.getByText("5 of 5 answered", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit Quiz" })).toBeEnabled();
+  await expect(page.getByText("Correct answer", { exact: true })).toHaveCount(
+    0,
+  );
+  await page.screenshot({
+    path: "test-results/quiz-mobile.png",
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Submit Quiz" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your Result", exact: true }),
+  ).toBeFocused();
+  await expect(page.getByText("3 / 5", { exact: true })).toBeVisible();
+  await expect(page.getByText("(60%)", { exact: true })).toBeVisible();
+  await expect(page.getByText("Correct answer", { exact: true })).toHaveCount(
+    5,
+  );
+  await expect(page.getByText("Your selection", { exact: true })).toHaveCount(
+    5,
+  );
+  await expect(page.getByText("Incorrect", { exact: true })).toHaveCount(2);
+  await page
+    .getByText("Evidence from Comparable sales", { exact: true })
+    .click();
+  await expect(
+    page.getByRole("link", { name: /Open Source: Comparable sales/ }),
+  ).toHaveAttribute("href", "https://example.org/valuation/0");
+  await expect(
+    page.getByText("Publication date: unknown", { exact: false }).first(),
+  ).toBeVisible();
+  await expect(page.getByText(/Retrieved:/).first()).toBeVisible();
+  await expect(page.locator("blockquote").first()).toContainText(
+    "Comparable sales use recently sold similar properties",
+  );
+  await expect(
+    page.getByText(/full Source was not inspected/).first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: "test-results/results-mobile.png",
+    fullPage: true,
+  });
+  await page.reload();
+  await expect(page.getByText("3 / 5", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Start another Quiz" }).click();
+  await expect(page.getByLabel("Demo access code")).toHaveValue("");
+});
+
+test("invalid access code shows actionable failure and keeps the request", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Demo access code").fill("wrong-code");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Enter a valid demo access code",
+  );
+  await expect(page.getByLabel("Demo access code")).toHaveValue("wrong-code");
+  await expect(
+    page.getByRole("button", { name: "Generate a Quiz" }),
+  ).toBeEnabled();
+  await page.screenshot({
+    path: "test-results/access-failure-desktop.png",
+    fullPage: true,
+  });
+});
+
+test("loading truthfully reports elapsed wait and a provider failure can be retried", async ({
+  page,
+}) => {
+  await page.route("**/api/quizzes", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await route.fulfill({
+      status: 502,
+      contentType: "application/json",
+      body: JSON.stringify({
+        outcome: "provider_failure",
+        message: "Provider unavailable. Please retry generation.",
+      }),
+    });
+  });
+  await page.goto("/");
+  await page.getByLabel("Demo access code").fill("browser-test-code");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "Researching, generating and reviewing",
+  );
+  await expect(
+    page.getByRole("button", { name: "Generating your Quiz…" }),
+  ).toBeDisabled();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Please retry generation",
+  );
+  await expect(page.getByLabel("Demo access code")).toHaveValue(
+    "browser-test-code",
+  );
+});

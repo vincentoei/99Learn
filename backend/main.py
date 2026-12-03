@@ -1,0 +1,117 @@
+import asyncio
+import os
+import secrets
+import time
+from pathlib import Path
+from typing import Annotated
+
+import httpx
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from models import GenerationFailure, GenerationRequest, GenerationSuccess
+from pipeline import generate_quiz, metadata
+from provider import OpenRouter, PipelineFailure
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+
+
+def create_app(
+    transport: httpx.AsyncBaseTransport | None = None, deadline_seconds: float = 90
+) -> FastAPI:
+    app = FastAPI(title="99Learn", version="0.1.0")
+
+    async def authorize(x_demo_code: str = Header(default="")) -> None:
+        configured = os.getenv("DEMO_ACCESS_CODE", "")
+        if not configured or not secrets.compare_digest(
+            x_demo_code.encode(), configured.encode()
+        ):
+            raise HTTPException(status_code=403)
+
+    @app.exception_handler(HTTPException)
+    async def access_error(_request: object, exc: HTTPException) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={
+                "outcome": "access_denied",
+                "message": "Enter a valid demo access code. Ask the demo owner if you need one.",
+            },
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def input_error(
+        _request: object, _exc: RequestValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "outcome": "invalid_candidate",
+                "message": "This slice supports the default property valuation Topic, five Questions and easy Difficulty. Use the default request.",
+            },
+        )
+
+    @app.get("/api/health")
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.post(
+        "/api/quizzes",
+        response_model=GenerationSuccess,
+        responses={
+            403: {"model": GenerationFailure},
+            422: {"model": GenerationFailure},
+            502: {"model": GenerationFailure},
+            503: {"model": GenerationFailure},
+            504: {"model": GenerationFailure},
+        },
+    )
+    async def generate(
+        request: GenerationRequest, _access: Annotated[None, Depends(authorize)]
+    ) -> GenerationSuccess | JSONResponse:
+        key = os.getenv("OPENROUTER_API_KEY", "")
+        if not key:
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "outcome": "provider_failure",
+                    "message": "Generation is not configured. Ask the demo owner to set the server's OpenRouter key.",
+                },
+            )
+        started = time.monotonic()
+        async with httpx.AsyncClient(
+            transport=transport, timeout=httpx.Timeout(90)
+        ) as client:
+            provider = OpenRouter(
+                client, key, os.getenv("OPENROUTER_MODEL", "openai/gpt-5.4-mini")
+            )
+            try:
+                async with asyncio.timeout(min(deadline_seconds, 90)):
+                    quiz = await generate_quiz(
+                        provider, started, min(deadline_seconds, 90)
+                    )
+                return GenerationSuccess(quiz=quiz)
+            except TimeoutError:
+                failure = PipelineFailure(
+                    "timeout",
+                    "Generation reached its 90-second deadline. No Quiz was published. Retry generation.",
+                    504,
+                )
+            except PipelineFailure as exc:
+                failure = exc
+            return JSONResponse(
+                status_code=failure.status,
+                content={
+                    "outcome": failure.outcome,
+                    "message": failure.message,
+                    "metadata": metadata(
+                        provider, started, min(deadline_seconds, 90)
+                    ).model_dump(mode="json"),
+                },
+            )
+
+    return app
+
+
+app = create_app()

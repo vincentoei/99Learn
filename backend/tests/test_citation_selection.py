@@ -3,23 +3,18 @@
 import json
 from pathlib import Path
 
-import httpx
 import pytest
 
-from main import create_app
-from tests.fixtures import fixture_provider
+from tests.test_generation import generate_with_fixture
 
 
 @pytest.mark.asyncio
 async def test_supported_question_uses_retained_passage_without_model_quote_copying(
     monkeypatch,
 ):
-    monkeypatch.setenv("DEMO_ACCESS_CODE", "fixture-code")
-    monkeypatch.setenv("OPENROUTER_API_KEY", "fixture-key")
     capture = json.loads(
         (Path(__file__).parent / "data/quote-paraphrase.json").read_text()
     )
-    calls = []
 
     def mutate(body, result):
         if "plugins" in body:
@@ -43,17 +38,7 @@ async def test_supported_question_uses_retained_passage_without_model_quote_copy
                 question["citations"][0]["quote"] = capture["quote"]
             message["content"] = json.dumps(data)
 
-    async def provider(request):
-        calls.append(json.loads(request.content))
-        return httpx.Response(200, json=fixture_provider(request, mutate))
-
-    app = create_app(transport=httpx.MockTransport(provider))
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://test"
-    ) as client:
-        response = await client.post(
-            "/api/quizzes", json={}, headers={"X-Demo-Code": "fixture-code"}
-        )
+    response, calls = await generate_with_fixture(monkeypatch, mutate)
     assert response.status_code == 200, response.text
     quiz = response.json()["quiz"]
     assert quiz["questions"][0]["citations"][0]["quote"] == capture["passage"]
@@ -66,8 +51,6 @@ async def test_supported_question_uses_retained_passage_without_model_quote_copy
 @pytest.mark.asyncio
 @pytest.mark.parametrize("gap", ["\n[...]\n", "\n\n...\n\n", "\n…\n"])
 async def test_selected_passage_never_includes_an_excerpt_gap(monkeypatch, gap):
-    from tests.test_generation import generate_with_fixture
-
     first = "First retained passage about comparable sales."
     second = "Separate retained passage about comparable sales."
 

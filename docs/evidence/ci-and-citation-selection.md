@@ -11,7 +11,10 @@ retained for seven days. Workflows cancel superseded runs and have time limits.
 
 The first actual run on `e2bea8c` passed all three jobs:
 [GitHub Actions 47166130594](https://github.com/vincentoei/99Learn/actions/runs/47166130594).
-This proves the workflow ran on GitHub, separately from local checks.
+The repair code at `0c2ec67` also passed all three jobs in
+[run 47171365875](https://github.com/vincentoei/99Learn/actions/runs/47171365875),
+including the production build and regenerated contract check. This proves the
+workflow ran on GitHub, separately from local checks.
 
 ## Captured rejection
 
@@ -56,6 +59,39 @@ stay separate and that model review receives the exact selected passage.
 with three actual calls, five Sources and positive model review. Its raw generation
 contains passage IDs only; public citations equal their retained passages.
 
+## Hosted verification and review
+
+The backend repair at `0c2ec67` was deployed to the existing `99learn-api` project
+as `dpl_H4KfLkKKJ9HWnUP3mA2RMZKjeTUz`. Later test/document changes do not alter its
+runtime code. The stable frontend continues to proxy to this backend; its public
+contract and interface did not change.
+
+[One hosted browser request](citation-selection-hosted-browser.json) succeeded
+in 14.050s with three completed calls and positive model review. The Learner
+completed five Questions, submitted, saw a deterministic 2/5 Result, and expanded
+Source evidence. Incomplete submission was blocked and correctness stayed hidden
+before submission. Seven public client assets contained neither configured secret;
+the code was absent from sessionStorage. Mobile screenshots were inspected:
+[Quiz](screenshots/citation-selection-hosted-browser-quiz-mobile.png) and
+[Result](screenshots/citation-selection-hosted-browser-result-mobile.png).
+
+[Deployment checks](citation-selection-deployment-checks.json) verify health 200
+and missing/invalid-code 403 on both stable origins, all ten public Citations
+across the local and hosted successes equal their retained passages, and deployment
+metadata reports Python 3.12 with maxDuration 95 seconds. The diagnostic logging
+is absent from the deployed repair.
+
+### Standards
+
+No documented-standard violations or blocking findings. An optional test setup
+duplication noted by review was removed by reusing the existing generation helper;
+all 49 API tests still pass.
+
+### Spec
+
+No findings against issue #2 or the request to create CI and investigate the
+rejection. Genuine evidence, independent review and bounded calls remain required.
+
 ## Verification limits
 
 Model review remains fallible and future requests can still legitimately be
@@ -63,3 +99,5 @@ withheld. These live samples do not establish a rejection rate. Actual hosted
 90-second expiry has not been forced; cancellation is tested through the public
 API with a shortened deadline. The browser-held answer key remains the accepted
 self-study design. No external branch protection settings were changed.
+
+No human check needed for this change.

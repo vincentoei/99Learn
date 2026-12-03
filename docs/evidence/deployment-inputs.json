@@ -51,7 +51,10 @@
         "sha": "cfa4bce6949151f2bf00b3aff71958f8b6a59c2a"
       }
     ],
-    "credentials_excluded": true
+    "credentials_excluded": true,
+    "application_source_commit": "172d271",
+    "tracked_inputs_matching_commit": 8,
+    "note": "Reconciled against the final uploaded source configuration: next-env.d.ts is excluded and .vercelignore reflects the final deployed size/hash. Empty directory entries are omitted."
   },
   "frontend": {
     "framework": {
@@ -61,8 +64,8 @@
     "files": [
       {
         "path": ".vercelignore",
-        "size": 125,
-        "sha": "cb72a49b17e62239e51aa17875924ce2debf1192"
+        "size": 140,
+        "sha": "6523548a91575c65463170e87efc0fe6e269df2a"
       },
       {
         "path": "AGENTS.md",
@@ -141,6 +144,8 @@
       }
     ],
     "credentials_excluded": true,
-    "note": "Initial dry-run list reconciled with the final .vercelignore; the remote build downloaded 19 files and generated its own Next.js type references."
+    "note": "Reconciled against the final uploaded source configuration: next-env.d.ts is excluded and .vercelignore reflects the final deployed size/hash. Empty directory entries are omitted.",
+    "application_source_commit": "172d271",
+    "tracked_inputs_matching_commit": 15
   }
 }

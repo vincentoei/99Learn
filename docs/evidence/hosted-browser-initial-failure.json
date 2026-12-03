@@ -58,5 +58,6 @@
     }
   },
   "outcome": "failed",
-  "error": "Hosted generation returned invalid_candidate"
+  "error": "Hosted generation returned invalid_candidate",
+  "generation_request_count_method": "Initiated form submissions; this recorded run preceded the outgoing-network-counter improvement."
 }

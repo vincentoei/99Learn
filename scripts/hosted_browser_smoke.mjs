@@ -27,6 +27,8 @@ const result = {
   attempted_at: new Date().toISOString(),
   frontend_origin: origin,
   generation_requests: 0,
+  generation_request_count_method:
+    "Observed outgoing POST /api/quizzes requests",
   checks: [],
 };
 const browser = await chromium.launch({ headless: true });
@@ -35,6 +37,14 @@ const page = await browser.newPage({
   reducedMotion: "reduce",
 });
 page.setDefaultTimeout(15_000);
+page.on("request", (request) => {
+  if (
+    request.url() === `${origin}/api/quizzes` &&
+    request.method() === "POST"
+  ) {
+    result.generation_requests++;
+  }
+});
 try {
   const navigation = await page.goto(origin, { timeout: 30_000 });
   assert.equal(navigation.status(), 200);
@@ -76,7 +86,6 @@ try {
   await page
     .getByRole("button", { name: "Generate a Quiz", exact: true })
     .click();
-  result.generation_requests++;
   await page
     .getByRole("status")
     .filter({ hasText: "Researching, generating and reviewing" })
@@ -166,6 +175,12 @@ try {
   result.checks.push(
     "mobile layout without horizontal overflow; code absent from sessionStorage",
   );
+  assert.equal(
+    result.generation_requests,
+    1,
+    "Expected one generation request",
+  );
+  result.checks.push("exactly one outgoing generation request observed");
   result.outcome = "passed";
 } catch (error) {
   result.outcome = "failed";

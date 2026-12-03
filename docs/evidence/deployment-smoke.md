@@ -67,3 +67,11 @@ app and an extra paid timeout was not forced. The deployed 95-second function
 configuration is verified; application cancellation remains covered by the
 provider-boundary test. Future provider availability and model quality are not
 guaranteed by these two observations.
+
+Review clarification: the two retained browser runs counted initiated form
+submissions, not independently observed outgoing requests. Their records now
+label that measurement method. The smoke script now counts actual outgoing
+POSTs and asserts exactly one for future successful runs; no additional paid
+request was made solely to rerun this instrumentation change. The upload
+manifest's final ignore-file size/hash was also reconciled against the deployed
+configuration and tracked application inputs checked against commit `172d271`.

@@ -1,0 +1,88 @@
+{
+  "checked_at": "2026-12-03T16:36:05.283181+00:00",
+  "backend_origin": "https://99learn-api.vercel.app",
+  "checks": [
+    {
+      "name": "backend_health",
+      "http_status": 200,
+      "elapsed_ms": 1356,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "backend_missing_code",
+      "http_status": 403,
+      "elapsed_ms": 638,
+      "body": {
+        "outcome": "access_denied",
+        "message": "Enter a valid demo access code. Ask the demo owner if you need one."
+      }
+    },
+    {
+      "name": "backend_invalid_code",
+      "http_status": 403,
+      "elapsed_ms": 336,
+      "body": {
+        "outcome": "access_denied",
+        "message": "Enter a valid demo access code. Ask the demo owner if you need one."
+      }
+    },
+    {
+      "name": "frontend_page",
+      "http_status": 200,
+      "elapsed_ms": 1213,
+      "body": null
+    },
+    {
+      "name": "frontend_health_rewrite",
+      "http_status": 200,
+      "elapsed_ms": 825,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "frontend_missing_code",
+      "http_status": 403,
+      "elapsed_ms": 336,
+      "body": {
+        "outcome": "access_denied",
+        "message": "Enter a valid demo access code. Ask the demo owner if you need one."
+      }
+    },
+    {
+      "name": "frontend_invalid_code",
+      "http_status": 403,
+      "elapsed_ms": 819,
+      "body": {
+        "outcome": "access_denied",
+        "message": "Enter a valid demo access code. Ask the demo owner if you need one."
+      }
+    }
+  ],
+  "frontend_origin": "https://99learn-web.vercel.app",
+  "backend_deployment": {
+    "id": "dpl_4TYbf8psYzF7oA8ytvjHjqHzwRHM",
+    "url": "99learn-fzyp3d0pa-vincent-oeis-projects.vercel.app",
+    "status": "READY",
+    "target": "production",
+    "runtime": "python3.12",
+    "function_timeout_seconds": 95
+  },
+  "frontend_deployment": {
+    "id": "dpl_2fqzKr7roe2Vuar9ntFbLzptsruQ",
+    "url": "99learn-311qa00c1-vincent-oeis-projects.vercel.app",
+    "status": "READY",
+    "target": "production",
+    "framework": "nextjs",
+    "build_node_version": "26.x"
+  },
+  "application_source_commit": "172d271",
+  "timeout_verification": {
+    "configured_backend_function_seconds": 95,
+    "application_deadline_seconds": 90,
+    "actual_expiry_induced": false,
+    "reason": "No artificial slow provider was deployed; the deadline is tested with provider fixtures, while this smoke checks the genuine hosted path and deployed timeout configuration."
+  }
+}

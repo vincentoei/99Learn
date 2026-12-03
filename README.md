@@ -121,10 +121,19 @@ uv run --no-env-file --directory backend python ../scripts/live_probe.py
 ```
 
 The probe records only sanitized response/evidence/usage, never request headers.
+To make one paid browser smoke request through the hosted frontend and retain
+its actual response and screenshots (requires installed Playwright Chromium):
+
+```bash
+node scripts/hosted_browser_smoke.mjs https://99learn-web.vercel.app
+```
+
+That script has no retry loop. A rejected candidate is recorded as a failed
+attempt and never treated as a successful Quiz.
 Do not confuse fixture passes, model judgments, or agent inspection with human
 review. No human quality review has been performed or claimed in this slice.
 
-## Intended Vercel arrangement
+## Vercel deployment
 
 Two projects from this repository:
 
@@ -143,9 +152,17 @@ function logs and the 90-second timeout response in the actual deployment.
 If deployment protection blocks inter-project requests, configure supported
 access for that rewrite in Vercel before treating the arrangement as working.
 
-The early deployment command failed because Vercel has no credentials here.
-See [deployment smoke evidence](docs/evidence/deployment-smoke.md). Local
-production build success does not establish hosted routing or deadline behavior.
+The live demo is [99Learn on Vercel](https://99learn-web.vercel.app), backed by
+[99learn-api](https://99learn-api.vercel.app/api/health). Use the shared code
+provided by the demo owner (locally, `DEMO_ACCESS_CODE` in ignored `.env`).
+
+After CLI authentication became available, both projects deployed successfully.
+Hosted health/routing, denied codes, and a complete real generation/attempt/Result
+browser journey were verified. The backend deployment reports Python 3.12 and a
+95-second function timeout. The initial authentication failure and a withheld
+hosted candidate are retained in [deployment smoke evidence](docs/evidence/deployment-smoke.md).
+Actual 90-second deadline expiry was not deliberately induced on the hosted
+provider path; provider-boundary tests cover cancellation.
 
 Provider implementation follows [OpenRouter web search](https://openrouter.ai/docs/guides/features/plugins/web-search)
 and [structured output](https://openrouter.ai/docs/guides/features/structured-outputs).

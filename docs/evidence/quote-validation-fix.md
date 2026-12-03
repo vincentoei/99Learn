@@ -58,7 +58,7 @@ to be rejected. The captured failing replay succeeds without weakening those gat
 
 ## Validation and observations
 
-- 44 API tests passed, including the actual-provider replay and minimal whitespace cases.
+- 45 API tests passed, including the actual-provider replay and minimal whitespace cases.
 - Four independent Score tests and four browser tests passed (latest browser run 9.6s).
 - Python strict typecheck, TypeScript route generation/typecheck and Ruff passed.
 - No temporary debug logs were added. The probe can now choose an output path and
@@ -75,3 +75,64 @@ to be rejected. The captured failing replay succeeds without weakening those gat
 These observations are not a reliability estimate. The exact failure was captured
 and replayed deterministically; the fix is based on that cause, not on a lucky
 manual retry. Hosted verification follows deployment of this commit.
+
+## Deployed verification
+
+Backend commit `44737241468a64a92a59601aef629fb58a97251e` is deployed to the
+existing `99learn-api` production project. [Deployment verification](quote-fix-deployment.json)
+records READY status, Python 3.12 and the unchanged 95-second function timeout.
+Health returned 200 and missing/invalid codes returned 403 through both backend
+and frontend origins. Frontend runtime code and the shared access code did not change.
+
+Three fixed fresh hosted samples were performed after deployment, with no retry
+inside any attempt and no retries-until-success sampling:
+
+| Sample | Outcome | End-to-end request elapsed | Backend elapsed | Reported usage.cost sum (USD) | Verification |
+|---|---|---:|---:|---:|---|
+| [Hosted 1](quote-fix-hosted-1.json) | Success | 15.065s | 14.336s | 0.02132125 | Complete mobile browser generation/attempt/Result journey; one actual outgoing POST observed |
+| [Hosted 2](quote-fix-hosted-2.json) | Success | 14.399s | 13.439s | 0.02077825 | Public hosted API; five Questions; every public quote is a literal retained-passage substring |
+| [Hosted 3](quote-fix-hosted-3.json) | Success | 13.667s | 13.015s | 0.02069650 | Public hosted API; five Questions; every public quote is a literal retained-passage substring |
+
+All three used real Exa research, structured generation and positive model review,
+with three paid calls per request. The first browser response was also checked
+for exact public-quote substring matches. Its [Quiz screenshot](screenshots/quote-fix-hosted-1-quiz-mobile.png)
+and [Result screenshot](screenshots/quote-fix-hosted-1-result-mobile.png) were
+opened for agent visual inspection. This is not human quality review.
+
+The three hosted samples reported US$0.062796 in usage.cost. The six agent
+before/after diagnostic and verification attempts for this fix together reported
+US$0.12160575. The user's earlier attempts are not included because their usage
+records were unavailable. These figures are available provider metadata, not
+billing reconciliation or a success-rate guarantee.
+
+The deterministic captured failure and the minimal line-wrap cases pass; changed
+content and gap bridges still fail. Both independent code-review axes found no
+issues in this repair. There is no temporary production debug logging to remove.
+Unused provider reasoning fields were omitted from retained response subsets;
+content, annotations, refusal, model and available usage remain sufficient to
+replay the actual bug. The replay was rerun successfully after that minimisation.
+
+Actual hosted 90-second deadline expiry was not deliberately induced, as before.
+This fix does not change deadlines, model settings, prompts or the maximum call
+count. Model review remains fallible and genuinely unsupported outputs may still
+be withheld. The confirmed false rejection from PDF whitespace is fixed.
+
+A final boundary regression checks a model quote padded with whitespace that
+would become shorter than the public Citation minimum after matching. The
+canonical Citation is now revalidated before review, returning evidence_quote
+rather than an uncaught final-schema error. That test was red before the guard;
+all 45 API tests pass afterward. This preserves existing schema constraints and
+does not change valid-quote matching. The guard is commit `6d7ce78`; the earlier
+three hosted records above explicitly identify the main fix at `4473724`.
+
+The final guard deployment is READY and verified in
+[final deployment metadata](quote-fix-final-deployment.json). One additional
+bounded [fresh hosted request](quote-fix-hosted-final.json) against exact commit
+`6d7ce78ef61db13c5eddc198a67b6fd326c50828` returned HTTP 200, five Questions,
+five Sources and 14 passages in **14.650s** (backend 14.192s), with every public
+quote a verbatim retained-passage substring. Its reported usage.cost is
+US$0.02134225. Thus all four fresh hosted verification attempts after the core
+fix succeeded, including one complete browser journey. The seven agent
+before/after observations for this repair reported US$0.142948 total; this is
+available usage metadata, not a billing reconciliation. The final automated
+count is **53**: 45 API tests, four Score tests and four browser tests.

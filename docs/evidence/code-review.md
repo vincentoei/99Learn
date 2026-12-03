@@ -121,3 +121,42 @@ addressed. Spec — one P3 evidence discrepancy resolved, zero blocking violatio
 The follow-up changes affect verification instrumentation and records only.
 Syntax/format checks pass. Existing paid observations were preserved, not rerun
 or relabelled as if they used the new counter. Deployed application code is unchanged.
+
+## PDF quote-validation repair review
+
+Fixed point: `aacea08`; reviewed commit:
+`44737241468a64a92a59601aef629fb58a97251e`.
+Diff: `git diff aacea08...4473724`.
+Two fresh-context reviewers inspected the code and evidence independently.
+
+### Standards
+
+No substantive violations or actionable baseline smells found. Matching stays
+inside one retained passage, preserves literal words/case/punctuation and returns
+the original substring before review, respecting ADR 0001. The typed diagnostic
+field matches the generated API contract. Fixture provenance distinguishes real
+research/generation from synthetic review. Conventional Commit format follows
+AGENTS.md. The reviewer made no edits or paid/provider requests.
+
+### Spec
+
+No bug/spec findings. The matcher escapes all non-whitespace content and requires
+positive whitespace between literal chunks. It cannot join separate passages or
+invent wording. Citations are replaced with the actual retained substring before
+independent review and public serialization. Structural, reference, distinct-wording
+and positive-review gates remain enforced. Fixed diagnostic categories contain no
+candidate text. The replay's synthetic review and the separate live observations
+are labelled correctly. Changes remain within issue #2 and the reported rejection.
+The reviewer independently ran all 44 API tests successfully, without paid calls.
+
+Summary: Standards — zero findings. Spec — zero findings. Hosted verification,
+pending at review time, subsequently passed all three fixed fresh samples; see
+[the repair evidence](quote-validation-fix.md). Data minimisation later omitted
+unused provider reasoning fields; the deterministic replay still passes.
+
+A subsequent boundary test exposed that whitespace padding could satisfy the
+model's input quote length but produce an undersized canonical substring. Commit
+`6d7ce78` revalidates the matched Citation before paid review. The new API test
+went from an uncaught schema error to the expected safe evidence_quote rejection;
+all 45 API tests and strict Python checks pass. This retains the same positive
+quote semantics and reuses the existing Citation schema.

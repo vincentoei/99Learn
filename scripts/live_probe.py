@@ -69,7 +69,16 @@ class RecordingTransport(httpx.AsyncBaseTransport):
                                 "finish_reason": data["choices"][0].get(
                                     "finish_reason"
                                 ),
-                                "message": message,
+                                "message": {
+                                    name: message[name]
+                                    for name in (
+                                        "role",
+                                        "content",
+                                        "annotations",
+                                        "refusal",
+                                    )
+                                    if name in message
+                                },
                             }
                         ],
                     }

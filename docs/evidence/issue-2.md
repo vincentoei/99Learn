@@ -16,7 +16,7 @@ Started from fetched, fast-forwarded `main` at `71766ed`, branch
 | 6 | One Question; preserved navigation; progress; no incomplete submit; correctness hidden | The generated-Quiz browser test traverses Next.js → FastAPI → fixture OpenRouter, checks disabled incomplete submission, keyboard selection, backward navigation, progress and preserved answers after reload. It asserts no correct-answer or evidence UI before submission. The browser intentionally receives the answer key for self-study. |
 | 7 | TypeScript equal-weight Score and complete evidence-bearing Results; session only | Four Score tests use literal expectations: 5/5=100%, 0/5=0%, 3/5=60%, incomplete throws. No timing input exists. Browser checks the 3/5 Result, all selections/correct answers, explanations, expanded passage, Source link, unknown Publication date, separate retrieval time and Result restoration. State uses tab sessionStorage; no database. |
 | 8 | Bounded pipeline, deadline/output limits, actual settings/usage | Maximum three paid calls; no repair/retry/fallback loop. `asyncio.timeout` spans the pipeline with 90 seconds maximum. Provider output caps: 1 MB per response; 1,500/6,500/2,200 output tokens; retained context 1,600 characters per span, 16,000 total. API test cancels a delayed boundary under a shortened test deadline. Metadata contains actual model/provider and numeric usage/cost when returned. Final live elapsed time: 13.045 seconds. Local rewrite timeout is 95 seconds. Deployed Python function timeout is verified at 95s; actual hosted 90s expiry was not induced (see deployment smoke). |
-| 9 | Public API fixture tests, denied codes, valid/evidence-free output, independent scoring and browser journey | **44 API tests**, **4 TypeScript Score tests**, **4 browser tests** pass. API tests substitute only the external HTTP transport. Browser generation/attempt/Result journey uses the full application and fixture provider; the loading/failure test separately stubs the browser response. These fixture passes are distinct from the live runs below. |
+| 9 | Public API fixture tests, denied codes, valid/evidence-free output, independent scoring and browser journey | **45 API tests**, **4 TypeScript Score tests**, **4 browser tests** pass. API tests substitute only the external HTTP transport. Browser generation/attempt/Result journey uses the full application and fixture provider; the loading/failure test separately stubs the browser response. These fixture passes are distinct from the live runs below. |
 | 10 | Early bounded real integration; retain actual result/failure, excerpts, latency and usage | The first real request and corrected success ran before extended UI implementation. All four actual attempts are retained below, including failure and rejected candidate. Final supported path succeeds with explicitly selected Exa and structured generation/review. Initial model/settings failure was corrected, not hidden. No repeated automatic generation or repair was introduced. |
 | 11 | Attempt early Vercel frontend/backend smoke; record result; local reproducibility | [Deployment smoke](deployment-smoke.md) retains the initial missing-credentials failure and the subsequent authenticated deployment. Both projects are now live; backend/frontend health and rejected codes pass. A real hosted browser generation/attempt/Result journey succeeds in 13.022s. Deployed function timeout is 95s. **Not induced:** actual hosted 90s expiry; cancellation is fixture-tested. No deployment protection change was needed. |
 
@@ -50,7 +50,7 @@ model review and agent visual inspection are separate; no human review is claime
 
 ## Validation
 
-- `uv run --no-env-file --directory backend python -m pytest`: 44 passed after the PDF-whitespace regression fix.
+- `uv run --no-env-file --directory backend python -m pytest`: 45 passed after the PDF-whitespace regression fix and canonical-length guard.
 - `uv run --no-env-file --directory backend mypy main.py models.py provider.py pipeline.py`: clean.
 - `uv run --no-env-file --directory backend ruff check .`: clean.
 - `npm --prefix frontend test`: 4 passed.
@@ -127,7 +127,19 @@ missing word separators, fabricated references and excerpt-gap bridges.
 
 [Bug diagnosis, regression and live verification](quote-validation-fix.md)
 records the reproduction and fix separately from the earlier historical runs.
-There are now 44 API tests, plus the existing four Score and four browser tests.
+There are now 45 API tests, plus the existing four Score and four browser tests.
 The shared public failure contract includes a safe `validation_check` category
 so future genuine rejections can be distinguished without exposing content or
 credentials. No retry/repair loop or extra call was added.
+
+The PDF-whitespace repair is deployed as backend source `4473724`. Three fixed
+fresh hosted attempts after that deployment all succeeded (15.065s, 14.399s,
+13.667s); one completed the entire browser journey. Public quotes were verified
+against the original retained passages. [Repair evidence](quote-validation-fix.md)
+records the captured regression, 53 passing automated tests, independent review,
+exact deployment metadata and the remaining hosted timeout-expiry limitation.
+
+Final Citation-boundary guard `6d7ce78` is deployed and its additional fresh
+hosted request succeeded in 14.650s. Across the core fix and guard, all four fresh
+hosted verification attempts succeeded. The final count is 45 API + four Score +
+four browser tests (53), with literal public quotes verified in every hosted result.

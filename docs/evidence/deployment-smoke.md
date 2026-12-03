@@ -75,3 +75,12 @@ POSTs and asserts exactly one for future successful runs; no additional paid
 request was made solely to rerun this instrumentation change. The upload
 manifest's final ignore-file size/hash was also reconciled against the deployed
 configuration and tracked application inputs checked against commit `172d271`.
+
+## Subsequent PDF quote-validation repair
+
+After the user reported repeated validation failures, backend `4473724` fixed
+false rejection of quotes differing only in PDF whitespace. The same frontend
+URL and code now use that corrected backend. [Repair evidence](quote-validation-fix.md)
+records a deterministic real-response regression, 53 passing tests including the final canonical-length guard, independent
+review and three consecutive fixed fresh hosted successes. Original deployment
+records above remain historical observations, including their failures.

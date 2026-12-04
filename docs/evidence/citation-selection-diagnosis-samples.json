@@ -1,0 +1,181 @@
+{
+  "note": "Bounded diagnostic observations before the repair, not a reliability estimate. Four local and twelve hosted requests. Full failed hosted response and rejected context retained alongside this summary. Positive raw traces remain local. Every request had at most three calls and no automatic retries.",
+  "samples": [
+    {
+      "artifact": "quote-rejection-followup-before-1.json",
+      "kind": "real_openrouter_attempt",
+      "attempted_at": "2026-12-03T17:42:20.393826+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 14893,
+      "calls": 3,
+      "reported_cost_usd": 0.020923749999999998
+    },
+    {
+      "artifact": "quote-rejection-followup-before-2.json",
+      "kind": "real_openrouter_attempt",
+      "attempted_at": "2026-12-03T17:45:58.390647+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 14263,
+      "calls": 3,
+      "reported_cost_usd": 0.02117125
+    },
+    {
+      "artifact": "quote-rejection-followup-before-3.json",
+      "kind": "real_openrouter_attempt",
+      "attempted_at": "2026-12-03T17:46:52.508068+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 13406,
+      "calls": 3,
+      "reported_cost_usd": 0.0210325
+    },
+    {
+      "artifact": "quote-rejection-followup-before-4.json",
+      "kind": "real_openrouter_attempt",
+      "attempted_at": "2026-12-03T17:48:55.388799+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 13562,
+      "calls": 3,
+      "reported_cost_usd": 0.02083
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-1.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:52:48.043861+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 15285,
+      "calls": 3,
+      "reported_cost_usd": 0.0217165
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-2.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:53:00.917616+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 12873,
+      "calls": 3,
+      "reported_cost_usd": 0.0217405
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-3.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:53:15.257958+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 14340,
+      "calls": 3,
+      "reported_cost_usd": 0.02124625
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-4.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:55:27.301561+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 13757,
+      "calls": 3,
+      "reported_cost_usd": 0.02114125
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-5.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:55:27.374947+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 13819,
+      "calls": 3,
+      "reported_cost_usd": 0.02076325
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-6.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:55:39.668858+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 12367,
+      "calls": 3,
+      "reported_cost_usd": 0.021264250000000002
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-7.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:55:40.074216+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 12699,
+      "calls": 3,
+      "reported_cost_usd": 0.021684250000000002
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-8.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:55:54.265533+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 14592,
+      "calls": 3,
+      "reported_cost_usd": 0.0211975
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-9.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T17:55:52.313613+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 12239,
+      "calls": 3,
+      "reported_cost_usd": 0.0207325
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-10.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T18:00:57.174833+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 16666,
+      "calls": 3,
+      "reported_cost_usd": 0.02178925
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-11.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T18:00:54.994037+00:00",
+      "http_status": 200,
+      "outcome": "success",
+      "validation_check": null,
+      "elapsed_ms": 14473,
+      "calls": 3,
+      "reported_cost_usd": 0.021194499999999998
+    },
+    {
+      "artifact": "quote-rejection-hosted-before-12.json",
+      "kind": "bounded_hosted_diagnostic_attempt",
+      "attempted_at": "2026-12-03T18:00:52.365786+00:00",
+      "http_status": 422,
+      "outcome": "invalid_candidate",
+      "validation_check": "evidence_quote",
+      "elapsed_ms": 11845,
+      "calls": 2,
+      "reported_cost_usd": 0.01738075
+    }
+  ]
+}

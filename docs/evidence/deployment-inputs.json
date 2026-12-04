@@ -1,0 +1,151 @@
+{
+  "backend": {
+    "framework": {
+      "name": "FastAPI",
+      "slug": "fastapi"
+    },
+    "files": [
+      {
+        "path": ".python-version",
+        "size": 8,
+        "sha": "21a6764e666784dd933f4fa5b97eee9615a404e5"
+      },
+      {
+        "path": ".vercelignore",
+        "size": 80,
+        "sha": "ea5cbb5d915a04d55ef99b1d59e58952ceef3110"
+      },
+      {
+        "path": "main.py",
+        "size": 4137,
+        "sha": "abfad283b88de74750e53b7ff8e3419b0171c711"
+      },
+      {
+        "path": "models.py",
+        "size": 3202,
+        "sha": "145e24fe706ab954c68f4a231473d7be3d52a0b3"
+      },
+      {
+        "path": "pipeline.py",
+        "size": 8344,
+        "sha": "cbde1fd8f375d4204aea291bdcf87eb4e925c076"
+      },
+      {
+        "path": "provider.py",
+        "size": 4855,
+        "sha": "a8e612b028efdef6889ec4f166dc113253b25fec"
+      },
+      {
+        "path": "pyproject.toml",
+        "size": 398,
+        "sha": "c9a5f66b53bd9f96c77c0233a705612f359ef9af"
+      },
+      {
+        "path": "uv.lock",
+        "size": 67398,
+        "sha": "c000f6343857009f909d59dcbf66de14241be099"
+      },
+      {
+        "path": "vercel.json",
+        "size": 132,
+        "sha": "cfa4bce6949151f2bf00b3aff71958f8b6a59c2a"
+      }
+    ],
+    "credentials_excluded": true,
+    "application_source_commit": "172d271",
+    "tracked_inputs_matching_commit": 8,
+    "note": "Reconciled against the final uploaded source configuration: next-env.d.ts is excluded and .vercelignore reflects the final deployed size/hash. Empty directory entries are omitted."
+  },
+  "frontend": {
+    "framework": {
+      "name": "Next.js",
+      "slug": "nextjs"
+    },
+    "files": [
+      {
+        "path": ".vercelignore",
+        "size": 140,
+        "sha": "6523548a91575c65463170e87efc0fe6e269df2a"
+      },
+      {
+        "path": "AGENTS.md",
+        "size": 1028,
+        "sha": "f072c62fd719ee3a6919db2aafebe6968cb3b332"
+      },
+      {
+        "path": "app/fonts/dm-sans.ttf",
+        "size": 240164,
+        "sha": "7e47b9a429a493edc94b4e12fd1a8f0122e4a196"
+      },
+      {
+        "path": "app/fonts/OFL.txt",
+        "size": 4388,
+        "sha": "71c38cbdca34524a0488c363faf299d4ba10ad3d"
+      },
+      {
+        "path": "app/globals.css",
+        "size": 8133,
+        "sha": "cd646b704de043571583a0298fa382935d6d3367"
+      },
+      {
+        "path": "app/layout.tsx",
+        "size": 575,
+        "sha": "f4f99ead23f29bc687a228dd59de73cfd75cf30c"
+      },
+      {
+        "path": "app/page.tsx",
+        "size": 15984,
+        "sha": "b35a3f3dbab482180a0d15a1d4be3a5aa60d1d5b"
+      },
+      {
+        "path": "lib/api.generated.ts",
+        "size": 7217,
+        "sha": "694db208062f67d161ac56ba8f94e54fd6f01681"
+      },
+      {
+        "path": "lib/quiz.ts",
+        "size": 299,
+        "sha": "a20d74d24d1d97c0a088c026bbf696d3ab786ffa"
+      },
+      {
+        "path": "lib/score.ts",
+        "size": 569,
+        "sha": "62a543a9e9b87e949a12de6e9ef83a324b9e495f"
+      },
+      {
+        "path": "next.config.ts",
+        "size": 365,
+        "sha": "28d184a79f45d75dd8f0718c5c45fe8a8cafd3d9"
+      },
+      {
+        "path": "package-lock.json",
+        "size": 286107,
+        "sha": "07933fd0db415f9065c2221d1ea99d63dc7e4251"
+      },
+      {
+        "path": "package.json",
+        "size": 943,
+        "sha": "9eb80a040f8cde13be5db79f1433660ba9c5619a"
+      },
+      {
+        "path": "postcss.config.mjs",
+        "size": 60,
+        "sha": "abdc868df95c5e759afe30b8434959c1916dba95"
+      },
+      {
+        "path": "tsconfig.json",
+        "size": 651,
+        "sha": "22981d1d96e31d70df9269eac3facff937400b3b"
+      },
+      {
+        "path": "vercel.json",
+        "size": 82,
+        "sha": "cc4ad9b6daf691e993e24d957478b6f13f34e682"
+      }
+    ],
+    "credentials_excluded": true,
+    "note": "Reconciled against the final uploaded source configuration: next-env.d.ts is excluded and .vercelignore reflects the final deployed size/hash. Empty directory entries are omitted.",
+    "application_source_commit": "172d271",
+    "tracked_inputs_matching_commit": 15
+  }
+}

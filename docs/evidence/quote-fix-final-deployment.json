@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-03T17:12:52.191534+00:00",
+  "application_source_commit": "6d7ce78ef61db13c5eddc198a67b6fd326c50828",
+  "deployment": {
+    "id": "dpl_HVEThPoAEwP4gbT7cxnVzbyPJWyS",
+    "url": "99learn-hi45ps58h-vincent-oeis-projects.vercel.app",
+    "status": "READY",
+    "runtime": "python3.12",
+    "timeout_seconds": 95
+  },
+  "health_status": 200
+}

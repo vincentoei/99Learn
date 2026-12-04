@@ -1,0 +1,404 @@
+{
+  "kind": "real_openrouter_attempt",
+  "attempted_at": "2026-12-03T16:01:31.321246+00:00",
+  "elapsed_ms": 15863,
+  "http_status": 200,
+  "provider_records": [
+    {
+      "http_status": 200,
+      "elapsed_ms": 6554,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 2233,
+        "completion_tokens": 409,
+        "total_tokens": 2642,
+        "cost": 0.01051525
+      },
+      "sources": [
+        {
+          "id": "s-ae4afe211f0a1938",
+          "url": "https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf",
+          "title": "15. Appraisal and Valuation",
+          "retrieved_at": "2026-12-03T16:01:22.011272Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-0af3322c236d6ed9",
+              "text": "The approach is based on the\n\n...\n\nProper comparisons between like properties are ideally based on an actual inspection.\n\n...\n\nroom count so that the utility of the data may be\n\n...\n\narm\u2019s length or open market transaction; size and topography of the lot."
+            }
+          ]
+        },
+        {
+          "id": "s-b5b69467e9a7162b",
+          "url": "https://selling-guide.fanniemae.com/sel/b4-1.3-08/comparable-sales",
+          "title": "Comparable Sales | Fannie Mae",
+          "retrieved_at": "2026-12-03T16:01:22.011272Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-8d4e01c4030f08cb",
+              "text": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+            }
+          ]
+        },
+        {
+          "id": "s-1dd26aee332dae6e",
+          "url": "https://www.mckissock.com/blog/appraisal/the-sales-comparison-approach-a-cornerstone-of-real-estate-appraisal/",
+          "title": "The Sales Comparison Approach to Appraisal | McKissock Learning",
+          "retrieved_at": "2026-12-03T16:01:22.011272Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-d2ff4d39589b0994",
+              "text": "Selection of Comparables: The appraiser selects properties\n\n...\n\n4. Adjustments for Differences: Adjustments are made to the sale prices of the comparables to account for differences in characteristics such as location, size, condition, and amenities."
+            }
+          ]
+        },
+        {
+          "id": "s-fd03a55795d9c018",
+          "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+          "title": "Comparable evidence in real estate valuation",
+          "retrieved_at": "2026-12-03T16:01:22.011272Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-ad0775e7a9ef5752",
+              "text": "### 2 General principles of comparable evidence\n\nA comparable can be defined as an item of information used during the valuation process as \nevidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being"
+            }
+          ]
+        },
+        {
+          "id": "s-132846a37c10d772",
+          "url": "https://parea.appraisalinstitute.org/web_objects/CR/CN10/resources/new/CN10_Resource18_Sales_Comparison_Approach_Adjustments_Guidance.pdf",
+          "title": "Market Conditions: GLA: Garage/Carport: Amenities:",
+          "retrieved_at": "2026-12-03T16:01:22.011272Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-95d9d8379207a2fd",
+              "text": "Condition: 15252 N 100th Street, Unit 1156 has not\n\n...\n\nthe interior photographs from the MLS resource. Based on a comparison with 15252 N 100th Street, \nUnit 1258, which has been updated similar to the subject, you could support a condition adjustment."
+            }
+          ]
+        }
+      ],
+      "provider_error": null
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 5783,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 1825,
+        "completion_tokens": 939,
+        "total_tokens": 2764,
+        "cost": 0.00559425
+      },
+      "sources": [],
+      "provider_error": null
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 3514,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 2640,
+        "completion_tokens": 278,
+        "total_tokens": 2918,
+        "cost": 0.003231
+      },
+      "sources": [],
+      "provider_error": null
+    }
+  ],
+  "response": {
+    "outcome": "success",
+    "quiz": {
+      "questions": [
+        {
+          "id": "q1",
+          "text": "According to the Fannie Mae passage, which factor is listed as one of the characteristics comparable sales should have?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Roof color"
+            },
+            {
+              "id": "B",
+              "text": "Site"
+            },
+            {
+              "id": "C",
+              "text": "School mascot"
+            },
+            {
+              "id": "D",
+              "text": "Mailbox style"
+            }
+          ],
+          "correct_choice_id": "B",
+          "explanation": "The passage says comparable sales should have similar physical and legal characteristics, and it lists \"site\" among those characteristics.",
+          "citations": [
+            {
+              "source_id": "s-b5b69467e9a7162b",
+              "passage_id": "p-8d4e01c4030f08cb",
+              "quote": "These characteristics include, but are not limited to, site, room count, finished area, style, and condition."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "What does the California appraisal passage say is ideally used for proper comparisons between like properties?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "An actual inspection"
+            },
+            {
+              "id": "B",
+              "text": "A newspaper ad"
+            },
+            {
+              "id": "C",
+              "text": "A phone call only"
+            },
+            {
+              "id": "D",
+              "text": "A tax bill"
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "The passage directly states that proper comparisons between like properties are ideally based on an actual inspection.",
+          "citations": [
+            {
+              "source_id": "s-ae4afe211f0a1938",
+              "passage_id": "p-0af3322c236d6ed9",
+              "quote": "Proper comparisons between like properties are ideally based on an actual inspection."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "If comparable sales are outside the subject property's market area, what should the appraiser make if warranted?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "A refund"
+            },
+            {
+              "id": "B",
+              "text": "A legal claim"
+            },
+            {
+              "id": "C",
+              "text": "Location adjustments"
+            },
+            {
+              "id": "D",
+              "text": "A new floor plan"
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "The Fannie Mae passage says the appraiser should make location adjustments if warranted when using comparable sales outside the subject's market area.",
+          "citations": [
+            {
+              "source_id": "s-b5b69467e9a7162b",
+              "passage_id": "p-8d4e01c4030f08cb",
+              "quote": "make location adjustments if warranted."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "In the McKissock passage, what type of differences are adjusted for when comparing sales?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Only taxes"
+            },
+            {
+              "id": "B",
+              "text": "Only age"
+            },
+            {
+              "id": "C",
+              "text": "Only zoning"
+            },
+            {
+              "id": "D",
+              "text": "Location, size, condition, and amenities"
+            }
+          ],
+          "correct_choice_id": "D",
+          "explanation": "The passage says adjustments are made for differences in characteristics such as location, size, condition, and amenities.",
+          "citations": [
+            {
+              "source_id": "s-1dd26aee332dae6e",
+              "passage_id": "p-d2ff4d39589b0994",
+              "quote": "Adjustments are made to the sale prices of the comparables to account for differences in characteristics such as location, size, condition, and amenities."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "text": "According to the RICS passage, a comparable transaction should be what kind of transaction in the market?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "A one-day event"
+            },
+            {
+              "id": "B",
+              "text": "A cash-only deal"
+            },
+            {
+              "id": "C",
+              "text": "An arm's-length transaction"
+            },
+            {
+              "id": "D",
+              "text": "A family gift"
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "The RICS passage says comparable evidence should be \"the result of an arm's-length transaction in the market.\"",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-ad0775e7a9ef5752",
+              "quote": "the result of an arm\u2019s-length transaction in the market"
+            }
+          ]
+        }
+      ],
+      "topic": "Property valuation fundamentals: comparable sales, location and condition",
+      "difficulty": "easy",
+      "sources": [
+        {
+          "id": "s-ae4afe211f0a1938",
+          "url": "https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf",
+          "title": "15. Appraisal and Valuation",
+          "retrieved_at": "2026-12-03T16:01:22.014573Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-0af3322c236d6ed9",
+              "text": "The approach is based on the\n\n...\n\nProper comparisons between like properties are ideally based on an actual inspection.\n\n...\n\nroom count so that the utility of the data may be\n\n...\n\narm\u2019s length or open market transaction; size and topography of the lot."
+            }
+          ]
+        },
+        {
+          "id": "s-b5b69467e9a7162b",
+          "url": "https://selling-guide.fanniemae.com/sel/b4-1.3-08/comparable-sales",
+          "title": "Comparable Sales | Fannie Mae",
+          "retrieved_at": "2026-12-03T16:01:22.014573Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-8d4e01c4030f08cb",
+              "text": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+            }
+          ]
+        },
+        {
+          "id": "s-1dd26aee332dae6e",
+          "url": "https://www.mckissock.com/blog/appraisal/the-sales-comparison-approach-a-cornerstone-of-real-estate-appraisal/",
+          "title": "The Sales Comparison Approach to Appraisal | McKissock Learning",
+          "retrieved_at": "2026-12-03T16:01:22.014573Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-d2ff4d39589b0994",
+              "text": "Selection of Comparables: The appraiser selects properties\n\n...\n\n4. Adjustments for Differences: Adjustments are made to the sale prices of the comparables to account for differences in characteristics such as location, size, condition, and amenities."
+            }
+          ]
+        },
+        {
+          "id": "s-fd03a55795d9c018",
+          "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+          "title": "Comparable evidence in real estate valuation",
+          "retrieved_at": "2026-12-03T16:01:22.014573Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-ad0775e7a9ef5752",
+              "text": "### 2 General principles of comparable evidence\n\nA comparable can be defined as an item of information used during the valuation process as \nevidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being"
+            }
+          ]
+        },
+        {
+          "id": "s-132846a37c10d772",
+          "url": "https://parea.appraisalinstitute.org/web_objects/CR/CN10/resources/new/CN10_Resource18_Sales_Comparison_Approach_Adjustments_Guidance.pdf",
+          "title": "Market Conditions: GLA: Garage/Carport: Amenities:",
+          "retrieved_at": "2026-12-03T16:01:22.014573Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-95d9d8379207a2fd",
+              "text": "Condition: 15252 N 100th Street, Unit 1156 has not\n\n...\n\nthe interior photographs from the MLS resource. Based on a comparison with 15252 N 100th Street, \nUnit 1258, which has been updated similar to the subject, you could support a condition adjustment."
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "generated_at": "2026-12-03T16:01:31.320478Z",
+        "elapsed_ms": 15861,
+        "deadline_seconds": 90.0,
+        "search_engine": "exa",
+        "calls": [
+          {
+            "stage": "research",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 1500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 6555,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 2233,
+              "completion_tokens": 409,
+              "total_tokens": 2642,
+              "cost": 0.01051525
+            }
+          },
+          {
+            "stage": "generation",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 6500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 5784,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 1825,
+              "completion_tokens": 939,
+              "total_tokens": 2764,
+              "cost": 0.00559425
+            }
+          },
+          {
+            "stage": "review",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 2200,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 3515,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 2640,
+              "completion_tokens": 278,
+              "total_tokens": 2918,
+              "cost": 0.003231
+            }
+          }
+        ],
+        "review_notice": "Model review is fallible and does not guarantee correctness."
+      }
+    }
+  }
+}

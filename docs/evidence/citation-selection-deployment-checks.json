@@ -1,0 +1,35 @@
+{
+  "backend_deployment_id": "dpl_H4KfLkKKJ9HWnUP3mA2RMZKjeTUz",
+  "backend_code_commit": "0c2ec67e0228fb150cd499cfa942f6218d66385a",
+  "checks": {
+    "citation-selection-live.json": {
+      "citation_count": 5,
+      "all_quotes_equal_retained_passages": true,
+      "three_completed_calls": true
+    },
+    "citation-selection-hosted-browser.json": {
+      "citation_count": 5,
+      "all_quotes_equal_retained_passages": true,
+      "three_completed_calls": true
+    },
+    "https://99learn-api.vercel.app": {
+      "health": 200,
+      "missing_and_invalid_code": [
+        403,
+        403
+      ]
+    },
+    "https://99learn-web.vercel.app": {
+      "health": 200,
+      "missing_and_invalid_code": [
+        403,
+        403
+      ]
+    }
+  },
+  "deployment": {
+    "ready_state": "READY",
+    "runtime": "python3.12",
+    "max_duration_seconds": 95
+  }
+}

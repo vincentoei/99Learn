@@ -1,0 +1,220 @@
+// One paid browser request through the deployed Next.js -> FastAPI pipeline.
+// Run: node scripts/hosted_browser_smoke.mjs <frontend-origin> [output-json]
+// Uses the local ignored .env code. Never prints credentials or request headers.
+import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { basename, dirname, resolve } from "node:path";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const require = createRequire(resolve(root, "frontend/package.json"));
+const { chromium } = require("playwright");
+const settings = Object.fromEntries(
+  readFileSync(resolve(root, ".env"), "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line && !line.startsWith("#"))
+    .map((line) => {
+      const index = line.indexOf("=");
+      return [line.slice(0, index), line.slice(index + 1)];
+    }),
+);
+const code = settings.DEMO_ACCESS_CODE;
+assert(code, "Set DEMO_ACCESS_CODE in the ignored root .env first.");
+const origin = new URL(process.argv[2]).origin;
+const destination = resolve(
+  root,
+  process.argv[3] ?? "docs/evidence/hosted-browser.json",
+);
+const screenshotPrefix = process.argv[3]
+  ? basename(destination, ".json")
+  : "hosted";
+mkdirSync(dirname(destination), { recursive: true });
+const result = {
+  kind: "real_hosted_browser_attempt",
+  attempted_at: new Date().toISOString(),
+  frontend_origin: origin,
+  generation_requests: 0,
+  generation_request_count_method:
+    "Observed outgoing POST /api/quizzes requests",
+  checks: [],
+};
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({
+  viewport: { width: 390, height: 844 },
+  reducedMotion: "reduce",
+});
+page.setDefaultTimeout(15_000);
+page.on("request", (request) => {
+  if (
+    request.url() === `${origin}/api/quizzes` &&
+    request.method() === "POST"
+  ) {
+    result.generation_requests++;
+  }
+});
+try {
+  const navigation = await page.goto(origin, { timeout: 30_000 });
+  assert.equal(navigation.status(), 200);
+  await page
+    .getByRole("heading", {
+      name: "Build your property knowledge.",
+      exact: true,
+    })
+    .waitFor();
+  result.checks.push("public generation screen loads");
+  // Inspect actual public JavaScript assets, never request or log secrets remotely.
+  const scripts = await page
+    .locator("script[src]")
+    .evaluateAll((nodes) => nodes.map((node) => node.src));
+  let checkedAssets = 0;
+  for (const url of [...new Set(scripts)]) {
+    if (new URL(url).origin !== origin) continue;
+    const response = await page.request.get(url);
+    assert(response.ok());
+    const text = await response.text();
+    for (const name of ["DEMO_ACCESS_CODE", "OPENROUTER_API_KEY"]) {
+      if (settings[name])
+        assert(
+          !text.includes(settings[name]),
+          "Secret found in public JavaScript",
+        );
+    }
+    checkedAssets++;
+  }
+  result.public_client_assets_checked = checkedAssets;
+  await page.getByLabel("Demo access code").fill(code);
+  const started = Date.now();
+  const generated = page.waitForResponse(
+    (response) =>
+      response.url() === `${origin}/api/quizzes` &&
+      response.request().method() === "POST",
+    { timeout: 105_000 },
+  );
+  await page
+    .getByRole("button", { name: "Generate a Quiz", exact: true })
+    .click();
+  await page
+    .getByRole("status")
+    .filter({ hasText: "Researching, generating and reviewing" })
+    .waitFor();
+  const response = await generated;
+  result.generation_http_status = response.status();
+  result.generation_elapsed_ms = Date.now() - started;
+  result.response = await response.json();
+  if (result.response.outcome !== "success") {
+    await page.getByRole("main").getByRole("alert").waitFor();
+    result.checks.push(
+      "live generation failure withheld candidate and showed actionable error",
+    );
+    throw new Error(`Hosted generation returned ${result.response.outcome}`);
+  }
+  assert.equal(result.response.quiz.questions.length, 5);
+  await page.getByRole("radio").first().waitFor();
+  assert(
+    await page
+      .getByRole("button", { name: "Submit Quiz", exact: true })
+      .isDisabled(),
+  );
+  assert.equal(
+    await page.getByText("Correct answer", { exact: true }).count(),
+    0,
+  );
+  result.checks.push(
+    "five Questions received; incomplete submission blocked; correctness hidden",
+  );
+  for (let index = 0; index < 5; index++) {
+    await page.getByRole("radio").first().check();
+    if (index < 4)
+      await page
+        .getByRole("button", { name: "Next Question", exact: true })
+        .click();
+  }
+  assert(
+    !(await page
+      .getByRole("button", { name: "Submit Quiz", exact: true })
+      .isDisabled()),
+  );
+  assert.equal(
+    await page.getByText("Correct answer", { exact: true }).count(),
+    0,
+  );
+  await page.screenshot({
+    path: resolve(
+      root,
+      `docs/evidence/screenshots/${screenshotPrefix}-quiz-mobile.png`,
+    ),
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Submit Quiz", exact: true }).click();
+  await page
+    .getByRole("heading", { name: "Your Result", exact: true })
+    .waitFor();
+  assert.equal(
+    await page.getByText("Correct answer", { exact: true }).count(),
+    5,
+  );
+  assert.equal(
+    await page.getByText("Your selection", { exact: true }).count(),
+    5,
+  );
+  await page.locator("summary").first().click();
+  assert(await page.locator("blockquote").first().isVisible());
+  assert(
+    await page
+      .getByRole("link", { name: /Open Source/ })
+      .first()
+      .isVisible(),
+  );
+  result.result_summary = await page.locator(".score").innerText();
+  result.checks.push(
+    "complete attempt submitted; Result, selections, correct answers and expanded Source evidence visible",
+  );
+  result.horizontal_overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > innerWidth,
+  );
+  assert(!result.horizontal_overflow);
+  assert(
+    !(
+      await page.evaluate(() => sessionStorage.getItem("99learn-session-v1"))
+    ).includes(code),
+  );
+  await page.screenshot({
+    path: resolve(
+      root,
+      `docs/evidence/screenshots/${screenshotPrefix}-result-mobile.png`,
+    ),
+    fullPage: true,
+  });
+  result.checks.push(
+    "mobile layout without horizontal overflow; code absent from sessionStorage",
+  );
+  assert.equal(
+    result.generation_requests,
+    1,
+    "Expected one generation request",
+  );
+  result.checks.push("exactly one outgoing generation request observed");
+  result.outcome = "passed";
+} catch (error) {
+  result.outcome = "failed";
+  result.error = error.message;
+  process.exitCode = 1;
+} finally {
+  await browser.close();
+  let serialized = JSON.stringify(result, null, 2);
+  for (const name of ["DEMO_ACCESS_CODE", "OPENROUTER_API_KEY"]) {
+    if (settings[name])
+      serialized = serialized.replaceAll(settings[name], "[REDACTED]");
+  }
+  writeFileSync(destination, serialized + "\n");
+  console.log(
+    JSON.stringify({
+      outcome: result.outcome,
+      generation_requests: result.generation_requests,
+      elapsed_ms: result.generation_elapsed_ms,
+      client_assets_checked: result.public_client_assets_checked,
+      error: result.error,
+    }),
+  );
+}

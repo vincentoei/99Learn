@@ -330,6 +330,21 @@
               }
             ],
             "title": "Offer Token"
+          },
+          "clarification_field": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "geography",
+                  "period"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification Field"
           }
         },
         "additionalProperties": false,

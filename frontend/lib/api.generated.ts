@@ -122,6 +122,8 @@ export interface components {
         | null;
       /** Offer Token */
       offer_token?: string | null;
+      /** Clarification Field */
+      clarification_field?: ("geography" | "period") | null;
     };
     /** GenerationRequest */
     GenerationRequest: {

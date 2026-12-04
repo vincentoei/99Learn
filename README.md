@@ -68,7 +68,8 @@ easy Difficulty. Only integer counts 5/10 and easy/medium/hard are supported.
 Missing/invalid access codes are rejected before provider work.
 
 1. A schema-constrained scope check extracts geography and historical periods
-   only from explicit input. Missing geography for local Topics returns
+   only from explicit input. Explicit geography and period form fields are
+   preserved independently of classifier omissions. Missing geography for local Topics returns
    `clarification`; fill in geography on the same screen and explicitly submit
    again with retained settings. Out-of-domain requests return `out_of_domain`
    with property examples and stop before research. The exact unrefined default

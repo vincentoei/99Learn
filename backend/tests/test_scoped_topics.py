@@ -542,3 +542,70 @@ async def test_a_recent_period_elsewhere_in_source_cannot_freshen_an_old_citatio
     )
     assert response.json()["outcome"] == "evidence_shortfall"
     assert "quiz" not in response.json()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("period", ["", "Q1 2020"])
+async def test_explicit_fields_survive_a_classifier_omission(monkeypatch, period):
+    def mutate(body, result):
+        scoped_fixture(
+            body, result
+        )  # Deliberately returns null geography and timeless.
+        message = result["choices"][0]["message"]
+        if "plugins" in body:
+            for annotation in message["annotations"]:
+                annotation["url_citation"]["content"] += (
+                    " Singapore residential price index in Q1 2020."
+                )
+        elif (
+            body.get("response_format", {}).get("json_schema", {}).get("name")
+            == "review"
+        ):
+            data = json.loads(message["content"])
+            for source in data["sources"]:
+                source.update(
+                    authority="statistics",
+                    geography="Singapore",
+                    segment="residential",
+                    metric="price index",
+                    reporting_period="Q1 2020",
+                )
+            message["content"] = json.dumps(data)
+
+    response, _ = await generate_with_fixture(
+        monkeypatch,
+        mutate,
+        payload={
+            "topic": "Property prices",
+            "geography": "Singapore",
+            "period": period,
+        },
+    )
+    assert response.status_code == 200, response.json().get("message")
+    context = response.json()["quiz"]["context"]
+    assert context["geography"] == "Singapore"
+    if period:
+        assert context["temporal_scope"] == "historical"
+        assert context["requested_period"] == "Q1 2020"
+
+
+@pytest.mark.asyncio
+async def test_missing_historical_period_identifies_the_clarification_field(
+    monkeypatch,
+):
+    def mutate(body, result):
+        scoped_fixture(body, result)
+        data = json.loads(result["choices"][0]["message"]["content"])
+        data.update(
+            temporal_scope="historical", location_dependent=True, geography="Singapore"
+        )
+        result["choices"][0]["message"]["content"] = json.dumps(data)
+
+    response, calls = await generate_with_fixture(
+        monkeypatch,
+        mutate,
+        payload={"topic": "Historical property valuation", "geography": "Singapore"},
+    )
+    assert response.json()["outcome"] == "clarification"
+    assert response.json()["clarification_field"] == "period"
+    assert len(calls) == 1

@@ -37,6 +37,7 @@ class Contract(BaseModel):
 
 
 Difficulty = Literal["easy", "medium", "hard"]
+ClarificationField = Literal["geography", "period"]
 
 
 class GenerationRequest(Contract):
@@ -199,3 +200,4 @@ class GenerationFailure(Contract):
     metadata: Metadata | None = None
     validation_check: ValidationCheck | None = None
     offer_token: str | None = None
+    clarification_field: ClarificationField | None = None

@@ -22,10 +22,15 @@ async def provider(request: httpx.Request) -> httpx.Response:
                 {
                     "in_domain": True,
                     "location_dependent": settings["topic"]
-                    == "Local property valuation principles",
+                    in {
+                        "Local property valuation principles",
+                        "Historical property valuation",
+                    },
                     "geography": settings["geography"] or None,
-                    "temporal_scope": "timeless",
-                    "requested_period": None,
+                    "temporal_scope": "historical"
+                    if settings["topic"] == "Historical property valuation"
+                    else "timeless",
+                    "requested_period": settings["period"] or None,
                 }
             )
         )

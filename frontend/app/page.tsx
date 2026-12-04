@@ -48,6 +48,10 @@ export default function Page() {
   const [period, setPeriod] = useState("");
   const [offerToken, setOfferToken] = useState("");
   const geographyInput = useRef<HTMLInputElement>(null);
+  const periodInput = useRef<HTMLInputElement>(null);
+  const [clarificationField, setClarificationField] = useState<
+    "geography" | "period" | null
+  >(null);
   const [refinementOpen, setRefinementOpen] = useState(false);
   const [refinement, setRefinement] = useState("");
   const refinementInput = useRef<HTMLInputElement>(null);
@@ -113,6 +117,15 @@ export default function Page() {
     setOfferToken("");
   }, [topic, count, difficulty, geography, period, refinement]);
 
+  useEffect(() => {
+    if (!loading && failureOutcome === "clarification") {
+      (clarificationField === "period"
+        ? periodInput
+        : geographyInput
+      ).current?.focus();
+    }
+  }, [loading, failureOutcome, clarificationField]);
+
   async function generate(acceptFiveToken = "") {
     setError("");
     setFailureOutcome(null);
@@ -140,7 +153,7 @@ export default function Page() {
         if (data.outcome !== "success") {
           setFailureOutcome(data.outcome);
           setOfferToken(data.offer_token ?? "");
-          if (data.outcome === "clarification") geographyInput.current?.focus();
+          setClarificationField(data.clarification_field ?? null);
         }
         setError(
           data.outcome !== "success"
@@ -296,6 +309,7 @@ export default function Page() {
                 </p>
                 <input
                   id="period"
+                  ref={periodInput}
                   type="text"
                   value={period}
                   maxLength={120}

@@ -316,6 +316,16 @@ async def normalize_context(
     explicit = " ".join((request.topic, request.refinement, request.geography))
     if scope.geography and not explicit_value(scope.geography, explicit):
         scope.geography = None
+    # Explicit form fields are authoritative even if classification omits them.
+    if request.geography:
+        scope.geography = request.geography
+    if request.period:
+        if request.period.casefold() in {"current", "latest", "now", "recent"}:
+            scope.temporal_scope = "current"
+            scope.requested_period = None
+        else:
+            scope.temporal_scope = "historical"
+            scope.requested_period = request.period
     if scope.temporal_scope != "timeless":
         scope.location_dependent = True
     if scope.location_dependent and not scope.geography:
@@ -323,6 +333,7 @@ async def normalize_context(
             "clarification",
             "Which geography or jurisdiction should this Topic cover? Add a country, city or jurisdiction below, then generate again. Your other settings are retained.",
             422,
+            clarification_field="geography",
         )
     if scope.temporal_scope == "historical" and (
         not scope.requested_period
@@ -335,6 +346,7 @@ async def normalize_context(
             "clarification",
             "Specify the historical Reporting period in the period field, then generate again.",
             422,
+            clarification_field="period",
         )
     return TopicContext(
         topic=request.topic, refinement=request.refinement, **scope.model_dump()

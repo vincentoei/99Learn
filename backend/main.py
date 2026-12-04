@@ -122,6 +122,7 @@ def create_app(
                     "outcome": failure.outcome,
                     "message": failure.message,
                     "validation_check": failure.validation_check,
+                    "clarification_field": failure.clarification_field,
                     "metadata": metadata(
                         provider, started, min(deadline_seconds, 90)
                     ).model_dump(mode="json"),

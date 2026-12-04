@@ -276,6 +276,7 @@ test("scoped controls survive clarification and an explicit five-Question offer 
   await expect(page.getByLabel("Difficulty", { exact: true })).toHaveValue(
     "hard",
   );
+  await expect(page.getByLabel("Geography or jurisdiction")).toBeFocused();
   await page.getByLabel("Geography or jurisdiction").fill("Singapore");
   await page.getByRole("button", { name: "Generate a Quiz" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
@@ -312,4 +313,23 @@ test("scoped controls survive clarification and an explicit five-Question offer 
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("historical clarification focuses the period field after controls are enabled", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByLabel("Property Topic", { exact: true })
+    .fill("Historical property valuation");
+  await page.getByLabel("Geography or jurisdiction").fill("Singapore");
+  await page.getByLabel("Demo access code").fill("browser-test-code");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Specify the historical Reporting period",
+  );
+  await expect(page.getByLabel("Reporting period (optional)")).toBeFocused();
+  await expect(page.getByLabel("Geography or jurisdiction")).toHaveValue(
+    "Singapore",
+  );
 });

@@ -105,7 +105,8 @@ flow first failed its new geography focus assertion, then passed after the fix.
 An additional historical clarification flow verifies period focus.
 
 Standards: **0 hard violations, 1 optional heuristic finding**; the separate
-focus defect is fixed.
+focus defect is fixed. The Standards reviewer independently confirmed the fix
+in `7a62bba`, with no new blockers.
 
 ### Spec
 
@@ -121,8 +122,6 @@ focus defect is fixed.
   passed with a deliberately omitting classifier.
 
 No other concrete missing requirements, wrong behavior or scope creep identified.
-The Standards reviewer independently confirmed the focus fix in `7a62bba`, with
-no new blockers.
 Conservative historical string matching and current-period parsing can reject
 usable evidence; these are documented honest shortfalls, not guaranteed coverage.
 
@@ -134,3 +133,10 @@ first failed, then passed, verifying that undated Sources stop after research.
 
 Spec: **2 findings, both fixed**. The live and human-quality verification limits above
 remain explicit.
+
+The Spec reviewer independently verified `d9206c0` with five focused cases covering
+both normalization findings and confirmed resolution with no remaining concrete
+blocker. Final regression totals: **122 API, 12 Chromium, 4 Score**; strict Python
+and TypeScript checking, Ruff, production build and generated-contract checks pass.
+Review totals: Standards **0 violations, 1 optional state-grouping heuristic**;
+Spec **2 findings, both fixed and rechecked**.

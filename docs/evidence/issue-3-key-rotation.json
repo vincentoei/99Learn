@@ -1,0 +1,165 @@
+{
+  "checked_at_utc": "2026-12-04T01:07:25.064271+00:00",
+  "deployment": {
+    "id": "dpl_4BK96hWGPhXtBaj2qbY7vXVmKBqa",
+    "url": "99learn-7ims6bjou-vincent-oeis-projects.vercel.app",
+    "name": "99learn-api",
+    "target": "production",
+    "readyState": "READY",
+    "createdAt": 1796346362459,
+    "aliases": [
+      "99learn-api.vercel.app",
+      "99learn-api-vincent-oeis-projects.vercel.app"
+    ]
+  },
+  "checks": [
+    {
+      "origin": "https://99learn-api.vercel.app",
+      "health_status": 200,
+      "healthy": true,
+      "missing_code_status": 403,
+      "missing_code_outcome": "access_denied"
+    },
+    {
+      "origin": "https://99learn-web.vercel.app",
+      "health_status": 200,
+      "healthy": true,
+      "missing_code_status": 403,
+      "missing_code_outcome": "access_denied"
+    }
+  ],
+  "generation_attempts": 1,
+  "provider_before": {
+    "limit": 2.5,
+    "limit_remaining": 2.49593634,
+    "limit_reset": null,
+    "usage": 0.00406366
+  },
+  "generation_elapsed_seconds": 11.133,
+  "generation_http_status": 200,
+  "generation_outcome": "success",
+  "question_count": 5,
+  "source_count": 5,
+  "validation_check": null,
+  "model_calls": [
+    {
+      "stage": "research",
+      "requested_model": "openai/gpt-5.4-mini",
+      "actual_model": "openai/gpt-5.4-mini",
+      "provider": "OpenAI",
+      "max_tokens": 1500,
+      "temperature": null,
+      "reasoning_effort": "low",
+      "elapsed_ms": 3471,
+      "status": "complete",
+      "usage": {
+        "prompt_tokens": 2215,
+        "completion_tokens": 518,
+        "total_tokens": 2733,
+        "cost": 0.01099225
+      }
+    },
+    {
+      "stage": "generation",
+      "requested_model": "openai/gpt-5.4-mini",
+      "actual_model": "openai/gpt-5.4-mini",
+      "provider": "OpenAI",
+      "max_tokens": 6500,
+      "temperature": null,
+      "reasoning_effort": "low",
+      "elapsed_ms": 4551,
+      "status": "complete",
+      "usage": {
+        "prompt_tokens": 2483,
+        "completion_tokens": 728,
+        "total_tokens": 3211,
+        "cost": 0.00513825
+      }
+    },
+    {
+      "stage": "review",
+      "requested_model": "openai/gpt-5.4-mini",
+      "actual_model": "openai/gpt-5.4-mini",
+      "provider": "OpenAI",
+      "max_tokens": 2200,
+      "temperature": null,
+      "reasoning_effort": "low",
+      "elapsed_ms": 2459,
+      "status": "complete",
+      "usage": {
+        "prompt_tokens": 4209,
+        "completion_tokens": 242,
+        "total_tokens": 4451,
+        "cost": 0.00424575
+      }
+    }
+  ],
+  "provider_after": {
+    "limit": 2.5,
+    "limit_remaining": 2.49593634,
+    "limit_reset": null,
+    "usage": 0.00406366
+  },
+  "previous_deployment": {
+    "id": "dpl_H4KfLkKKJ9HWnUP3mA2RMZKjeTUz",
+    "uid": null,
+    "url": "99learn-8ymi79prf-vincent-oeis-projects.vercel.app",
+    "name": "99learn-api",
+    "target": "production",
+    "readyState": "READY",
+    "status": null,
+    "createdAt": 1796321611949,
+    "alias": null,
+    "meta": null
+  },
+  "production_secret_update": {
+    "name": "OPENROUTER_API_KEY",
+    "project": "99learn-api",
+    "environment": "production",
+    "type": "Secret",
+    "update_succeeded": true,
+    "credential_recorded": false
+  },
+  "scope": "Redeployment of the existing production deployment with the supplied replacement key; not a deployment of the unmerged issue #3 branch.",
+  "reported_generation_cost_usd": 0.02037625,
+  "provider_counter_notice": "The refreshed key-level usage is US$0.00567356, while completed smoke-call records report US$0.02037625 for this attempt. The counters have not reconciled; retain both observations without treating either as an exact final invoice.",
+  "provider_refreshed": {
+    "observed_at_utc": "2026-12-04T01:08:36.607867+00:00",
+    "provider_key": {
+      "limit": 2.5,
+      "limit_remaining": 2.49432644,
+      "limit_reset": null,
+      "usage": 0.00567356,
+      "usage_daily": 0.00325996,
+      "usage_weekly": 0.00567356,
+      "usage_monthly": 0.00567356,
+      "include_byok_in_limit": false
+    }
+  },
+  "numeric_key_comparison": {
+    "observed_at_utc": "2026-12-04T01:09:19.113497+00:00",
+    "supplied_replacement": {
+      "limit": 2.5,
+      "limit_remaining": 2.49432644,
+      "limit_reset": null,
+      "usage": 0.00567356
+    },
+    "local_dotenv": {
+      "limit": 2.5,
+      "limit_remaining": 2.49432644,
+      "limit_reset": null,
+      "usage": 0.00567356
+    }
+  },
+  "local_configuration_check": {
+    "supplied_key_matches_current_root_dotenv": true,
+    "observed_at_utc": "2026-12-04T01:10:25.604696+00:00",
+    "note": "Observed after deployment; this record does not attribute the local .env change to the deployment operation."
+  },
+  "production_alias_verified": {
+    "alias": "99learn-api.vercel.app",
+    "deployment_id": "dpl_4BK96hWGPhXtBaj2qbY7vXVmKBqa",
+    "readyState": "READY",
+    "matches_new_deployment": true
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "runtime_events": [
+    {
+      "timestamp": "2026-12-04T04:51:10.738Z",
+      "requestId": "c2szp-1796359780611-45977b4e44c4",
+      "requestPath": "/api/quizzes",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "fixture_event": "provider_cancelled",
+      "elapsed_ms": 90000,
+      "request_read_timeout": 89.99958573000004
+    },
+    {
+      "timestamp": "2026-12-04T04:49:40.737Z",
+      "requestId": "c2szp-1796359780611-45977b4e44c4",
+      "requestPath": "/api/quizzes",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "fixture_event": "provider_started"
+    },
+    {
+      "timestamp": "2026-12-04T04:49:40.691Z",
+      "requestId": "h8lb9-1796359780558-6709ed3df591",
+      "requestPath": "/__verification/function-deadline",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "fixture_event": "function_ceiling_started"
+    },
+    {
+      "timestamp": "2026-12-04T04:47:53.360Z",
+      "requestId": "nhc7x-1796359583237-fc032db56caf",
+      "requestPath": "/api/quizzes",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "fixture_event": "provider_cancelled",
+      "elapsed_ms": 90000,
+      "request_read_timeout": 89.99961775599996
+    },
+    {
+      "timestamp": "2026-12-04T04:46:23.360Z",
+      "requestId": "nhc7x-1796359583237-fc032db56caf",
+      "requestPath": "/api/quizzes",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "fixture_event": "provider_started"
+    },
+    {
+      "timestamp": "2026-12-04T04:46:23.330Z",
+      "requestId": "v9ff7-1796359582937-d7340e24c562",
+      "requestPath": "/__verification/function-deadline",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "fixture_event": "function_ceiling_started"
+    }
+  ],
+  "invocations": [
+    {
+      "timestamp": "2026-12-04T04:51:11.092Z",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "requestId": "w422h-1796359871092-3f125b9b6b50",
+      "requestPath": "/api/examples/valuation-fundamentals",
+      "httpStatus": 200,
+      "errorCode": "",
+      "functionDurationMs": 4,
+      "runtime": "python3.12"
+    },
+    {
+      "timestamp": "2026-12-04T04:49:40.611Z",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "requestId": "c2szp-1796359780611-45977b4e44c4",
+      "requestPath": "/api/quizzes",
+      "httpStatus": 504,
+      "errorCode": "",
+      "functionDurationMs": 90003,
+      "runtime": "python3.12"
+    },
+    {
+      "timestamp": "2026-12-04T04:49:40.558Z",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "requestId": "h8lb9-1796359780558-6709ed3df591",
+      "requestPath": "/__verification/function-deadline",
+      "httpStatus": 504,
+      "errorCode": "timeout",
+      "functionDurationMs": 95001,
+      "runtime": "python3.12"
+    },
+    {
+      "timestamp": "2026-12-04T04:47:53.692Z",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "requestId": "wvxwf-1796359673692-411bec779b5b",
+      "requestPath": "/api/examples/valuation-fundamentals",
+      "httpStatus": 200,
+      "errorCode": "",
+      "functionDurationMs": 4,
+      "runtime": "python3.12"
+    },
+    {
+      "timestamp": "2026-12-04T04:46:23.237Z",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "requestId": "nhc7x-1796359583237-fc032db56caf",
+      "requestPath": "/api/quizzes",
+      "httpStatus": 504,
+      "errorCode": "",
+      "functionDurationMs": 90003,
+      "runtime": "python3.12"
+    },
+    {
+      "timestamp": "2026-12-04T04:46:22.937Z",
+      "deploymentId": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "requestId": "v9ff7-1796359582937-d7340e24c562",
+      "requestPath": "/__verification/function-deadline",
+      "httpStatus": 504,
+      "errorCode": "timeout",
+      "functionDurationMs": 95000,
+      "runtime": "python3.12"
+    }
+  ],
+  "deployments": {
+    "backend": {
+      "id": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+      "url": "99learn-timeout-api-c6c037-l1xutrppg-vincent-oeis-projects.vercel.app",
+      "readyState": "READY",
+      "functions": [
+        {
+          "path": "fastapi",
+          "runtime": "python3.12",
+          "timeout": 95,
+          "memorySize": 2048
+        }
+      ]
+    },
+    "frontend": {
+      "id": "dpl_7LMLf33veiqkVWCWykaubuxYuC36",
+      "url": "99learn-timeout-web-b5fd41-kmmh8cdci-vincent-oeis-projects.vercel.app",
+      "readyState": "READY",
+      "functions": [
+        {
+          "path": "index",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "_global-error",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "_global-error.rsc",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "_global-error.segments/_global-error/__PAGE__.segment.rsc",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "_global-error.segments/_tree.segment.rsc",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "index.rsc",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "index.segments/_tree.segment.rsc",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "index.segments/__PAGE__.segment.rsc",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "_not-found",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        },
+        {
+          "path": "_not-found.rsc",
+          "runtime": "nodejs26.x",
+          "timeout": 300,
+          "memorySize": 2048
+        }
+      ]
+    }
+  },
+  "production_checks": {
+    "https://99learn-web.vercel.app": {
+      "health": 200
+    },
+    "https://99learn-api.vercel.app": {
+      "health": 200
+    },
+    "production_test_route_absent": true
+  },
+  "notes": "Controlled fake-provider projects. Original production projects/configuration unchanged. Runtime records confirm provider cancellation at 90000ms and platform timeouts at 95000/95001ms on the two attempts.",
+  "cleanup": {
+    "backend": {
+      "name": "99learn-timeout-api-c6c037",
+      "deleted": true,
+      "verification": "Authenticated project inspect reports not found"
+    },
+    "frontend": {
+      "name": "99learn-timeout-web-b5fd41",
+      "deleted": true,
+      "verification": "Authenticated project inspect reports not found"
+    }
+  }
+}

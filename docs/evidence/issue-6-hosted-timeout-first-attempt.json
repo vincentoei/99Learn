@@ -1,0 +1,98 @@
+{
+  "kind": "controlled_hosted_deadline_verification",
+  "checked_at": "2026-12-04T04:46:17.334Z",
+  "source": {
+    "source_commit": "b4194c1c7650813d103398d581aacbb43c583704",
+    "source_sha256": {
+      "backend/.gitignore": "6fe16e5e5dad9408c6a9082604c816d8067641ae1b5e59aceb90eb51c1088c63",
+      "backend/.python-version": "aa0d6581054e6e4ff3f91839deca7a854ad37221b8784d060b42d0f847ff1a3b",
+      "backend/.vercelignore": "1a3c9a2b89ba14589c3d061de8aca2e6c650d4989435529f1e5ca6f107d1cf63",
+      "backend/examples/valuation-fundamentals.json": "beaa1899128b340158460eb585b2d3dbabbca70ca535a737c9f342923054e19f",
+      "backend/examples/valuation-fundamentals.md": "3c9689ad4a710b37cf4d85b2711dc827f20675f288a7a07915dfa58445c3beea",
+      "backend/main.py": "9cf966ee065b2ebad563391c5747b83b27828726c552e7a1749e6ff1ab612ecd",
+      "backend/models.py": "6ce11c9ff8ddd06ad7f2e231974e6b80462bf73bf370606ce3fa60189b439947",
+      "backend/offers.py": "7fb9e487fd902e5232e85a1be1af2a82779736f983d5ef50ee69267a74d9bce5",
+      "backend/pipeline.py": "def6803c148d93210344cd629c4f699bbd507502d6eca70bbe6078661090e04b",
+      "backend/provider.py": "a18b708f22c479caba6ef845a4f8d47931b6bce942a7da75f753fd7aed699bf3",
+      "backend/pyproject.toml": "0bd7b23932895b376c33b48f78c31acc2f3c35cf16d07e6844e2ac699361b965",
+      "backend/uv.lock": "1368c25d5419abf46bfc2f4f9ffa7c6fd3bb8369c1560fa07fb7441bb318ec2d",
+      "backend/vercel.json": "b80e6f367b411b02cc0160931c704230469c4d8ae32228645eb1f7b9efbf8586",
+      "frontend/.gitignore": "6fe16e5e5dad9408c6a9082604c816d8067641ae1b5e59aceb90eb51c1088c63",
+      "frontend/.vercelignore": "43b029e9bc5f06dc2b52a4df96647ffabd6e288308965198e5226ea09f8ee5c2",
+      "frontend/app/fonts/OFL.txt": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2",
+      "frontend/app/fonts/dm-sans.ttf": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+      "frontend/app/globals.css": "8c18f1e4fdb16897f528b1da7af8af90876cfd13fc486c76645617e4715333ba",
+      "frontend/app/layout.tsx": "bfa4107e843363516aa5062cb2645efd40d14c71ee95955f5e2c8916ac8665e3",
+      "frontend/app/page.tsx": "0faa8aaab24be0bd766ff61462a881f6ed0265dd3f1cfb1fb7b2600af67d0c2d",
+      "frontend/lib/api.generated.ts": "8c0bfc8567d36135c4633d2caa2b34d2ff3261b9da68b5b5881eb6c581275e7a",
+      "frontend/lib/exports.ts": "680fc18e87f75a83d5b14f2e9620bc30a01b281c589d87687081743ea7b289dc",
+      "frontend/lib/generation.ts": "d2aff5f7c773d748d187f55b54323b4da4523bc474372766d5ca42c3a2ffb8e3",
+      "frontend/lib/quiz.ts": "f50d310cec19025662d56968153917c8b890a938b37f12a3de4b3234f1fe6e73",
+      "frontend/lib/score.ts": "1ab7bc7b207242cf4fa565a1832e138e13ea3acb406afd870bbb3c7290becf5a",
+      "frontend/next.config.ts": "7a1009f0c11fb7f8a1a8a18fca85b722234fc7816f8b1811d1b41a70857ea33e",
+      "frontend/package-lock.json": "cefe18c6a4076d4a2c6dc3b29bd8d7f69285bf4d919829e413962089498d29c4",
+      "frontend/package.json": "8b7fea5faf18e9cf82859d8a2d3ee336f154c9fd621cb85322b4e76785499a53",
+      "frontend/playwright.config.ts": "e154b96a4f48fcdbc5cc52c786ee4d2a3930edc76856210a6f2144c7a9d3b54e",
+      "frontend/postcss.config.mjs": "a1a188221f064d964dd9958c3d48b0c23252fabbeb6099d95ee8e15c764718b0",
+      "frontend/tsconfig.json": "a8615e7a337f15b2d8b008b149cf973e074de21e5c7d896f271414997c2f057e",
+      "frontend/vercel.json": "bad479590ddc1feb7eded48273c96dd1d16a498c6d30900d0b8fa17c3c734945",
+      "frontend/vitest.config.ts": "7675cae1a1c373510d29f55b887f631d70d47210ae710ca44902a0c6cc300248"
+    },
+    "entrypoint": "Unmodified backend/main.py is application.py; temporary fixture is main.py",
+    "fixture_sha256": "5f96ff0cb60984483e6eb8eaa43104c9f1226ae292cb44e198fc50a3fe1ee1be",
+    "provider": "In-process httpx.MockTransport sleeps 120s; no paid network calls",
+    "application_deadline_seconds": 90,
+    "function_deadline_seconds": 95
+  },
+  "frontend": {
+    "id": "dpl_7LMLf33veiqkVWCWykaubuxYuC36",
+    "origin": "https://99learn-timeout-web-b5fd41.vercel.app"
+  },
+  "backend": {
+    "id": "dpl_3YFhwrmX827eK3gXFB6P7JHBcH9S",
+    "origin": "https://99learn-timeout-api-c6c037.vercel.app"
+  },
+  "provider": "In-process 120-second fake; zero OpenRouter network calls",
+  "checks": [
+    "Both actual hosted origins route and reject missing codes",
+    "Actual 90s application timeout through hosted Next.js rewrite: HTTP 504, no Quiz, focused error, retained Topic/count/Difficulty/code, enabled explicit retry, no automatic retry",
+    "After timeout: public saved recovery, complete Result, expanded Source, both matching exports, reload, no extra generation and no mobile overflow"
+  ],
+  "application": {
+    "http_status": 504,
+    "elapsed_ms": 90570,
+    "response": {
+      "outcome": "timeout",
+      "message": "Generation reached its 90-second deadline. No Quiz was published. Retry generation.",
+      "validation_check": null,
+      "clarification_field": null,
+      "metadata": {
+        "generated_at": "2026-12-04T04:47:53.359598Z",
+        "elapsed_ms": 90001,
+        "deadline_seconds": 90,
+        "search_engine": "exa",
+        "calls": [
+          {
+            "stage": "research",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": null,
+            "provider": null,
+            "max_tokens": 1500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 90000,
+            "status": "failed",
+            "usage": {}
+          }
+        ],
+        "review_notice": "Model review is fallible and does not guarantee correctness."
+      }
+    }
+  },
+  "function_ceiling": {
+    "transport_error": "apiRequestContext.get: read ETIMEDOUT",
+    "elapsed_ms": 38306
+  },
+  "outcome": "failed",
+  "error": "Expected values to be strictly equal:\n\nundefined !== 504\n"
+}

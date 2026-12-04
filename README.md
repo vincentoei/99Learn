@@ -315,8 +315,10 @@ The 90-second application deadline sits inside the deployed backend function's
 95-second limit and the browser's 95-second abort. The local Next.js proxy is
 configured for 95 seconds; Vercel's separate external-rewrite platform limit is
 [120 seconds](https://vercel.com/docs/limits#proxied-request-timeout).
-Hosted deadline expiry was not deliberately induced; local provider-boundary
-tests verify cancellation. This is a recorded limit, not a hosted timeout pass.
+Controlled isolated Vercel deployments verified the actual 90-second application
+timeout, 95-second platform cutoff and saved-Quiz recovery, using a slow fake
+provider and the unchanged application/frontend. See the [hosted timeout evidence](docs/evidence/issue-6-hosted-timeout.md).
+No paid provider call or production timeout injection was used.
 
 Repeat the **unpaid** hosted checks with both project URLs:
 
@@ -337,8 +339,9 @@ Hosted health/routing, denied codes, and a complete real generation/attempt/Resu
 browser journey were verified. The backend deployment reports Python 3.12 and a
 95-second function timeout. The initial authentication failure and a withheld
 hosted candidate are retained in [deployment smoke evidence](docs/evidence/deployment-smoke.md).
-Actual 90-second deadline expiry was not deliberately induced on the hosted
-provider path; provider-boundary tests cover cancellation.
+The subsequent [controlled hosted deadline check](docs/evidence/issue-6-hosted-timeout.md)
+closed the expiry verification gap. Local provider-boundary tests also cover
+cancellation. The real paid provider was not deliberately stalled.
 
 Provider implementation follows [OpenRouter web search](https://openrouter.ai/docs/guides/features/plugins/web-search)
 and [structured output](https://openrouter.ai/docs/guides/features/structured-outputs).

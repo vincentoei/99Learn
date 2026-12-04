@@ -51,4 +51,6 @@ selection/focus states and exports remain usable. Original issue #6 records
 and screenshots are preserved; this file records the subsequent palette.
 
 Verification limits remain: no physical-device, screen-reader or other-browser
-review, no new human Question-quality review, and no deliberate hosted timeout.
+review and no new human Question-quality review. The later
+[controlled hosted timeout verification](issue-6-hosted-timeout.md) separately
+closes the deadline-expiry gap.

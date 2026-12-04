@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-04T05:30:25.299Z",
+  "kind": "anonymous_public_access",
+  "branch": "main",
+  "authentication": "Fresh Chromium context, no storageState, Authorization headers or signed-in account",
+  "checks": [
+    {
+      "url": "https://github.com/vincentoei/99Learn",
+      "http_status": 200,
+      "signed_out_sign_in_link": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/main/README.md",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/main/backend/examples/valuation-fundamentals.json",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/health",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/examples/valuation-fundamentals",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/examples/professional-skills",
+      "http_status": 404,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/examples/buyer-objections",
+      "http_status": 404,
+      "authenticated": false
+    }
+  ],
+  "outcome": "passed"
+}

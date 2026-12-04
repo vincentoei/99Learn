@@ -1,0 +1,12 @@
+{
+  "base_commit": "a6e245be23f066cbc847c05c522ed86238502aef",
+  "sha256": {
+    "backend/pipeline.py": "def6803c148d93210344cd629c4f699bbd507502d6eca70bbe6078661090e04b",
+    "backend/provider.py": "a18b708f22c479caba6ef845a4f8d47931b6bce942a7da75f753fd7aed699bf3",
+    "backend/main.py": "36d1f88cec250d9135b9e0bc343a5542649380540f20a1e3d197dca7bbcd645f",
+    "backend/models.py": "1a8f778b4212af8e205bc5aea1590abeaa56e068b59ff15dc409b8881b7f6dc6",
+    "scripts/evaluate.py": "d9a9a7e086e435be239bce3fbc87fa32973cdfde6ebe42a1819943c7471077f1",
+    "scripts/live_probe.py": "95a306e57d9090a451e1747204b8efa29c4983c3bc722b73fb8c267c68c8ff21"
+  },
+  "notice": "Generation pipeline/provider unchanged from base. main/models include saved-example routing only; compare exact hashes or the final branch diff."
+}

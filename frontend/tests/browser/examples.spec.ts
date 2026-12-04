@@ -200,3 +200,65 @@ for (const unavailable of ["validation", "connection"]) {
     ).toHaveCount(0);
   });
 }
+
+for (const id of ["professional-skills", "buyer-objections"]) {
+  test(`evaluation example ${id} plays publicly with original evidence and exports`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const original = JSON.parse(
+      await readFile(`../backend/examples/${id}.json`, "utf8"),
+    );
+    let paidRequests = 0;
+    page.on("request", (request) => {
+      if (request.url().endsWith("/api/quizzes")) paidRequests++;
+    });
+    await page.goto("/");
+    await page.getByLabel("Saved Quiz").selectOption(id);
+    await page.screenshot({
+      path: `test-results/${id}-entry.png`,
+      fullPage: true,
+    });
+    await page
+      .getByRole("button", { name: "Play saved example", exact: true })
+      .click();
+    await expect(page.getByLabel("Saved example context")).toContainText(
+      "not refreshed",
+    );
+    await expect(page.getByText("Correct answer", { exact: true })).toHaveCount(
+      0,
+    );
+    for (let index = 0; index < 5; index++) {
+      const question = original.quiz.questions[index];
+      await expect(
+        page.getByRole("heading", { name: question.text, exact: true }),
+      ).toBeVisible();
+      await page.getByRole("radio").nth(0).check();
+      if (index < 4)
+        await page.getByRole("button", { name: "Next Question" }).click();
+    }
+    await page.getByRole("button", { name: "Submit Quiz" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Your Result", exact: true }),
+    ).toBeVisible();
+    await page.locator("details").first().locator("summary").click();
+    await expect(page.locator("blockquote").first()).toHaveText(
+      original.quiz.questions[0].citations[0].quote,
+    );
+    const downloaded = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download Result JSON" }).click();
+    const result = await jsonDownload(await downloaded);
+    expect(result.quiz).toEqual(original.quiz);
+    expect(result.origin.id).toBe(id);
+    expect(paidRequests).toBe(0);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: `test-results/${id}-result.png`,
+      fullPage: true,
+    });
+  });
+}

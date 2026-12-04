@@ -8,6 +8,11 @@ passages and Source metadata. This implements [issue #2](https://github.com/vinc
 [issue #5](https://github.com/vincentoei/99Learn/issues/5), and
 [issue #6](https://github.com/vincentoei/99Learn/issues/6).
 
+[Issue #7 evaluation and submission evidence](docs/evaluation/README.md) retains
+six fixed live requests, separate controlled cases, exact prompts and three real
+Quizzes. **Issue #7 remains incomplete: personal owner annotations are pending
+for 15 Questions.** The evidence ledger identifies every outstanding criterion.
+
 ## Local run
 
 Tested with Node **20.20.2**, npm **10.8.2**, Python **3.12.13**, and uv **0.11.14**.
@@ -52,11 +57,13 @@ trade-off, not secure examination software.
 
 ## Saved example and downloads
 
-**Play saved example** opens a real, previously generated five-Question easy
-valuation Quiz in the same Quiz/Result journey. No demo code, provider key,
+Choose one of three real five-Question easy Quizzes under **Saved Quiz**, then
+**Play saved example**: valuation fundamentals, a second valuation Quiz, or
+handling buyer objections. Each opens the same Quiz/Result journey. No demo code, provider key,
 generation credits or paid calls are needed for playback. Both local servers
 must be running; provider configuration is optional for this path.
-The public `GET /api/examples/valuation-fundamentals` endpoint validates the
+The public `GET /api/examples/{example_id}` endpoint accepts `valuation-fundamentals`,
+`professional-skills` or `buyer-objections` and validates the
 retained Quiz schema, counts, identifiers, distinct Questions/choices and
 Citation references/verbatim quotes using the same final Quiz contract as live
 generation. Missing or malformed records return HTTP 503 `example_unavailable`;
@@ -70,6 +77,9 @@ and passages from an existing successful hosted generation. Its provenance links
 to that exact earlier record. The interface labels it saved and preserves its
 original context rather than presenting the evidence as refreshed or current.
 Synthetic provider fixtures used by other tests are not presented as real examples.
+The two additional [structured/readable records](docs/evaluation/README.md#three-real-reviewable-quizzes)
+come from issue #7's fixed live API run. These additions are available from this
+branch; production still serves the original example until this branch is deployed.
 
 **Download Quiz JSON** is available during the Quiz and on the Result screen.
 It includes the answer key (also before submission), explanations, Sources and
@@ -85,6 +95,18 @@ state does not provide accounts, shared Quiz links, persisted server history or
 cross-device continuation. There is no import/resume-from-export feature.
 See [issue #5 acceptance evidence](docs/evidence/issue-5.md) for verification
 and remaining limits.
+
+## Evaluation and submission
+
+[The issue #7 evidence index](docs/evaluation/README.md) separates actual live
+outcomes, automated checks, model judgments and pending human annotations with
+denominators. It includes fixed free/paid rerun commands, real failures,
+observed model rationale, budget metadata and a criterion-by-criterion ledger.
+[Assessment-field text](docs/evaluation/assessment.md) includes the actual
+system and expanded user prompts inline; [prompt disclosure](docs/evaluation/prompts.md)
+also retains schemas and settings. Controlled repair capture is labeled separately
+from real generation. [The personal review checklist](docs/evaluation/owner-review.md)
+is prepared for the project owner and must not be counted as completed review.
 
 ## Generation contract
 

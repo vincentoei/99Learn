@@ -238,7 +238,7 @@ class Quiz(Candidate):
 
 
 class SavedExample(Contract):
-    id: Literal["valuation-fundamentals"]
+    id: Literal["valuation-fundamentals", "professional-skills", "buyer-objections"]
     record_url: HttpUrl
     quiz: Quiz
 

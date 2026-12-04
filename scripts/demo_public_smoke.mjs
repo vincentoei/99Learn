@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
+import { resolve, basename } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const require = createRequire(
   new URL("../frontend/package.json", import.meta.url),
@@ -10,10 +12,12 @@ const require = createRequire(
 const { chromium } = require("playwright");
 const origin = new URL(process.argv[2]).origin;
 const backend = new URL(process.argv[3]).origin;
-const destination = new URL(
-  "../docs/evidence/issue-6-hosted-public.json",
-  import.meta.url,
-);
+const destination = process.argv[4]
+  ? pathToFileURL(resolve(process.argv[4]))
+  : new URL("../docs/evidence/issue-6-hosted-public.json", import.meta.url);
+const screenshotPrefix = process.argv[4]
+  ? basename(destination.pathname, ".json")
+  : "issue-6-hosted";
 const secrets = readFileSync(new URL("../.env", import.meta.url), "utf8")
   .split(/\r?\n/)
   .filter((line) => /^(DEMO_ACCESS_CODE|OPENROUTER_API_KEY)=/.test(line))
@@ -118,7 +122,7 @@ try {
       });
       await learner.screenshot({
         path: new URL(
-          `../docs/evidence/screenshots/issue-6-hosted-${state}-${width}.png`,
+          `../docs/evidence/screenshots/${screenshotPrefix}-${state}-${width}.png`,
           import.meta.url,
         ).pathname,
         fullPage: true,

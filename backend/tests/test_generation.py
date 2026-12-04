@@ -138,7 +138,9 @@ async def test_research_prose_without_returned_passages_is_a_shortfall(
         "refusal",
     ],
 )
-async def test_invalid_candidates_are_withheld_without_repair(monkeypatch, fault):
+async def test_persistently_invalid_candidates_are_withheld_after_bounded_repair(
+    monkeypatch, fault
+):
     def mutate(body, result):
         if "plugins" in body:
             return
@@ -178,7 +180,12 @@ async def test_invalid_candidates_are_withheld_without_repair(monkeypatch, fault
 
     response, calls = await generate_with_fixture(monkeypatch, mutate)
     assert response.status_code in (422, 502)
-    assert response.json()["outcome"] in ("invalid_candidate", "provider_failure")
+    assert response.json()["outcome"] in (
+        "invalid_candidate",
+        "evidence_shortfall",
+        "refused",
+        "incomplete_output",
+    )
     assert "quiz" not in response.json()
     checks = {
         "bad_reference": "evidence_reference",
@@ -190,14 +197,14 @@ async def test_invalid_candidates_are_withheld_without_repair(monkeypatch, fault
     }
     if fault in checks:
         assert response.json()["validation_check"] == checks[fault]
-    assert len(calls) <= 3
+    assert len(calls) <= 5
 
 
 @pytest.mark.asyncio
 async def test_provider_failure_is_actionable_and_not_retried(monkeypatch):
     response, calls = await generate_with_fixture(monkeypatch, status=402)
     assert response.status_code == 502
-    assert response.json()["outcome"] == "provider_failure"
+    assert response.json()["outcome"] == "credits_exhausted"
     assert "credits" in response.json()["message"]
     assert len(calls) == 1
 
@@ -240,7 +247,7 @@ async def test_separated_excerpts_are_never_one_continuous_quote(monkeypatch, ga
     response, calls = await generate_with_fixture(monkeypatch, mutate)
     assert response.status_code == 422
     assert response.json()["outcome"] == "invalid_candidate"
-    assert len(calls) == 2
+    assert len(calls) == 3
 
 
 @pytest.mark.asyncio
@@ -374,7 +381,7 @@ async def test_quote_words_punctuation_and_word_boundaries_cannot_be_rewritten(
     assert response.json()["outcome"] == "invalid_candidate"
     assert response.json()["validation_check"] == "question_schema"
     assert "quiz" not in response.json()
-    assert len(calls) == 2
+    assert len(calls) == 3
 
 
 @pytest.mark.asyncio
@@ -395,4 +402,4 @@ async def test_provider_cannot_supply_a_padded_quote(
     assert response.status_code == 422
     assert response.json()["validation_check"] == "question_schema"
     assert "quiz" not in response.json()
-    assert len(calls) == 2
+    assert len(calls) == 3

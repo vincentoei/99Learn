@@ -1,0 +1,30 @@
+{
+  "observed_on_utc": "2026-12-04",
+  "source": "GET https://openrouter.ai/api/v1/key using the existing server-only key",
+  "paid_model_calls_in_this_ticket": 0,
+  "provider_key": {
+    "limit": 10,
+    "limit_remaining": 9.30587555,
+    "limit_reset": null,
+    "usage": 0.69412445,
+    "usage_daily": 0,
+    "usage_weekly": 0.69412445,
+    "usage_monthly": 0.69412445,
+    "include_byok_in_limit": false
+  },
+  "targets_usd": {
+    "development_evaluation": 6,
+    "demo": 3,
+    "reserve": 1
+  },
+  "recommended_stop_thresholds_usd": {
+    "development_evaluation": 5.5,
+    "demo": 2.5
+  },
+  "recommended_lifetime_key_cap_usd": 9,
+  "observed_usage_allocation": "Historical key usage has no reliable development/demo split. Conservatively count all observed usage against development; this is a planning allocation, not a billing fact.",
+  "conservative_development_remaining_to_target_usd": 5.30587555,
+  "conservative_development_remaining_to_stop_usd": 4.80587555,
+  "provider_cap_change": "Not performed: no management API key or authenticated provider dashboard is available. Existing lifetime cap is US$10 and does not protect the reserve.",
+  "billing_notice": "Usage is provider-reported, not a complete invoice or an exact billing guarantee. Account credit balance and other keys are not included."
+}

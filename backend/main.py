@@ -84,12 +84,15 @@ def create_app(
             transport=transport, timeout=httpx.Timeout(90)
         ) as client:
             provider = OpenRouter(
-                client, key, os.getenv("OPENROUTER_MODEL", "openai/gpt-5.4-mini")
+                client,
+                key,
+                os.getenv("OPENROUTER_MODEL", "openai/gpt-5.4-mini"),
+                expires_at=started + min(deadline_seconds, 90),
             )
             try:
                 async with asyncio.timeout(min(deadline_seconds, 90)):
                     quiz = await generate_quiz(
-                        provider, started, min(deadline_seconds, 90)
+                        provider, started, min(deadline_seconds, 90), request.refinement
                     )
                 return GenerationSuccess(quiz=quiz)
             except TimeoutError:

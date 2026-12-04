@@ -97,7 +97,11 @@ export interface components {
         | "evidence_shortfall"
         | "provider_failure"
         | "timeout"
-        | "invalid_candidate";
+        | "invalid_candidate"
+        | "credits_exhausted"
+        | "refused"
+        | "incomplete_output"
+        | "call_limit";
       /** Message */
       message: string;
       metadata?: components["schemas"]["Metadata"] | null;
@@ -134,6 +138,11 @@ export interface components {
        * @constant
        */
       count: 5;
+      /**
+       * Refinement
+       * @default
+       */
+      refinement: string;
     };
     /** GenerationSuccess */
     GenerationSuccess: {

@@ -13,6 +13,10 @@ FailureOutcome = Literal[
     "provider_failure",
     "timeout",
     "invalid_candidate",
+    "credits_exhausted",
+    "refused",
+    "incomplete_output",
+    "call_limit",
 ]
 ValidationCheck = Literal[
     "question_schema",
@@ -35,6 +39,7 @@ class GenerationRequest(Contract):
     ] = DEFAULT_TOPIC
     difficulty: Literal["easy"] = "easy"
     count: Literal[5] = 5
+    refinement: Annotated[str, Field(max_length=300)] = ""
 
 
 class Passage(Contract):
@@ -73,7 +78,7 @@ class QuestionContent(Contract):
     @classmethod
     def distinct_choices(cls, choices: list[Choice]) -> list[Choice]:
         if {c.id for c in choices} != {"A", "B", "C", "D"} or len(
-            {c.text.casefold() for c in choices}
+            {" ".join(c.text.casefold().split()) for c in choices}
         ) != 4:
             raise ValueError(
                 "Four distinct choices with unique identifiers are required"

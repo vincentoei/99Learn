@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+.refinement-fields {
+  margin-block: 1.25rem;
+}
+
+form > .secondary-button {
+  margin-bottom: 1.25rem;
+}
+
+.error-message p + p {
+  margin-top: 0.5rem;
+}
+
 :root {
   --paper: #f5f5ef;
   --surface: #fff;
@@ -150,7 +162,8 @@ h2 {
   font-size: 0.9rem;
   margin: 4px 0 14px;
 }
-input[type="password"] {
+input[type="password"],
+input[type="text"] {
   display: block;
   width: 100%;
   padding: 11px 14px;

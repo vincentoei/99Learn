@@ -37,6 +37,7 @@ export default function Page() {
   const [ready, setReady] = useState(false);
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const [acceptingOffer, setAcceptingOffer] = useState(false);
   const [exampleLoading, setExampleLoading] = useState(false);
   const [exampleError, setExampleError] = useState("");
   const [elapsed, setElapsed] = useState(0);
@@ -64,6 +65,8 @@ export default function Page() {
   const refinementInput = useRef<HTMLInputElement>(null);
   const [storageNotice, setStorageNotice] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const generationError = useRef<HTMLDivElement>(null);
+  const savedError = useRef<HTMLParagraphElement>(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -107,7 +110,7 @@ export default function Page() {
   }, [session, ready]);
 
   useEffect(() => {
-    if (session) heading.current?.focus();
+    heading.current?.focus();
   }, [session?.index, session?.submitted, Boolean(session)]);
 
   useEffect(() => {
@@ -133,11 +136,22 @@ export default function Page() {
     }
   }, [loading, failureOutcome, clarificationField]);
 
+  useEffect(() => {
+    if (!loading && error && failureOutcome !== "clarification") {
+      generationError.current?.focus();
+    }
+  }, [loading, error, failureOutcome]);
+
+  useEffect(() => {
+    if (!exampleLoading && exampleError) savedError.current?.focus();
+  }, [exampleLoading, exampleError]);
+
   async function generate(acceptFiveToken = "") {
     if (loading || exampleLoading) return;
     setError("");
     setFailureOutcome(null);
     setElapsed(0);
+    setAcceptingOffer(Boolean(acceptFiveToken));
     setLoading(true);
     try {
       const response = await fetch("/api/quizzes", {
@@ -234,6 +248,9 @@ export default function Page() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <header className="site-header flex items-center justify-between gap-4">
         <span className="wordmark">
           <span>99</span>Learn
@@ -243,19 +260,23 @@ export default function Page() {
           Property knowledge, one Quiz at a time.
         </span>
       </header>
-      <main id="main-content" className="main-content">
+      <main id="main-content" className="main-content" tabIndex={-1}>
         {session && <SessionTools session={session} />}
         {!ready ? (
           <p role="status">Opening your learning session…</p>
         ) : !session ? (
           <>
-            <h1>Build your property knowledge.</h1>
+            <h1 ref={heading} tabIndex={-1}>
+              Build your property knowledge.
+            </h1>
             <p className="intro">
               A short Quiz. A clearer understanding. Learn the fundamentals,
               then explore the evidence behind every answer.
             </p>
             <section className="saved-entry" aria-labelledby="saved-heading">
-              <h2 id="saved-heading">Try a saved example</h2>
+              <h2 id="saved-heading" tabIndex={-1}>
+                Try a saved example
+              </h2>
               <p className="topic-description">
                 Take a real generated Quiz on property valuation fundamentals.
                 No access code or generation credits needed. Original evidence
@@ -272,7 +293,12 @@ export default function Page() {
               </button>
               {exampleLoading && <p role="status">Loading the saved Quiz…</p>}
               {exampleError && (
-                <p role="alert" className="error-message">
+                <p
+                  ref={savedError}
+                  tabIndex={-1}
+                  role="alert"
+                  className="error-message"
+                >
                   {exampleError}
                 </p>
               )}
@@ -283,7 +309,8 @@ export default function Page() {
             >
               <h2 id="topic-heading">Choose your property Topic</h2>
               <p className="topic-description">
-                Explore property skills, market facts or local rules.
+                Explore property skills, market facts or local rules. Live
+                generation uses the demo owner’s credits and access code.
               </p>
               <ul
                 className="quiz-facts flex flex-wrap gap-3"
@@ -298,13 +325,18 @@ export default function Page() {
                   event.preventDefault();
                   void generate();
                 }}
-                aria-busy={loading}
               >
                 <label className="field-label" htmlFor="property-topic">
                   Property Topic
                 </label>
+                <p id="topic-help" className="field-help">
+                  For example: Singapore housing prices in Q1 2020, handling
+                  buyer objections, or property valuation fundamentals. Include
+                  a location for markets and local rules.
+                </p>
                 <input
                   id="property-topic"
+                  aria-describedby="topic-help"
                   type="text"
                   value={topic}
                   required
@@ -366,7 +398,17 @@ export default function Page() {
                   value={geography}
                   maxLength={120}
                   disabled={loading}
-                  aria-describedby="geography-help"
+                  aria-describedby={
+                    failureOutcome === "clarification" &&
+                    clarificationField === "geography"
+                      ? "geography-help generation-error"
+                      : "geography-help"
+                  }
+                  aria-invalid={
+                    (failureOutcome === "clarification" &&
+                      clarificationField === "geography") ||
+                    undefined
+                  }
                   onChange={(event) => setGeography(event.target.value)}
                 />
                 <label className="field-label spaced-label" htmlFor="period">
@@ -383,7 +425,17 @@ export default function Page() {
                   value={period}
                   maxLength={120}
                   disabled={loading}
-                  aria-describedby="period-help"
+                  aria-describedby={
+                    failureOutcome === "clarification" &&
+                    clarificationField === "period"
+                      ? "period-help generation-error"
+                      : "period-help"
+                  }
+                  aria-invalid={
+                    (failureOutcome === "clarification" &&
+                      clarificationField === "period") ||
+                    undefined
+                  }
                   onChange={(event) => setPeriod(event.target.value)}
                 />
                 <button
@@ -439,11 +491,22 @@ export default function Page() {
                   required
                   maxLength={200}
                   autoComplete="off"
-                  aria-describedby="code-help"
+                  aria-describedby={
+                    failureOutcome === "access_denied"
+                      ? "code-help generation-error"
+                      : "code-help"
+                  }
+                  aria-invalid={failureOutcome === "access_denied" || undefined}
                   disabled={loading}
                 />
                 {error && (
-                  <div role="alert" className="error-message">
+                  <div
+                    id="generation-error"
+                    ref={generationError}
+                    tabIndex={-1}
+                    role="alert"
+                    className="error-message"
+                  >
                     <p>
                       <strong>
                         {failureOutcome
@@ -456,6 +519,10 @@ export default function Page() {
                     <p>
                       Your Topic and settings are preserved. Generation starts
                       only when you submit.
+                    </p>
+                    <p>
+                      <a href="#saved-heading">Play the saved example</a>{" "}
+                      without a code or credits while generation is unavailable.
                     </p>
                   </div>
                 )}
@@ -470,10 +537,15 @@ export default function Page() {
                   </button>
                 )}
                 {loading && (
-                  <div role="status" className="loading-state">
-                    <p>Researching, generating and reviewing your Quiz…</p>
-                    <p className="muted">
-                      {elapsed}s elapsed. Generation has a 90-second limit.
+                  <div className="loading-state">
+                    <p role="status">
+                      {acceptingOffer
+                        ? "Opening your five supported Questions…"
+                        : "Researching, generating and reviewing your Quiz…"}
+                    </p>
+                    <p className="muted" aria-live="off">
+                      {elapsed}s elapsed. Generation has a 90-second limit;
+                      connection handling can take a few seconds longer.
                     </p>
                   </div>
                 )}
@@ -613,7 +685,7 @@ export default function Page() {
               ))}
             </nav>
             <div className="submit-row flex items-center justify-between gap-4">
-              <p id="submit-help" className="muted">
+              <p id="submit-help" role="status" className="muted">
                 {answered < total
                   ? `Answer all ${total} Questions to submit (${total - answered} remaining).`
                   : "All Questions answered. Ready when you are."}

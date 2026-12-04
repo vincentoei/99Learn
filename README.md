@@ -5,7 +5,8 @@ Questions and easy, medium or hard Difficulty. Clarify geography and requested
 market periods, complete the Quiz, and inspect the Result with retained Evidence
 passages and Source metadata. This implements [issue #2](https://github.com/vincentoei/99Learn/issues/2),
 [issue #3](https://github.com/vincentoei/99Learn/issues/3), [issue #4](https://github.com/vincentoei/99Learn/issues/4),
-and [issue #5](https://github.com/vincentoei/99Learn/issues/5).
+[issue #5](https://github.com/vincentoei/99Learn/issues/5), and
+[issue #6](https://github.com/vincentoei/99Learn/issues/6).
 
 ## Local run
 
@@ -279,13 +280,68 @@ The live demo is [99Learn on Vercel](https://99learn-web.vercel.app), backed by
 [99learn-api](https://99learn-api.vercel.app/api/health). Use the shared code
 provided by the demo owner (locally, `DEMO_ACCESS_CODE` in ignored `.env`).
 
+### Reviewer walkthrough
+
+1. Open the demo and choose **Play saved example**. This path needs no code
+   or credits. Select answers, use Previous/Next or the numbered navigation,
+   answer every Question, and submit. Expand Source evidence on the Result.
+2. Download Quiz JSON at any point, or Result JSON after submission. The Quiz
+   file includes the answer key. These files are local records, with no import
+   or cross-device continuation; the active attempt remains in the current tab.
+3. To try live generation, obtain the shared code directly from the demo owner
+   through a private channel. The owner should send the demo URL and code
+   separately from public repository/issues/evidence, and never send the provider
+   key. Locally, choose your own code in root `.env`; on Vercel, configure it
+   only on the backend project and redeploy after changing it.
+4. Start with the default valuation Topic and five/easy Questions. Other Topic
+   examples appear beside the input. Provide geography for local rules/markets
+   and a Reporting period for historical markets. Editing is free; submission
+   starts a request. Clarification, shortfall and provider errors retain input.
+   Accepting an offered five-Question Quiz is explicit. If credits or generation
+   are unavailable, follow the saved-example link in the error.
+
+The shared code gates spending; it is not employee authentication. Keep a
+provider spending cap and avoid distributing the code publicly. The application
+does not enforce an account-wide spending limit. Session storage is not a secure
+exam boundary: the answer key is inspectable, and closing the browser session
+can discard the attempt.
+
+Issue #6 deployed both projects on **2026-12-04**. Current deployment IDs,
+source hashes, actual public routing/code checks, saved playback/exports and
+live-generation findings are in [issue #6 acceptance evidence](docs/evidence/issue-6.md).
+The subsequent requested blue/magenta palette, Impeccable setup repairs and
+newer frontend deployment are in the [brand palette follow-up](docs/evidence/brand-palette.md).
+The 90-second application deadline sits inside the deployed backend function's
+95-second limit and the browser's 95-second abort. The local Next.js proxy is
+configured for 95 seconds; Vercel's separate external-rewrite platform limit is
+[120 seconds](https://vercel.com/docs/limits#proxied-request-timeout).
+Controlled isolated Vercel deployments verified the actual 90-second application
+timeout, 95-second platform cutoff and saved-Quiz recovery, using a slow fake
+provider and the unchanged application/frontend. See the [hosted timeout evidence](docs/evidence/issue-6-hosted-timeout.md).
+No paid provider call or production timeout injection was used.
+
+Repeat the **unpaid** hosted checks with both project URLs:
+
+```bash
+node scripts/demo_public_smoke.mjs https://99learn-web.vercel.app https://99learn-api.vercel.app
+```
+
+The script reads ignored root `.env` only to check that its configured secrets
+are absent from public client assets and downloads; it never sends them. It
+tests missing/invalid codes, the visible access failure, and saved playback at
+390px/1280px with parseable exports, preserving original dates. It writes
+`docs/evidence/issue-6-hosted-public.json` and screenshots. The separate
+`hosted_browser_smoke.mjs` command above makes **one paid attempt** and has no
+automatic retry. Chromium must be installed for either command.
+
 After CLI authentication became available, both projects deployed successfully.
 Hosted health/routing, denied codes, and a complete real generation/attempt/Result
 browser journey were verified. The backend deployment reports Python 3.12 and a
 95-second function timeout. The initial authentication failure and a withheld
 hosted candidate are retained in [deployment smoke evidence](docs/evidence/deployment-smoke.md).
-Actual 90-second deadline expiry was not deliberately induced on the hosted
-provider path; provider-boundary tests cover cancellation.
+The subsequent [controlled hosted deadline check](docs/evidence/issue-6-hosted-timeout.md)
+closed the expiry verification gap. Local provider-boundary tests also cover
+cancellation. The real paid provider was not deliberately stalled.
 
 Provider implementation follows [OpenRouter web search](https://openrouter.ai/docs/guides/features/plugins/web-search)
 and [structured output](https://openrouter.ai/docs/guides/features/structured-outputs).

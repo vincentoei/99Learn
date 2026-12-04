@@ -24,14 +24,28 @@
   "observed_usage_allocation": "Historical key usage has no reliable development/demo split. Conservatively count all observed usage against development; this is a planning allocation, not a billing fact.",
   "conservative_development_remaining_to_target_usd": 5.30587555,
   "conservative_development_remaining_to_stop_usd": 4.80587555,
-  "provider_cap_change": "No cap changed. The local .env key reports US$10; the user reports a replacement key capped at US$2.50. Verifying which key is active in production remains outstanding; no recommendation to raise the replacement key cap is intended.",
+  "provider_cap_change": "No cap or production configuration changed. Local .env key metadata reports US$10; the user reports a US$2.50 replacement cap. Vercel protects production Secret values from export, so the active production key identity and provider metadata remain unverified.",
   "billing_notice": "Usage is provider-reported, not a complete invoice or an exact billing guarantee. Account credit balance and other keys are not included.",
-  "observed_environment": "Local development configuration; production key identity and cap were not verified.",
+  "observed_environment": "Local development key metadata verified; production OPENROUTER_API_KEY setting exists but its protected value cannot be exported by Vercel.",
   "replacement_key": {
     "cap_usd_reported_by_user": 2.5,
     "independently_verified": false,
-    "note": "The user reports previously supplying a replacement key with a US$2.50 cap. The numeric US$10 snapshot belongs only to the key currently in local .env and must not be presented as the replacement or production key cap."
+    "note": "The user reports previously supplying a replacement key capped at US$2.50. An authorized Vercel production environment read confirmed that OPENROUTER_API_KEY exists as a Secret, but export returned only [SENSITIVE]. Its value, identity, usage and cap could not be independently checked. The local US$10 snapshot must not be presented as the replacement or production key cap."
   },
   "recommended_lifetime_key_cap_usd": 9,
-  "recommended_lifetime_key_cap_scope": "Maximum for a shared development/demo key only. Retain the replacement demo key US$2.50 cap; do not raise it to US$9."
+  "recommended_lifetime_key_cap_scope": "Maximum for a shared development/demo key only. Retain the replacement demo key US$2.50 cap; do not raise it to US$9.",
+  "production_verification": {
+    "project": "99learn-api",
+    "environment": "production",
+    "user_authorized_environment_read": true,
+    "key_setting_present": true,
+    "key_setting_type": "Secret",
+    "export_result": "Vercel reported three Secret values could not be pulled and substituted [SENSITIVE] placeholders.",
+    "key_value_available": false,
+    "key_match_to_local_verified": false,
+    "provider_cap_independently_verified": false,
+    "temporary_export_deleted": true,
+    "production_configuration_changed": false,
+    "paid_model_requests": 0
+  }
 }

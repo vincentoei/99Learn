@@ -2,7 +2,7 @@
 
 Original generation record: https://github.com/vincentoei/99Learn/blob/feat/issue-7-evaluation-evidence/docs/evaluation/runs/live-2026-12-04/buyer-objections.json
 
-Retained unchanged. Playback makes no paid call. Model review is fallible; personal owner review is pending.
+Retained unchanged. Playback makes no paid call. Model review is fallible. See [personal owner review and known findings](../../docs/evaluation/owner-review.md). These are evaluation samples, not an endorsement of content quality.
 
 Topic: Handling buyer objections in property sales
 Difficulty: easy; count: 5

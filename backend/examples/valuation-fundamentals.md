@@ -2,7 +2,7 @@
 
 This is real provider output, retained unchanged from the successful default five/easy request in scenario 3, attempt 1 of the [original hosted generation record](https://github.com/vincentoei/99Learn/blob/bfdf724ffbb2e2d323298ea3b349f44ade5ccc95/docs/evidence/issue-4-hosted-after-review-fix.json). It is not a synthetic fixture. Loading it makes no new provider request.
 
-The generation included one repair and re-review. Model review is fallible; no human quality review is claimed. This saved record preserves the original context and does not claim refreshed or current evidence.
+The generation included one repair and re-review. Model review is fallible. [Vincent’s subsequent personal review](../../docs/evaluation/owner-review.md) records known quality issues; this is an evaluation sample, not an endorsement of content quality. This saved record preserves the original context and does not claim refreshed or current evidence.
 
 ## Topic and generation context
 

@@ -1,8 +1,9 @@
 # Issue #7 evaluation and submission evidence
 
-**Status: incomplete — personal owner review is 0/15, pending.** A prepared
-checklist is not completed evaluation. Do not close issue #7 or submit claims
-of human-approved quality until the owner supplies actual annotations.
+**Status: incomplete — Vincent’s personal annotations cover 15/15 Questions,
+with unresolved quality findings.** Hosted additions and aggregate final billing
+also remain unverified. Do not close issue #7 or describe these Quizzes as
+human-approved teaching material. Completed annotations do not mean quality approval.
 
 This slice adds reproducible evaluation, exact prompt disclosure, assessment
 text, and two additional real saved Quizzes to the existing Quiz/Result flow.
@@ -76,11 +77,15 @@ These denominators describe different populations and must not be merged:
   for 14/15; Difficulty for 13/15. Two complete Quizzes were approved (10/10
   published Questions); the five-Question historical candidate was rejected.
   These are the model's statements, not independent accuracy findings.
-- Personal owner review: **0/15 annotated Questions across the three saved
-  Quizzes**, with support/ambiguity/distractor/repetition/Source suitability and
-  reviewer/date fields still pending in [owner-review.md](owner-review.md).
-  The owner agreed in chat to review the prepared checklist; agreement is not
-  an annotation. No human quality findings or accuracy rate exists yet.
+- Personal owner review: **Vincent, 2026-12-04; 15/15 annotated Questions across
+  the three saved Quizzes**, following his explicit confirmation of personal
+  review and adoption of the supplied annotations. [Full notes](owner-review.md)
+  and [structured annotations](owner-review.json) record support **13 pass / 1 fail /
+  1 unsure**, ambiguity **15 pass**, distractors **2 pass / 13 fail**, repetition
+  **14 pass / 1 fail**, Source suitability/attribution **11 pass / 4 fail**, each
+  with denominator 15. These are personal judgments, not independently calibrated
+  factual-accuracy measurements. Vincent reports checking the linked publisher
+  pages; the implementation agent did not repeat those publisher-page checks.
 - Complete delivered-change checks: **148 API tests, 4 Score tests and 24 Chromium
   flows passed**, plus strict Python/TypeScript, Ruff, production build and
   unchanged contract regeneration. [checks.json](checks.json) retains commands,
@@ -88,6 +93,18 @@ These denominators describe different populations and must not be merged:
   [desktop entry](screenshots/saved-entry-1280.png), [buyer Result](screenshots/buyer-objections-result-390.png).
 
 ## Failures, changes and reruns
+
+Vincent’s review found the published buyer-objections q3 unsupported for its
+specific distrust scenario and q5 uncertain because its citation omits an
+agent-role equivalence available elsewhere in the full guide. It found repeated
+similarity content in professional-skills q3, weak distractors in 13/15, and
+attribution/geographic-scope problems in four Questions. The model had approved
+all ten newly published Questions; human findings expose fallible support,
+repetition and Source judgments. The raw outputs remain unchanged, publicly
+inspectable **evaluation samples with known issues**, not endorsed teaching
+material. None of the three Quizzes passes every human dimension in full.
+Quality remediation and a measured rerun remain pending; no unperformed fix or
+improvement is claimed. Read the review notes before relying on saved content.
 
 This issue made no changes to generation quality or model settings, so there is
 no before/after quality claim or paid rerun. Two public saved-example API tests
@@ -105,7 +122,8 @@ The earlier Difficulty replay used one fresh paid review of a held-fixed draft;
 the stricter reviewer rejected a known recall item, and a fresh ten-medium run
 still failed. It demonstrates one observed rejection improvement, not universal
 semantic correctness. Historical replay usage is not new spending. No fabricated
-improvement, human finding or perfect metric is added here.
+improvement or perfect metric is added here; Vincent’s actual findings above
+were supplied after the initial implementation commit.
 
 ## Model choice and budget
 
@@ -138,6 +156,11 @@ cap concurrent/account-wide spending. No additional paid calls are needed for
 saved playback, the checklist or the checks below.
 
 ## Rerun from a clean checkout
+
+[Clean-checkout verification](clean-checkout.json) passed locked Python/npm
+installation, all three unconfigured public endpoints and a clean production
+build from archived commit `d6a7710`. No credentials or existing dependencies
+were copied. The only later changes are review/documentation evidence.
 
 Follow [root setup](../../README.md#local-run). `npm ci --prefix frontend` and
 `uv sync --locked --directory backend` install pinned lockfiles. For offline
@@ -177,7 +200,8 @@ uv run --no-env-file --directory backend python ../scripts/prepare_submission.py
 
 It captures structural repair/re-review through the real API using the existing
 synthetic provider fixture. This is explicitly **not** an additional real Quiz,
-live repair or model judgment. It never overwrites owner annotations.
+live repair or model judgment. It never overwrites owner annotations. Vincent’s completed review is retained
+as supplied; regeneration of documentation cannot turn failed findings into passes.
 [The complete expanded prompts](prompts.md) and [assessment-field text](assessment.md)
 contain the actual system and user messages themselves, with configuration and
 provenance. All per-live-attempt messages are also in their original run records.
@@ -215,11 +239,11 @@ remains available without provider credentials or credits when the app is up.
 | --- | --- |
 | 1 fixed set and separate controlled failures | cases.json; six real requests; 24 controlled cases. Complete. |
 | 2 actual API/browser outcomes, latency, settings, budget | live-summary and per-case payloads; checks/hosted records. Per-run cost bounded; aggregate retired-key billing remains unverified. |
-| 3 three real five-Question Quizzes and playable examples | Three readable/JSON records above; three branch-local public endpoints/selector tested. Existing production has one; additions not deployed. No current success forced. |
-| 4 personal annotations on at least 15 Questions | Checklist prepared; **0/15, pending owner annotations**. Incomplete. |
-| 5 separate denominators, failures, changes/reruns | Sections above and original run records. Human findings pending; no new quality improvement claimed. |
+| 3 three real five-Question Quizzes and playable examples | Three readable/JSON records and branch playback exist. Personal review found quality issues in all three, so suitability is not fully met; remediation/rerun pending. Existing production has one; additions not deployed. No current success forced. |
+| 4 personal annotations on at least 15 Questions | **Vincent, 2026-12-04, 15/15 annotated**; notes and structured records retained. Complete review coverage; quality approval not claimed. |
+| 5 separate denominators, failures, changes/reruns | Sections above and original run records. Actual personal findings retained with denominators; no quality fix or rerun claimed. |
 | 6 exact prompts/config and observed model rationale | prompts.md + inline assessment.md, actual per-attempt request_payload records; controlled repair clearly labeled. Complete. |
 | 7 reproducible setup, reviewer journey, hosted/public status | Root setup, rerun commands, clean-checkout and anonymous access records. Hosted additions pending; status explicit. |
 | 8 build/type/API/scoring/browser and honest limitations | checks.json and limitations above. Actual counts recorded there. |
 | 9 private brief/credentials/demo code excluded | No original brief copied. secret-scan.json and hosted-public.json record staged/export/client checks; challenge2.md remains ignored and unstaged. |
-| 10 ticket stays incomplete without real evidence/review | **Open/incomplete. No human approval claimed and issue not closed.** |
+| 10 ticket stays incomplete without real evidence/review | **Open/incomplete. Review coverage complete; known quality failures, hosted additions and aggregate billing proof remain unresolved.** |

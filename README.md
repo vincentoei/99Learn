@@ -10,8 +10,9 @@ passages and Source metadata. This implements [issue #2](https://github.com/vinc
 
 [Issue #7 evaluation and submission evidence](docs/evaluation/README.md) retains
 six fixed live requests, separate controlled cases, exact prompts and three real
-Quizzes. **Issue #7 remains incomplete: personal owner annotations are pending
-for 15 Questions.** The evidence ledger identifies every outstanding criterion.
+Quizzes. **Vincent personally reviewed 15/15 Questions and found quality issues. Issue #7
+remains incomplete:** known quality issues, hosted additions and aggregate final
+billing remain unresolved. The evidence ledger identifies every outstanding criterion.
 
 ## Local run
 
@@ -99,14 +100,15 @@ and remaining limits.
 ## Evaluation and submission
 
 [The issue #7 evidence index](docs/evaluation/README.md) separates actual live
-outcomes, automated checks, model judgments and pending human annotations with
+outcomes, automated checks, model judgments and Vincent’s personal annotations with
 denominators. It includes fixed free/paid rerun commands, real failures,
 observed model rationale, budget metadata and a criterion-by-criterion ledger.
 [Assessment-field text](docs/evaluation/assessment.md) includes the actual
 system and expanded user prompts inline; [prompt disclosure](docs/evaluation/prompts.md)
 also retains schemas and settings. Controlled repair capture is labeled separately
 from real generation. [The personal review checklist](docs/evaluation/owner-review.md)
-is prepared for the project owner and must not be counted as completed review.
+retains Vincent’s completed annotations and the unresolved support, distractor,
+repetition and Source-attribution findings.
 
 ## Generation contract
 
@@ -259,7 +261,8 @@ node scripts/hosted_browser_smoke.mjs https://99learn-web.vercel.app
 That script has no retry loop. A rejected candidate is recorded as a failed
 attempt and never treated as a successful Quiz.
 Do not confuse fixture passes, model judgments, or agent inspection with human
-review. No human quality review has been performed or claimed in this slice.
+review. [Vincent’s personal review](docs/evaluation/owner-review.md), dated
+2026-12-04, covers 15/15 saved Questions and records unresolved quality issues.
 
 ## CI
 

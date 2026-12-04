@@ -23,7 +23,7 @@ def readable(example):
     q = example["quiz"]
     lines = [f'# Saved real Quiz: {example["id"]}', '',
              f'Original generation record: {example["record_url"]}', '',
-             'Retained unchanged. Playback makes no paid call. Model review is fallible; personal owner review is pending.', '',
+             'Retained unchanged. Playback makes no paid call. Model review is fallible. See [personal owner review and known findings](../../docs/evaluation/owner-review.md). These are evaluation samples, not an endorsement of content quality.', '',
              f'Topic: {q["topic"]}', f'Difficulty: {q["difficulty"]}; count: {q["count"]}',
              f'Generated: {q["metadata"]["generated_at"]}', '', '## Context and actual model/settings', '',
              '```json', json.dumps({"context": q["context"], "metadata": q["metadata"]}, indent=2), '```', '']

@@ -1,0 +1,209 @@
+{
+  "reviewer": "Vincent",
+  "review_date": "2026-12-04",
+  "provenance": "Supplied in chat; Vincent explicitly confirmed personal review of all 15 Questions and requested attribution to Vincent. Retained annotations, not agent-generated replacements.",
+  "questions_reviewed": 15,
+  "denominator": 15,
+  "counts": {
+    "support": {
+      "pass": 13,
+      "fail": 1,
+      "unsure": 1
+    },
+    "ambiguity": {
+      "pass": 15
+    },
+    "distractors": {
+      "fail": 13,
+      "pass": 2
+    },
+    "repetition": {
+      "pass": 14,
+      "fail": 1
+    },
+    "source_suitability": {
+      "pass": 11,
+      "fail": 4
+    }
+  },
+  "annotations": [
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt explicitly lists style. Lender count, asking price, and financing method are all easy to eliminate as nonphysical choices. Fannie Mae is suitable for this example of a physical comparison factor."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "fail",
+      "note": "The excerpt calls for deciding whether to widen the search. Stopping the valuation or using any closed sale are implausible choices. The stem should identify this procedure as Fannie Mae’s U.S. appraisal guidance."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The same-buyer-pool criterion is explicit and distinct from comparing physical features in q1. The outside-area and identical-property choices use obvious absolutes. The Fannie Mae excerpt is suitable for this market-competition concept."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS directly connects imperfect matches to adjustments for factors such as location and condition. The new-construction and identical-value options give the answer away."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "fail",
+      "note": "The excerpt supports considering all factors affecting value. Three choices say “only,” so the answer stands out. The stem leaves Fannie Mae’s U.S. appraisal context unstated for an expectation it sets for appraisers."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS directly defines a comparable as evidence for valuing a similar item. The future-price forecast is off-topic, and requiring an identical transaction is an obvious absolute."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS explicitly names substitution. The alternatives are recognizable valuation concepts, and the stem clearly asks which principle this passage identifies."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "fail",
+      "source_suitability": "pass",
+      "note": "RICS explicitly lists close similarity. The single-recent-sale choice is plausible, but the different-segment and location-only choices are easy to dismiss. The answer largely repeats the similarity point already tested in q1."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The passage defines the market area by demand and competition, which explains why it is examined. All three wrong choices rely on absolutes. Naming Fannie Mae fairly bounds the question."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS gives renovation cost as a possible condition adjustment, and the question preserves that qualification. The age-only and location choices are easy to rule out because the scenario isolates repair condition."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The sequence places Isolate immediately after Clarify. Every wrong choice is a real step in the same sequence. Unify’s brokerage playbook is suitable for teaching its own method."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "fail",
+      "note": "Inman’s article explicitly lists the four categories. The wrong sets mix narrow examples or unrelated items with broad categories. The stem presents the author’s framework as a general prevalence claim without attribution."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q3",
+      "support": "fail",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Inman supports listening, reflecting the concern back, and staying nonjudgmental for buyer objections generally. The excerpt does not address distrust of the agent specifically. Evasion, arguing, and changing the subject are easy to eliminate."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Weichert directly connects transparency with trust and warns against confusing information. Guarantees of acceptance or claims that facts and follow-up are unnecessary are implausible. The item tests why to answer directly, distinct from q3’s listening behavior."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q5",
+      "support": "unsure",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "fail",
+      "note": "The cited excerpt explains whose interests each agent serves. The guide explicitly equates the listing agent with the seller’s agent elsewhere, outside the cited excerpt. The wrong choices are easy to reject, and the stem leaves the script’s StreetEasy/NYC context unstated."
+    }
+  ],
+  "publisher_checks_supplied_by_reviewer": [
+    [
+      "Fannie Mae Selling Guide",
+      "https://guide-selling.fanniemae.com/sel/b4-1.3-08/comparable-sales"
+    ],
+    [
+      "RICS comparable evidence standard",
+      "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/valuation-standards/comparable-evidence-in-real-estate-valuation"
+    ],
+    [
+      "Unify Real Estate playbook",
+      "https://njtoprealestateteam.com/objections/"
+    ],
+    [
+      "Inman article",
+      "https://www.inman.com/2024/02/19/4-common-buyer-objections-and-how-to-resolve-them/"
+    ],
+    [
+      "Weichert Franchise guidance",
+      "https://weichertfranchise.com/blog/how-to-flip-the-script-on-sales-objections/"
+    ],
+    [
+      "StreetEasy scripts",
+      "https://www.zillowstatic.com/bedrock/app/uploads/sites/29/2024/08/Responding-to-Common-Objections-08272024.pdf"
+    ]
+  ],
+  "publisher_check_notice": "The reviewer reports checking publisher pages for attribution/scope. This artifact preserves that report; the implementation agent did not independently repeat those publisher-page checks.",
+  "follow_up": "Generated Quizzes are immutable evaluation outputs; known issues remain unresolved. No prompt/model changes, fixes or quality reruns were made under issue #7."
+}

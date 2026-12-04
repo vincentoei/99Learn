@@ -668,9 +668,11 @@ async def test_reasoning_type_must_match_even_when_review_claims_a_match(
             for question in review["questions"]:
                 question["matches_difficulty"] = True
                 question["reasoning_type"] = reasoning_type
-                question["reasoning_requirement"] = (
-                    "The Learner only identifies a fact stated directly in the passage."
-                )
+                question["reasoning_requirement"] = {
+                    "identify": "The Learner identifies a fact stated directly in the passage.",
+                    "interpret": "The Learner compares supported information to derive a conclusion.",
+                    "apply": "The Learner applies the supported principle to a scenario decision.",
+                }[reasoning_type]
             message["content"] = json.dumps(review)
 
     response, _ = await generate_with_fixture(

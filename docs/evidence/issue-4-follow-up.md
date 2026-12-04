@@ -52,7 +52,7 @@ Before-fix screenshots: [ten-Question Result](screenshots/issue-4-live-ten-befor
 
 After the Difficulty fix: **125 API tests, 12 Chromium flows, 4 Score tests pass**;
 strict Python/TypeScript checking and Ruff pass. The production build also passes. The final coordinated Preview verification
-with this fix is recorded after completion below.
+with this fix is recorded below.
 
 The fix improves observed review behavior and enforces consistent reasoning-type
 reports. It cannot guarantee semantic classification, Source authority, factual
@@ -60,3 +60,57 @@ accuracy or editorial quality. Historical successful publication and live ten-to
 acceptance remain unverified; their controlled-fixture paths pass. The observed
 historical shortfalls are retained honestly. No gates were weakened to manufacture
 a successful historical Quiz. No human review is claimed.
+
+## Fixed coordinated Preview verification
+
+Both application builds were READY at `df3d773`:
+
+- API: `dpl_7DShu4wtQxq6Y3ZdXXTFUF4A88V5`.
+- Frontend: `dpl_8MdSsAWs9x8f85UMPWBxvxu74fek`, built with its rewrite pointing
+  to that exact API Preview.
+
+[Hosted responses and browser assertions](issue-4-hosted-after-review-fix.json);
+[deployment and cleanup record](issue-4-preview-after-review-fix.json).
+
+| Fixed-build browser case | Actual result |
+| --- | --- |
+| Ten Questions, easy | Honest `evidence_shortfall`, 22.460s, four paid calls, reported US$0.03463375. No partial Quiz; Topic/count retained. Successful post-fix ten-Question publication remains unverified. |
+| Singapore Q1 2020, five/easy | Honest `evidence_shortfall`, 19.412s, four paid calls, reported US$0.0296605. Singapore and Q1 2020 retained in the form. |
+| Default valuation Topic, five/easy | **Complete Quiz → Result passed**, 27.228s, five paid calls including the single allowed repair and re-review, reported US$0.04267495. First-choice selections produced the expected **1/5 (20%)**. Incomplete submission was blocked; correctness stayed hidden until submission; selections and Result survived reload; Citation passages and distinct Publication/Reporting/retrieval metadata displayed; no horizontal overflow or browser errors. |
+
+The fixed hosted preflight also passed direct/rewrite health, missing/invalid
+access-code denial and unsupported-count rejection. Seven frontend bundles were
+checked for the configured server key/code; neither secret appeared. The code
+was absent from browser session storage.
+
+Screenshots: [fixed Result](screenshots/issue-4-fixed-preview-result-mobile.png),
+[ten-Question shortfall](screenshots/issue-4-fixed-ten-shortfall.png),
+[historical shortfall](screenshots/issue-4-fixed-historical-shortfall.png).
+
+Temporary access was removed again after the fixed checks. Both new Preview URLs
+return 302 without Vercel authentication; the API URL-specific exception and
+frontend share link are revoked. Production aliases remain on
+`dpl_4BK96hWGPhXtBaj2qbY7vXVmKBqa` (API) and
+`dpl_2fqzKr7roe2Vuar9ntFbLzptsruQ` (frontend). No production environment changes,
+promotion, Git integration or PR merge were performed.
+
+Across this targeted follow-up there were nine manually initiated checks and
+34 new paid provider calls, reported total **US$0.27681995**. Each generation
+attempt stayed inside the existing allowance; the exact-draft review used one
+fresh paid call. [Usage breakdown](issue-4-follow-up-usage.json). Replayed historic
+usage is excluded; these reports are not a reconciled invoice.
+
+## Independent review
+
+Two fresh reviewers checked `git diff 9608858...df3d773` after the implementation
+commit. Standards: no documented violations or material baseline smells. Spec:
+no concrete violations or unrelated scope expansion; the new type check matches
+the issue's Difficulty definitions. Both noted the fixed Preview verification
+was pending in that commit; the completed record above resolves that gap. The
+optional opaque provider reasoning payload was removed from the replay artifact.
+
+Final local validation: 125 API tests, 12 Chromium flows, 4 Score tests, strict
+Python/TypeScript, Ruff, production build and generated-contract checks pass.
+The updated PR's remote CI status is verified separately after pushing.
+No human check is needed for this targeted verification; no human quality review
+or universal model correctness is claimed.

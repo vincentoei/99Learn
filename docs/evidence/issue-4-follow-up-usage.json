@@ -1,0 +1,58 @@
+{
+  "kind": "targeted_followup_reported_provider_usage",
+  "attempts": [
+    {
+      "artifact": "issue-4-ten-live.json",
+      "paid_calls": 4,
+      "reported_cost_usd": 0.035899
+    },
+    {
+      "artifact": "issue-4-historical-live.json",
+      "paid_calls": 4,
+      "reported_cost_usd": 0.0260155
+    },
+    {
+      "artifact": "issue-4-ten-live-after-review-fix.json",
+      "paid_calls": 4,
+      "reported_cost_usd": 0.038157250000000004
+    },
+    {
+      "artifact": "issue-4-difficulty-review-replay.json",
+      "paid_calls": 1,
+      "reported_cost_usd": 0.0110265
+    },
+    {
+      "artifact": "issue-4-hosted-before-review-fix.json",
+      "scenario": "ten",
+      "paid_calls": 4,
+      "reported_cost_usd": 0.03317125
+    },
+    {
+      "artifact": "issue-4-hosted-before-review-fix.json",
+      "scenario": "historical",
+      "paid_calls": 4,
+      "reported_cost_usd": 0.02558125
+    },
+    {
+      "artifact": "issue-4-hosted-after-review-fix.json",
+      "scenario": "ten",
+      "paid_calls": 4,
+      "reported_cost_usd": 0.03463375
+    },
+    {
+      "artifact": "issue-4-hosted-after-review-fix.json",
+      "scenario": "historical",
+      "paid_calls": 4,
+      "reported_cost_usd": 0.0296605
+    },
+    {
+      "artifact": "issue-4-hosted-after-review-fix.json",
+      "scenario": "default",
+      "paid_calls": 5,
+      "reported_cost_usd": 0.04267495
+    }
+  ],
+  "paid_calls": 34,
+  "reported_cost_usd": 0.27681995,
+  "notice": "Provider-reported per-call cost, not a reconciled final invoice. Historical usage replayed from captured responses is excluded. Existing key cap and application call/deadline limits were not raised."
+}

@@ -1,5 +1,6 @@
 import asyncio
 import json
+from unittest.mock import AsyncMock
 
 import httpx
 import pytest
@@ -70,12 +71,23 @@ async def generate_with_fixture(
     delay=0,
     payload=None,
     code="fixture-code",
+    source_html=None,
 ):
     monkeypatch.setenv("DEMO_ACCESS_CODE", "fixture-code")
     monkeypatch.setenv("OPENROUTER_API_KEY", "fixture-key")
     calls = []
+    # Source-date lookups use the same HTTP boundary; never perform real DNS.
+    monkeypatch.setattr(
+        "source_dates.public_addresses", AsyncMock(return_value=["93.184.216.34"])
+    )
 
     async def provider(request):
+        if request.method == "GET":
+            return httpx.Response(
+                200 if source_html else 404,
+                text=source_html or "",
+                headers={"content-type": "text/html"},
+            )
         calls.append(json.loads(request.content))
         await asyncio.sleep(delay)
         return httpx.Response(status, json=fixture_provider(request, mutate))

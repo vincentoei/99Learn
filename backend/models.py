@@ -45,7 +45,15 @@ class Contract(BaseModel):
 
 
 Difficulty = Literal["easy", "medium", "hard"]
-ClarificationField = Literal["geography", "period"]
+ClarificationField = Literal["geography", "period", "temporal_scope"]
+TemporalScope = Literal["timeless", "current", "historical"]
+EvidenceReason = Literal[
+    "missing_passages",
+    "publication_date_unknown",
+    "publication_too_old",
+    "source_context",
+    "insufficient_questions",
+]
 
 
 class GenerationRequest(Contract):
@@ -55,6 +63,7 @@ class GenerationRequest(Contract):
     refinement: Annotated[str, Field(max_length=300)] = ""
     geography: Annotated[str, Field(max_length=120)] = ""
     period: Annotated[str, Field(max_length=120)] = ""
+    temporal_scope: TemporalScope | None = None
     accept_five_token: Annotated[str, Field(max_length=120000)] = ""
 
 
@@ -93,8 +102,15 @@ class Source(Contract):
     title: Text
     retrieved_at: datetime
     publication_date: date | None
+    publication_date_evidence: "PublicationDateEvidence | None" = None
     passages: list[Passage]
     context: SourceContext | None = None
+
+
+class PublicationDateEvidence(Contract):
+    kind: Literal["provider_metadata", "passage", "page_metadata", "page_header"]
+    value: Annotated[str, Field(min_length=1, max_length=500)]
+    source_url: HttpUrl
 
 
 class Choice(Contract):
@@ -264,3 +280,4 @@ class GenerationFailure(Contract):
     validation_check: ValidationCheck | None = None
     offer_token: str | None = None
     clarification_field: ClarificationField | None = None
+    evidence_reason: EvidenceReason | None = None

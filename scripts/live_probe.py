@@ -24,8 +24,17 @@ class RecordingTransport(httpx.AsyncBaseTransport):
     def __init__(self):
         self.inner = httpx.AsyncHTTPTransport(retries=0)
         self.records = []
+        self.source_fetches = []
 
     async def handle_async_request(self, request):
+        if request.method == "GET":
+            response = await self.inner.handle_async_request(request)
+            self.source_fetches.append({
+                "host": request.headers.get("host"),
+                "path": request.url.path,
+                "http_status": response.status_code,
+            })
+            return response
         started = time.monotonic()
         record = {
             "request_payload": json.loads(request.content),
@@ -130,6 +139,7 @@ async def run_probe(payload):
         "elapsed_ms": round((time.monotonic() - started) * 1000),
         "http_status": response.status_code,
         "provider_records": transport.records,
+        "source_fetches": transport.source_fetches,
         "response": response.json(),
     }
     serialized = json.dumps(result)

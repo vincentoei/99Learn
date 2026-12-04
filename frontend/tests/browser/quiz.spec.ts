@@ -60,7 +60,7 @@ test("evidence shortfall preserves settings and requires explicit Topic refineme
     .fill("A narrow Topic with no evidence");
   await page.getByRole("button", { name: "Generate a Quiz" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
-    "More evidence needed",
+    "No usable Source passages",
   );
   await expect(page.getByLabel("Topic refinement")).toHaveValue(
     "A narrow Topic with no evidence",
@@ -345,7 +345,7 @@ test("scoped controls survive clarification and an explicit five-Question offer 
   ).toBe(true);
 });
 
-test("historical clarification focuses the period field after controls are enabled", async ({
+test("a historical Topic in General principles focuses the learning mode correction", async ({
   page,
 }) => {
   await page.goto("/quiz");
@@ -356,9 +356,11 @@ test("historical clarification focuses the period field after controls are enabl
   await page.getByLabel("Demo access code").fill("browser-test-code");
   await page.getByRole("button", { name: "Generate a Quiz" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
-    "Specify the historical Reporting period",
+    "Your Topic and learning mode describe different time contexts",
   );
-  await expect(page.getByLabel("Reporting period")).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: /General principles/ }),
+  ).toBeFocused();
   await expect(page.getByLabel("Geography or jurisdiction")).toHaveValue(
     "Singapore",
   );

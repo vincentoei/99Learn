@@ -142,7 +142,17 @@ export interface components {
       /** Offer Token */
       offer_token?: string | null;
       /** Clarification Field */
-      clarification_field?: ("geography" | "period") | null;
+      clarification_field?: ("geography" | "period" | "temporal_scope") | null;
+      /** Evidence Reason */
+      evidence_reason?:
+        | (
+            | "missing_passages"
+            | "publication_date_unknown"
+            | "publication_too_old"
+            | "source_context"
+            | "insufficient_questions"
+          )
+        | null;
     };
     /** GenerationRequest */
     GenerationRequest: {
@@ -178,6 +188,8 @@ export interface components {
        * @default
        */
       period: string;
+      /** Temporal Scope */
+      temporal_scope?: ("timeless" | "current" | "historical") | null;
       /**
        * Accept Five Token
        * @default
@@ -230,6 +242,21 @@ export interface components {
       id: string;
       /** Text */
       text: string;
+    };
+    /** PublicationDateEvidence */
+    PublicationDateEvidence: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "provider_metadata" | "passage" | "page_metadata" | "page_header";
+      /** Value */
+      value: string;
+      /**
+       * Source Url
+       * Format: uri
+       */
+      source_url: string;
     };
     /** Question */
     Question: {
@@ -321,6 +348,9 @@ export interface components {
       retrieved_at: string;
       /** Publication Date */
       publication_date: string | null;
+      publication_date_evidence?:
+        | components["schemas"]["PublicationDateEvidence"]
+        | null;
       /** Passages */
       passages: components["schemas"]["Passage"][];
       context?: components["schemas"]["SourceContext"] | null;

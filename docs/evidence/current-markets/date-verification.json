@@ -1,0 +1,47 @@
+{
+  "kind": "real_source_date_verification_from_captured_pages",
+  "checked_at": "2026-12-04T11:03:25.012761+00:00",
+  "sources": [
+    {
+      "url": "https://numbers.sg/property/private-home-prices/",
+      "publication_date": "2026-11-10",
+      "evidence": {
+        "kind": "page_metadata",
+        "value": "datePublished: 2026-11-10T19:56:23+08:00",
+        "source_url": "https://numbers.sg/property/private-home-prices/"
+      }
+    },
+    {
+      "url": "https://www.zaobao.com.sg/en/finance/singapore/non-landed-private-home-resale-prices-rise-0-8-october-led-central-region",
+      "publication_date": "2026-11-30",
+      "evidence": {
+        "kind": "passage",
+        "value": "Published/ 30 Nov 2026 16:34",
+        "source_url": "https://www.zaobao.com.sg/en/finance/singapore/non-landed-private-home-resale-prices-rise-0-8-october-led-central-region"
+      }
+    },
+    {
+      "url": "https://www.ura.gov.sg/property-data/private-residential-properties/",
+      "publication_date": null,
+      "evidence": null
+    },
+    {
+      "url": "https://sgproptrace.com/market/index.html",
+      "publication_date": "2026-07-14",
+      "evidence": {
+        "kind": "page_metadata",
+        "value": "datePublished: 2026-07-14",
+        "source_url": "https://sgproptrace.com/market/index.html"
+      }
+    },
+    {
+      "url": "https://www.ura.gov.sg/news/media/pr26-69/",
+      "publication_date": "2026-10-01",
+      "evidence": {
+        "kind": "page_header",
+        "value": "Release of flash estimate for 3rd Quarter 2026 private residential property price index\n1 October 2026",
+        "source_url": "https://www.ura.gov.sg/news/media/pr26-69/"
+      }
+    }
+  ]
+}

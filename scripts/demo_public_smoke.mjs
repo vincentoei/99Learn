@@ -58,7 +58,7 @@ try {
   }
   await page.goto(`${origin}/quiz`);
   await page
-    .getByRole("heading", { name: "Build your property knowledge." })
+    .getByLabel("Saved Quiz", { exact: true })
     .waitFor();
   let assets = 0;
   const paths = await page

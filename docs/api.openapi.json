@@ -397,7 +397,8 @@
                 "type": "string",
                 "enum": [
                   "geography",
-                  "period"
+                  "period",
+                  "temporal_scope"
                 ]
               },
               {
@@ -405,6 +406,24 @@
               }
             ],
             "title": "Clarification Field"
+          },
+          "evidence_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "missing_passages",
+                  "publication_date_unknown",
+                  "publication_too_old",
+                  "source_context",
+                  "insufficient_questions"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Reason"
           }
         },
         "additionalProperties": false,
@@ -460,6 +479,22 @@
             "maxLength": 120,
             "title": "Period",
             "default": ""
+          },
+          "temporal_scope": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "timeless",
+                  "current",
+                  "historical"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temporal Scope"
           },
           "accept_five_token": {
             "type": "string",
@@ -568,6 +603,41 @@
           "text"
         ],
         "title": "Passage"
+      },
+      "PublicationDateEvidence": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "provider_metadata",
+              "passage",
+              "page_metadata",
+              "page_header"
+            ],
+            "title": "Kind"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Value"
+          },
+          "source_url": {
+            "type": "string",
+            "maxLength": 2083,
+            "minLength": 1,
+            "format": "uri",
+            "title": "Source Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "value",
+          "source_url"
+        ],
+        "title": "PublicationDateEvidence"
       },
       "Question": {
         "properties": {
@@ -780,6 +850,16 @@
               }
             ],
             "title": "Publication Date"
+          },
+          "publication_date_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicationDateEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "passages": {
             "items": {

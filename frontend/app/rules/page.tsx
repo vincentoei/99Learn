@@ -40,7 +40,10 @@ export default function Rules() {
               General principles cover skills such as valuation or buyer
               objections, without a year. Current markets need a location.
               Historical learning needs a location, a period, and a Topic that
-              names the dated figures or rules.
+              names the dated figures or rules. Current markets use verified
+              publications and Reporting periods within the last 90 days; the
+              app finds those dates for you. Historical learning requires a year
+              or period before generation.
             </p>
           </li>
           <li>

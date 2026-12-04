@@ -14,3 +14,14 @@ export const failureTitles: Record<GenerationFailure["outcome"], string> = {
   offer_five: "Five supported Questions available",
   timeout: "Generation timed out",
 };
+
+export const evidenceTitles: Record<
+  NonNullable<GenerationFailure["evidence_reason"]>,
+  string
+> = {
+  missing_passages: "No usable Source passages",
+  publication_date_unknown: "Source dates couldn’t be verified",
+  publication_too_old: "Sources are too old for current markets",
+  source_context: "Market context couldn’t be verified",
+  insufficient_questions: "Not enough supported Questions",
+};

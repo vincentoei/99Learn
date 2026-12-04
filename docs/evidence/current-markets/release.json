@@ -1,0 +1,33 @@
+{
+  "status": "prepared_for_deployment",
+  "checks": {
+    "api_tests": 201,
+    "browser_tests": 30,
+    "score_tests": 4,
+    "api_types": "passed",
+    "frontend_types": "passed",
+    "lint": "passed",
+    "production_build": "passed"
+  },
+  "budget": {
+    "starting_limit": 2.5,
+    "starting_usage": 1.69767958,
+    "starting_remaining": 0.80232042,
+    "maximum_live_attempts": 2,
+    "stop_at_observed_increase": 0.25,
+    "stop_if_remaining_below": 0.4,
+    "automatic_retries": 0,
+    "provider_limit_unchanged": true
+  },
+  "runtime_source_hashes": {
+    "backend/main.py": "309a221e651a8f2c681adfe0f45a77276329d4fc5ca7c86c29a27d5b57723692",
+    "backend/models.py": "62f24d065b29c7a8725dde2902992ece7e287415fe99f46c66ab231e9a741539",
+    "backend/provider.py": "85adf3ca9c6160cabe440800072ecccf084ff431a2f0bc55a23db8f4236e2bbf",
+    "backend/pipeline.py": "edb67b5780dcfb497e7d60875fd07fa4c021908ecba362c11368f01348fc3dc9",
+    "backend/source_dates.py": "0f0863279800e2d24af5f32479166a35e7bc480ae772c9987e0c96c2a36fe830",
+    "frontend/app/quiz/page.tsx": "7e5917e779f3ecb6e0c5ef73519ebeba2025c3f964c7b7e6c86e46ab5743c0bb",
+    "frontend/app/rules/page.tsx": "ff2c0291bcab0bc2dc3d9ae828f0fb45cc0f399d8f018c75801b4f96999e75fe",
+    "frontend/lib/generation.ts": "1c80dac1be9e90bfb254680e6d022e9310a95c923261262d6302ff9d9f54314e",
+    "frontend/lib/api.generated.ts": "2cc9f1bd529f926466925a4c31a27dbfdaba34968f68b820ceef8535518e302d"
+  }
+}

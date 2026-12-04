@@ -127,6 +127,7 @@ Vincent’s passing re-review of all eight edits and the seven unchanged passes.
   "count": 5,
   "difficulty": "medium",
   "geography": "Singapore",
+  "temporal_scope": "historical",
   "period": "Q1 2020",
   "refinement": "Private residential price index"
 }
@@ -135,6 +136,11 @@ Vincent’s passing re-review of all eight edits and the seven unchanged passes.
 An empty body still requests the default valuation Topic, five Questions and
 easy Difficulty. Only integer counts 5/10 and easy/medium/hard are supported.
 Missing/invalid access codes are rejected before provider work.
+The interface sends its selected `temporal_scope` (`timeless`, `current`, or
+`historical`). Historical mode requires a Reporting period containing a year
+before paid work. A Topic that conflicts with the selected mode returns
+clarification before research. API callers that omit the mode retain automatic
+scope classification.
 
 1. A schema-constrained scope check extracts geography and historical periods
    only from explicit input. Explicit geography and period form fields are
@@ -150,14 +156,22 @@ Missing/invalid access codes are rejected before provider work.
    Only returned `url_citation.content` is evidence; assistant prose is discarded.
    Prefer government/statistical or established research material for markets
    and attributable industry material for skills. Search rank is not authority.
-3. Retain URLs, titles, retrieval timestamps, stable Source/passage IDs and
-   provider Publication dates only when they are valid, nonfuture ISO dates;
-   otherwise label them unknown. Keep disjoint excerpts separate, with at most
+3. Retain URLs, titles, retrieval timestamps and stable Source/passage IDs.
+   Verify nonfuture Publication dates from provider metadata, explicit publication
+   labels in returned passages, or the source page's publication metadata.
+   Dates retain their exact supporting value and source URL. Current-market
+   requests may make up to five unpaid, bounded HTTPS page checks for missing
+   dates, inside the existing deadline; these inspect date metadata, not additional
+   question evidence. URA media releases also support the release date immediately
+   below a matching article heading. Updated/retrieved dates and URL years never
+   establish publication. Inaccessible, ambiguous or undated sources stay unknown.
+   Keep disjoint excerpts separate, with at most
    1,600 characters per passage and 16,000 in total. Full Sources are not inspected.
 4. Unspecified/current markets require Publication dates in the inclusive
    preceding 90 days. The independent review extracts Reporting periods from
    selected passages; their ends must also fall within that window and cannot be
    future. Supported current-period formats are full English month/year, `Qn YYYY`,
+   `nQYYYY`, an ordinal quarter such as `3rd Quarter 2026`,
    four-digit year, or ISO date; other formats fail closed. Historical periods
    must match explicit input and appear in the selected evidence. Timeless skills
    may use undated Sources. Retrieval time never substitutes for either date.

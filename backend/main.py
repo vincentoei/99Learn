@@ -1,5 +1,6 @@
 import asyncio
 import os
+import re
 import secrets
 import time
 from pathlib import Path
@@ -103,6 +104,26 @@ def create_app(
     async def generate(
         request: GenerationRequest, _access: Annotated[None, Depends(authorize)]
     ) -> GenerationSuccess | JSONResponse:
+        if request.temporal_scope in ("current", "timeless") and request.period:
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "outcome": "clarification",
+                    "message": "A fixed Reporting period belongs to Historical learning. Clear the period for Current markets or General principles, or choose Historical learning.",
+                    "clarification_field": "temporal_scope",
+                },
+            )
+        if request.temporal_scope == "historical" and not re.search(
+            r"(?<!\d)\d{4}(?!\d)", request.period
+        ):
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "outcome": "clarification",
+                    "message": "Enter a historical Reporting period with a year, such as 2021 or Q1 2020, before generating. No generation credits were used.",
+                    "clarification_field": "period",
+                },
+            )
         key = os.getenv("OPENROUTER_API_KEY", "")
         if not key:
             return JSONResponse(
@@ -155,6 +176,7 @@ def create_app(
                     "message": failure.message,
                     "validation_check": failure.validation_check,
                     "clarification_field": failure.clarification_field,
+                    "evidence_reason": failure.evidence_reason,
                     "metadata": metadata(
                         provider, started, min(deadline_seconds, 90)
                     ).model_dump(mode="json"),

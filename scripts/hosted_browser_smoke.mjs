@@ -1,5 +1,5 @@
 // One paid browser request through the deployed Next.js -> FastAPI pipeline.
-// Run: node scripts/hosted_browser_smoke.mjs <frontend-origin> [output-json]
+// Run: node scripts/hosted_browser_smoke.mjs <frontend-origin> [output-json] [request-json]
 // Uses the local ignored .env code. Never prints credentials or request headers.
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -22,6 +22,7 @@ const settings = Object.fromEntries(
 const code = settings.DEMO_ACCESS_CODE;
 assert(code, "Set DEMO_ACCESS_CODE in the ignored root .env first.");
 const origin = new URL(process.argv[2]).origin;
+const requestSettings = process.argv[4] ? JSON.parse(readFileSync(resolve(process.argv[4]), "utf8")) : {};
 const destination = resolve(
   root,
   process.argv[3] ?? "docs/evidence/hosted-browser.json",
@@ -38,6 +39,7 @@ const result = {
   generation_request_count_method:
     "Observed outgoing POST /api/quizzes requests",
   checks: [],
+  request: requestSettings,
 };
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({
@@ -56,12 +58,7 @@ page.on("request", (request) => {
 try {
   const navigation = await page.goto(`${origin}/quiz`, { timeout: 30_000 });
   assert.equal(navigation.status(), 200);
-  await page
-    .getByRole("heading", {
-      name: "Build your property knowledge.",
-      exact: true,
-    })
-    .waitFor();
+  await page.getByLabel("Saved Quiz", { exact: true }).waitFor();
   result.checks.push("public generation screen loads");
   // Inspect actual public JavaScript assets, never request or log secrets remotely.
   const scripts = await page
@@ -83,6 +80,16 @@ try {
     checkedAssets++;
   }
   result.public_client_assets_checked = checkedAssets;
+  if (requestSettings.temporal_scope) {
+    const label = {timeless: "General principles", current: "Current markets", historical: "Historical learning"}[requestSettings.temporal_scope];
+    assert(label, "Unsupported temporal scope");
+    await page.getByRole("button", {name: new RegExp(label)}).click();
+  }
+  if (requestSettings.topic) await page.getByLabel("Property Topic", {exact:true}).fill(requestSettings.topic);
+  if (requestSettings.count) await page.getByLabel("Question count").selectOption(String(requestSettings.count));
+  if (requestSettings.difficulty) await page.getByLabel("Difficulty", {exact:true}).selectOption(requestSettings.difficulty);
+  if (requestSettings.geography) await page.getByLabel("Geography or jurisdiction").fill(requestSettings.geography);
+  if (requestSettings.period) await page.getByLabel("Reporting period").fill(requestSettings.period);
   await page.getByLabel("Demo access code").fill(code);
   const started = Date.now();
   const generated = page.waitForResponse(
@@ -109,7 +116,8 @@ try {
     );
     throw new Error(`Hosted generation returned ${result.response.outcome}`);
   }
-  assert.equal(result.response.quiz.questions.length, 5);
+  const questionCount = result.response.quiz.questions.length;
+  assert.equal(questionCount, requestSettings.count ?? 5);
   await page.getByRole("radio").first().waitFor();
   assert(
     await page
@@ -121,11 +129,11 @@ try {
     0,
   );
   result.checks.push(
-    "five Questions received; incomplete submission blocked; correctness hidden",
+    `${questionCount} Questions received; incomplete submission blocked; correctness hidden`,
   );
-  for (let index = 0; index < 5; index++) {
+  for (let index = 0; index < questionCount; index++) {
     await page.getByRole("radio").first().check();
-    if (index < 4)
+    if (index < questionCount - 1)
       await page
         .getByRole("button", { name: "Next Question", exact: true })
         .click();
@@ -152,11 +160,11 @@ try {
     .waitFor();
   assert.equal(
     await page.getByText("Correct answer", { exact: true }).count(),
-    5,
+    questionCount,
   );
   assert.equal(
     await page.getByText("Your selection", { exact: true }).count(),
-    5,
+    questionCount,
   );
   await page.locator("summary").first().click();
   assert(await page.locator("blockquote").first().isVisible());

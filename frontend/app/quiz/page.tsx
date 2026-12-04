@@ -13,7 +13,7 @@ import type {
   SavedExample,
 } from "@/lib/quiz";
 import { calculateScore } from "@/lib/score";
-import { failureTitles } from "@/lib/generation";
+import { failureTitles, evidenceTitles } from "@/lib/generation";
 import { downloadQuiz } from "@/lib/exports";
 
 type Session = {
@@ -46,6 +46,8 @@ export default function Page() {
   );
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState("");
+  const [evidenceReason, setEvidenceReason] =
+    useState<GenerationFailure["evidence_reason"]>(null);
   const [failureOutcome, setFailureOutcome] = useState<
     GenerationFailure["outcome"] | null
   >(null);
@@ -59,11 +61,12 @@ export default function Page() {
   const [geography, setGeography] = useState("");
   const [period, setPeriod] = useState("");
   const [learningMode, setLearningMode] = useState("principles");
+  const modeInput = useRef<HTMLButtonElement>(null);
   const [offerToken, setOfferToken] = useState("");
   const geographyInput = useRef<HTMLInputElement>(null);
   const periodInput = useRef<HTMLInputElement>(null);
   const [clarificationField, setClarificationField] = useState<
-    "geography" | "period" | null
+    "geography" | "period" | "temporal_scope" | null
   >(null);
   const [refinementOpen, setRefinementOpen] = useState(false);
   const [refinement, setRefinement] = useState("");
@@ -130,10 +133,14 @@ export default function Page() {
 
   useEffect(() => {
     setOfferToken("");
-  }, [topic, count, difficulty, geography, period, refinement]);
+  }, [topic, count, difficulty, geography, period, refinement, learningMode]);
 
   useEffect(() => {
     if (!loading && failureOutcome === "clarification") {
+      if (clarificationField === "temporal_scope") {
+        modeInput.current?.focus();
+        return;
+      }
       if (clarificationField === "period") setLearningMode("historical");
       (clarificationField === "period"
         ? periodInput
@@ -158,6 +165,7 @@ export default function Page() {
     if (loading || exampleLoading) return;
     setError("");
     setFailureOutcome(null);
+    setEvidenceReason(null);
     setElapsed(0);
     setAcceptingOffer(Boolean(acceptFiveToken));
     setLoading(true);
@@ -171,6 +179,12 @@ export default function Page() {
           difficulty,
           refinement,
           geography,
+          temporal_scope:
+            learningMode === "principles"
+              ? "timeless"
+              : learningMode === "current"
+                ? "current"
+                : "historical",
           period: learningMode === "historical" ? period : "",
           accept_five_token: acceptFiveToken,
         } satisfies GenerationRequest),
@@ -182,6 +196,7 @@ export default function Page() {
       if (!response.ok || data.outcome !== "success") {
         if (data.outcome !== "success") {
           setFailureOutcome(data.outcome);
+          setEvidenceReason(data.evidence_reason ?? null);
           setOfferToken(data.offer_token ?? "");
           setClarificationField(data.clarification_field ?? null);
         }
@@ -358,10 +373,12 @@ export default function Page() {
                 >
                   <fieldset className="learning-modes">
                     <legend className="field-label">
-                      Choose a Topic guide
+                      Choose a learning mode
                     </legend>
                     <p className="field-help">
-                      Choose an example guide. Your written Topic determines what the Quiz covers; switching guides keeps your text.
+                      Choose general skills, recent figures or a specific past
+                      period. Your Topic must match this mode. Switching modes
+                      keeps your Topic text.
                     </p>
                     <div className="mode-options">
                       {[
@@ -373,7 +390,7 @@ export default function Page() {
                         [
                           "current",
                           "Current markets",
-                          "Recent market figures in a specific place. Evidence must meet freshness checks.",
+                          "Recent market figures in a specific place. No year needed; we check Source dates.",
                         ],
                         [
                           "historical",
@@ -386,6 +403,13 @@ export default function Page() {
                           type="button"
                           disabled={loading}
                           aria-pressed={learningMode === value}
+                          ref={value === "principles" ? modeInput : undefined}
+                          aria-describedby={
+                            clarificationField === "temporal_scope" &&
+                            failureOutcome === "clarification"
+                              ? "generation-error"
+                              : undefined
+                          }
                           className="mode-option"
                           onClick={() => {
                             setLearningMode(value);
@@ -399,6 +423,14 @@ export default function Page() {
                       ))}
                     </div>
                   </fieldset>
+                  {learningMode === "current" && (
+                    <p className="field-help">
+                      We find the Reporting period for you. Current markets
+                      require a verified Publication date and Reporting period
+                      within the last 90 days. Missing Source dates can prevent
+                      generation even when your inputs are complete.
+                    </p>
+                  )}
                   <div className="topic-starter">
                     <p className="field-label">
                       {learningMode === "principles"
@@ -524,7 +556,7 @@ export default function Page() {
                       className="field-label spaced-label"
                       htmlFor="period"
                     >
-                      Reporting period
+                      Reporting period (required)
                     </label>
                     <p id="period-help" className="field-help">
                       Enter the period for the market figures or dated rules
@@ -535,6 +567,12 @@ export default function Page() {
                       id="period"
                       ref={periodInput}
                       required={learningMode === "historical"}
+                      pattern={
+                        learningMode === "historical"
+                          ? ".*\\b[0-9]{4}\\b.*"
+                          : undefined
+                      }
+                      title="Enter a year or period, such as 2021 or Q1 2020."
                       type="text"
                       value={period}
                       maxLength={120}
@@ -626,10 +664,12 @@ export default function Page() {
                     >
                       <p>
                         <strong>
-                          {failureOutcome
-                            ? (failureTitles[failureOutcome] ??
-                              "Generation unavailable")
-                            : "Connection problem"}
+                          {evidenceReason
+                            ? evidenceTitles[evidenceReason]
+                            : failureOutcome
+                              ? (failureTitles[failureOutcome] ??
+                                "Generation unavailable")
+                              : "Connection problem"}
                         </strong>
                       </p>
                       <p>{error}</p>
@@ -967,6 +1007,24 @@ function Result({
                     </a>
                     <p className="date-metadata">
                       Publication date: {source.publication_date ?? "unknown"}
+                      {source.publication_date_evidence && (
+                        <>
+                          <br />
+                          Publication date evidence:{" "}
+                          {source.publication_date_evidence.kind ===
+                          "provider_metadata"
+                            ? "search metadata"
+                            : source.publication_date_evidence.kind ===
+                                "passage"
+                              ? "Source passage"
+                              : source.publication_date_evidence.kind ===
+                                  "page_header"
+                                ? "Source release header"
+                                : "Source page metadata"}
+                          {" — "}
+                          {source.publication_date_evidence.value}
+                        </>
+                      )}
                       <br />
                       Reporting period:{" "}
                       {source.context?.reporting_period ?? "unknown"}

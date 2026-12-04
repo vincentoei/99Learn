@@ -52,3 +52,31 @@ can change. Redirects, PDFs, paywalls, unavailable pages and unsupported metadat
 can leave dates unknown. Scope classification and Question review remain
 fallible. Passing fixtures do not establish live Question quality or successful
 ten-Question generation.
+
+## Production verification
+
+Runtime commit `3746dc7` deployed to both production projects; IDs and runtime
+hashes are in `release.json`. [Unpaid hosted checks](hosted-public.json) passed
+health, missing/invalid access codes, and all three saved Quiz/Result/export
+flows at 390px and 1280px. Deployed screens were inspected at 390px and 1440px.
+Local checks passed 201 API tests, 30 browser tests, four Score tests, strict
+Python/TypeScript checks, Ruff and the production build. A sandboxed build
+initially could not parse its TypeScript subprocess output; the unrestricted
+build passed. An old generic error-heading assertion was updated to the new
+specific heading before the full browser suite passed.
+
+The [exact hosted ten-Question attempt](hosted-attempt.json) sent one request,
+but the browser checker lost its connection and did not retain the response.
+[Production invocation/runtime logs](hosted-log-verification.json) independently
+confirm HTTP 422 after 77.198 seconds and four successful provider requests:
+the date gate passed and generation/review ran. Without the response body this
+cannot be classified as a five-Question offer versus withholding. **A successful
+live ten-Question Quiz is not claimed.** The checker was corrected to await the
+response without depending on a transient loading message; an unpaid invalid-code
+regression confirmed that it retains a fast HTTP 403 response correctly.
+
+The two planned paid attempts are complete. [Before](budget-before-hosted.json)
+and [after](budget-after-hosted.json) counters show US$0.74905642 remaining under
+the unchanged US$2.50 cap. The observed increase across this work is US$0.053264;
+reporting delay/concurrent requests mean this is not an exact invoice. No
+additional paid attempt will run without the owner's authorization.

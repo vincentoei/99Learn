@@ -1,5 +1,5 @@
 {
-  "status": "prepared_for_deployment",
+  "status": "production_deployed_date_gate_passed_final_quiz_unverified",
   "checks": {
     "api_tests": 201,
     "browser_tests": 30,
@@ -17,7 +17,12 @@
     "stop_at_observed_increase": 0.25,
     "stop_if_remaining_below": 0.4,
     "automatic_retries": 0,
-    "provider_limit_unchanged": true
+    "provider_limit_unchanged": true,
+    "actual_paid_attempts": 2,
+    "last_verified_usage": 1.75094358,
+    "last_verified_remaining": 0.74905642,
+    "observed_usage_increase": 0.053264,
+    "billing_note": "Key-level counters can lag and include concurrent requests; not an exact invoice."
   },
   "runtime_source_hashes": {
     "backend/main.py": "309a221e651a8f2c681adfe0f45a77276329d4fc5ca7c86c29a27d5b57723692",
@@ -29,5 +34,31 @@
     "frontend/app/rules/page.tsx": "ff2c0291bcab0bc2dc3d9ae828f0fb45cc0f399d8f018c75801b4f96999e75fe",
     "frontend/lib/generation.ts": "1c80dac1be9e90bfb254680e6d022e9310a95c923261262d6302ff9d9f54314e",
     "frontend/lib/api.generated.ts": "2cc9f1bd529f926466925a4c31a27dbfdaba34968f68b820ceef8535518e302d"
-  }
+  },
+  "runtime_commit": "3746dc7",
+  "deployments": {
+    "backend": {
+      "id": "dpl_4MetzvGzFENg746vSSd7c8qk8N98",
+      "url": "https://99learn-j3sf5f187-vincent-oeis-projects.vercel.app",
+      "production_origin": "https://99learn-api.vercel.app",
+      "ready_state": "READY"
+    },
+    "frontend": {
+      "id": "dpl_4fP7jMdh8b8EjqUF4KrEtt4LihCP",
+      "url": "https://99learn-bh3dy8xom-vincent-oeis-projects.vercel.app",
+      "production_origin": "https://99learn-web.vercel.app",
+      "ready_state": "READY"
+    }
+  },
+  "public_checks": "hosted-public.json",
+  "visual_checks": {
+    "deployed_screen_widths": [
+      390,
+      1440
+    ],
+    "local_error_screen_width": 390,
+    "observed": "No horizontal overflow; mode selection, required-period validation and focused error state checked."
+  },
+  "live_check": "hosted-attempt.json",
+  "production_logs": "hosted-log-verification.json"
 }

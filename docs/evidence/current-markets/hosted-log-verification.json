@@ -1,0 +1,17 @@
+{
+  "kind": "production_invocation_and_runtime_log_check",
+  "request_id": "xrkqb-1796382603161-52970c17d49f",
+  "deployment_id": "dpl_4MetzvGzFENg746vSSd7c8qk8N98",
+  "started_at": "2026-12-04T11:10:03.161Z",
+  "http_status": 422,
+  "function_duration_ms": 77198,
+  "provider_http_200_records": 4,
+  "date_lookup_http_200_records": 3,
+  "date_lookup_http_403_records": 1,
+  "interpretation": "Reached generation and independent review after date verification; response body unavailable. Cannot distinguish offer_five from withholding, and cannot claim a successful Quiz.",
+  "browser_checker_follow_up": {
+    "fix": "Await response and click together without requiring a transient loading message.",
+    "unpaid_regression": "Intentionally invalid code returned HTTP 403 access_denied and the corrected checker retained the response.",
+    "unpaid_regression_elapsed_ms": 324
+  }
+}

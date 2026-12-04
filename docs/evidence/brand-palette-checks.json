@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-12-04T04:22:27.336613+00:00",
+  "kind": "brand_palette_followup",
+  "requested_primary": "#4b59a0",
+  "requested_accent": "#bc6a98",
+  "off_white": "#faf9f7",
+  "graphite": "#292b33",
+  "doctor": {
+    "projectRoot": "/home/vincentoei/projects/99learn",
+    "repoRoot": "/home/vincentoei/projects/99learn",
+    "isMonorepo": false,
+    "productPath": "PRODUCT.md",
+    "designPath": "DESIGN.md",
+    "platform": "web",
+    "ruleRegistryAvailable": true,
+    "findings": [],
+    "workspaces": []
+  },
+  "contrast": [
+    {
+      "foreground": "ink",
+      "background": "paper",
+      "ratio": 12.39,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 13.42,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "paper",
+      "ratio": 5.16,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 5.58,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "surface",
+      "background": "primary",
+      "ratio": 6.17,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "surface",
+      "background": "primary-dark",
+      "ratio": 8.34,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "primary",
+      "background": "surface",
+      "ratio": 6.17,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "primary",
+      "background": "tint",
+      "ratio": 5.61,
+      "minimum": 3
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent-tint",
+      "ratio": 5.82,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "ink",
+      "background": "accent-tint",
+      "ratio": 11.94,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "control-line",
+      "background": "surface",
+      "ratio": 3.88,
+      "minimum": 3
+    },
+    {
+      "foreground": "control-line",
+      "background": "paper",
+      "ratio": 3.58,
+      "minimum": 3
+    },
+    {
+      "foreground": "error",
+      "background": "error-tint",
+      "ratio": 7.79,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "primary",
+      "background": "line",
+      "ratio": 4.27,
+      "minimum": 3
+    }
+  ],
+  "browser_tests": {
+    "passed": 22,
+    "scope": "Existing local Chromium generation, recovery, saved/export, keyboard and reduced-motion journeys at 320/768/1280px"
+  },
+  "production_build": "passed",
+  "hosted_unpaid_smoke": "passed; docs/evidence/brand-palette-hosted-public.json",
+  "new_paid_requests": 0,
+  "deployment": {
+    "id": "dpl_5b5BCSAdDd9SGUhn1JqT3yAWtSrt",
+    "url": "https://99learn-cuja5vpna-vincent-oeis-projects.vercel.app",
+    "production_url": "https://99learn-web.vercel.app",
+    "ready_state": "READY",
+    "source_sha256": {
+      "frontend/app/globals.css": "8c18f1e4fdb16897f528b1da7af8af90876cfd13fc486c76645617e4715333ba",
+      "frontend/app/page.tsx": "0faa8aaab24be0bd766ff61462a881f6ed0265dd3f1cfb1fb7b2600af67d0c2d",
+      "frontend/next.config.ts": "7a1009f0c11fb7f8a1a8a18fca85b722234fc7816f8b1811d1b41a70857ea33e"
+    }
+  }
+}

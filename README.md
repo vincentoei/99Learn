@@ -309,6 +309,8 @@ can discard the attempt.
 Issue #6 deployed both projects on **2026-12-04**. Current deployment IDs,
 source hashes, actual public routing/code checks, saved playback/exports and
 live-generation findings are in [issue #6 acceptance evidence](docs/evidence/issue-6.md).
+The subsequent requested blue/magenta palette, Impeccable setup repairs and
+newer frontend deployment are in the [brand palette follow-up](docs/evidence/brand-palette.md).
 The 90-second application deadline sits inside the deployed backend function's
 95-second limit and the browser's 95-second abort. The local Next.js proxy is
 configured for 95 seconds; Vercel's separate external-rewrite platform limit is

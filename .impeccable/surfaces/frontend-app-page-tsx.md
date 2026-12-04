@@ -16,7 +16,7 @@ and visible loading/unavailable states. Preserve generation and navigation.
 THESIS: Make the real saved Quiz available before the generation form, with a
 direct action that requires no code or credits.
 
-OWN-WORLD: Inherit DESIGN.md's warm paper, dark ink, teal controls, DM Sans,
+OWN-WORLD: Inherit DESIGN.md's off-white surfaces, graphite ink, blue controls, magenta accents, DM Sans,
 native radios, borders and generous spacing. Add no new visual identity.
 
 STORY: Reviewers identify saved content, take the existing Quiz, submit and

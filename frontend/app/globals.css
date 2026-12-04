@@ -39,16 +39,21 @@ form > .secondary-button {
 }
 
 :root {
-  --paper: #f5f5ef;
-  --surface: #fff;
-  --ink: #182e2b;
-  --muted: #52645e;
-  --teal: #155d50;
-  --teal-dark: #0c473d;
-  --tint: #edf5ef;
-  --line: #ccd5cd;
-  --control-line: #758b7e;
+  --paper: #f1f0ee;
+  --surface: #faf9f7;
+  --ink: #292b33;
+  --muted: #626470;
+  --primary: #4b59a0;
+  --primary-dark: #3b477f;
+  --tint: #eceef8;
+  --accent: #bc6a98;
+  --accent-tint: #f4e9f0;
+  --accent-ink: #854569;
+  --line: #d0d1da;
+  --control-line: #797d90;
   --error: #8a2e23;
+  --error-line: #d9b0a7;
+  --error-tint: #fff4ef;
 }
 * {
   box-sizing: border-box;
@@ -62,18 +67,18 @@ body {
   line-height: 1.6;
 }
 ::selection {
-  background: #cbe7d3;
-  color: #182e2b;
+  background: var(--accent-tint);
+  color: var(--ink);
 }
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--primary);
   outline-offset: 4px;
 }
 h1:focus {
   outline: none;
 }
 a {
-  color: var(--teal);
+  color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
@@ -133,13 +138,13 @@ h2 {
   letter-spacing: -0.035em;
 }
 .wordmark > span:first-child {
-  color: var(--teal);
+  color: var(--primary);
 }
 .brand-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--teal);
+  background: var(--accent);
   margin-left: 4px;
 }
 .header-note,
@@ -177,10 +182,10 @@ h2 {
 }
 .quiz-facts li {
   padding: 4px 12px;
-  background: var(--tint);
+  background: var(--accent-tint);
   border-radius: 6px;
   font-size: 0.85rem;
-  color: var(--teal-dark);
+  color: var(--accent-ink);
 }
 .field-label {
   display: block;
@@ -199,8 +204,8 @@ select {
   padding: 11px 14px;
   border: 1px solid var(--control-line);
   border-radius: 7px;
-  caret-color: var(--teal);
-  background: white;
+  caret-color: var(--primary);
+  background: var(--surface);
   color: var(--ink);
 }
 .primary-button,
@@ -215,12 +220,12 @@ select {
   line-height: 1.4;
 }
 .primary-button {
-  background: var(--teal);
-  color: white;
-  border: 1px solid var(--teal);
+  background: var(--primary);
+  color: var(--surface);
+  border: 1px solid var(--primary);
 }
 .primary-button:hover:enabled {
-  background: var(--teal-dark);
+  background: var(--primary-dark);
 }
 form .primary-button {
   width: 100%;
@@ -228,7 +233,7 @@ form .primary-button {
 }
 .secondary-button {
   border: 1px solid var(--control-line);
-  background: white;
+  background: var(--surface);
   color: var(--ink);
 }
 .secondary-button:hover:enabled {
@@ -241,11 +246,11 @@ form .primary-button {
   max-width: 75ch;
 }
 .error-message {
-  border: 1px solid #d9b0a7;
+  border: 1px solid var(--error-line);
   border-radius: 7px;
   color: var(--error);
   padding: 14px;
-  background: #fff4ef;
+  background: var(--error-tint);
   margin-top: 18px;
 }
 .loading-state {
@@ -269,7 +274,7 @@ progress {
   appearance: none;
   display: block;
   margin-top: 12px;
-  color: var(--teal);
+  color: var(--primary);
   border: none;
   border-radius: 3px;
   background: var(--line);
@@ -279,11 +284,11 @@ progress::-webkit-progress-bar {
   border-radius: 3px;
 }
 progress::-webkit-progress-value {
-  background: var(--teal);
+  background: var(--primary);
   border-radius: 3px;
 }
 progress::-moz-progress-bar {
-  background: var(--teal);
+  background: var(--primary);
   border-radius: 3px;
 }
 .question-surface h1 {
@@ -310,15 +315,15 @@ fieldset {
   line-height: 1.5;
 }
 .choice:hover {
-  background: #f7faf7;
+  background: var(--tint);
 }
 .choice.selected {
-  border-color: var(--teal);
+  border-color: var(--primary);
   background: var(--tint);
 }
 .choice input {
   flex: 0 0 auto;
-  accent-color: var(--teal);
+  accent-color: var(--primary);
   width: 17px;
   height: 17px;
 }
@@ -341,15 +346,15 @@ fieldset {
   height: 44px;
   border: 1px solid var(--control-line);
   border-radius: 7px;
-  background: white;
+  background: var(--surface);
   font-variant-numeric: tabular-nums;
 }
 .question-index button.answered {
   background: var(--tint);
-  color: var(--teal-dark);
+  color: var(--primary-dark);
 }
 .question-index button[aria-current] {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
   font-weight: 700;
 }
@@ -403,7 +408,7 @@ fieldset {
   margin-bottom: 12px;
 }
 .correct-label {
-  color: var(--teal-dark);
+  color: var(--primary-dark);
   font-weight: 600;
 }
 .incorrect-label {
@@ -436,7 +441,7 @@ fieldset {
 }
 .evidence summary {
   cursor: pointer;
-  color: var(--teal-dark);
+  color: var(--primary-dark);
   font-weight: 600;
 }
 .evidence blockquote {
@@ -547,7 +552,7 @@ form > .secondary-button {
   z-index: 10;
   padding: 10px 16px;
   background: var(--surface);
-  border: 1px solid var(--teal);
+  border: 1px solid var(--primary);
   border-radius: 7px;
   transform: translateY(-200%);
 }

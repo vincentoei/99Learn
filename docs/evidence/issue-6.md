@@ -1,5 +1,9 @@
 # Issue #6 — Finish the accessible demo and verify deployment
 
+Subsequent user-requested palette/setup changes and the newer frontend deployment
+are recorded in the [brand palette follow-up](brand-palette.md). The records
+below describe the original issue #6 verification and retain its screenshots.
+
 Started on 2026-12-04 from freshly fetched `origin/main` at
 `6a364ed7e4a121da49d7191a8276d629f8689ab5` on
 `feat/issue-6-accessible-demo`. Scope is the integrated generation, Quiz and

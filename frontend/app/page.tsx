@@ -40,6 +40,9 @@ export default function Page() {
   const [acceptingOffer, setAcceptingOffer] = useState(false);
   const [exampleLoading, setExampleLoading] = useState(false);
   const [exampleError, setExampleError] = useState("");
+  const [exampleId, setExampleId] = useState<SavedExample["id"]>(
+    "valuation-fundamentals",
+  );
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState("");
   const [failureOutcome, setFailureOutcome] = useState<
@@ -212,7 +215,7 @@ export default function Page() {
     setExampleError("");
     setExampleLoading(true);
     try {
-      const response = await fetch("/api/examples/valuation-fundamentals", {
+      const response = await fetch(`/api/examples/${exampleId}`, {
         signal: AbortSignal.timeout(15_000),
       });
       if (!response.ok) throw new Error("Example unavailable");
@@ -278,10 +281,31 @@ export default function Page() {
                 Try a saved example
               </h2>
               <p className="topic-description">
-                Take a real generated Quiz on property valuation fundamentals.
-                No access code or generation credits needed. Original evidence
-                and dates are retained; content is not refreshed.
+                Choose a real generated Quiz on property skills. No access code
+                or generation credits needed. Original evidence and dates are
+                retained; content is not refreshed.
               </p>
+              <label className="field-label" htmlFor="saved-quiz">
+                Saved Quiz
+              </label>
+              <select
+                id="saved-quiz"
+                value={exampleId}
+                disabled={loading || exampleLoading}
+                onChange={(event) =>
+                  setExampleId(event.target.value as SavedExample["id"])
+                }
+              >
+                <option value="valuation-fundamentals">
+                  Valuation fundamentals
+                </option>
+                <option value="professional-skills">
+                  Valuation principles — second Quiz
+                </option>
+                <option value="buyer-objections">
+                  Handling buyer objections
+                </option>
+              </select>
               <button
                 className="secondary-button"
                 disabled={loading || exampleLoading}

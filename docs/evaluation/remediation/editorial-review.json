@@ -1,0 +1,277 @@
+{
+  "reviewer": "Vincent",
+  "review_date": "2026-12-04",
+  "decision": "All eight revisions passed all five checks; no remaining issue in these eight blocks deployment.",
+  "reviewed_changed_questions": 8,
+  "unchanged_passing_questions": 7,
+  "final_portfolio_questions": 15,
+  "annotations": [
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Fannie Mae’s U.S. guidance explicitly names a FEMA-designated flood zone. Landslide, earthquake, and wildfire zones are plausible alternatives in the same category. The item tests hazard recognition.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt requires explaining why outside-area sales were selected and adjusting for location when warranted. The alternatives plausibly confuse that judgment with a uniform allowance, county boundary, or distance rule. This tests what to do after selecting an outside-area comparable.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS defines comprehensive evidence as having several comparables. Recency, verifiability, and similarity are genuine separate criteria from the same checklist.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS uses the example of the subject’s tenant paying insurance while the comparable’s landlord pays it. Maintenance, utilities, and taxes are plausible alternative lease costs. The item tests how allocating a lease cost affects rental comparison.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS names an adjoining landowner and explains why a buyer’s special motivation can make the sale price unrepresentative. The other buyer profiles are plausible, and the stem asks for the example RICS gives.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Condition is the only option explicitly in Fannie Mae’s illustrative U.S. list. The other features can matter in practice, which makes them plausible choices. This tests which feature is listed, while q4 tests how to adjust for a difference in condition.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS gives renovation cost as a possible basis and cautions that purchaser reaction, uncertainty, and timing can also matter. The wrong choices offer distinct cost proxies that do not measure the work needed.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The paragraph explicitly names neighborhood desirability and appearance. The other options are plausible location factors. The textbook publisher and chapter host are correctly credited, and the item tests a location adjustment factor rather than the definition of a market area.",
+      "review_round": "editorial re-review"
+    }
+  ],
+  "final_portfolio_annotations": [
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Fannie Mae’s U.S. guidance explicitly names a FEMA-designated flood zone. Landslide, earthquake, and wildfire zones are plausible alternatives in the same category. The item tests hazard recognition.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt requires explaining why outside-area sales were selected and adjusting for location when warranted. The alternatives plausibly confuse that judgment with a uniform allowance, county boundary, or distance rule. This tests what to do after selecting an outside-area comparable.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS defines comprehensive evidence as having several comparables. Recency, verifiability, and similarity are genuine separate criteria from the same checklist.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS uses the example of the subject’s tenant paying insurance while the comparable’s landlord pays it. Maintenance, utilities, and taxes are plausible alternative lease costs. The item tests how allocating a lease cost affects rental comparison.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS names an adjoining landowner and explains why a buyer’s special motivation can make the sale price unrepresentative. The other buyer profiles are plausible, and the stem asks for the example RICS gives.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Condition is the only option explicitly in Fannie Mae’s illustrative U.S. list. The other features can matter in practice, which makes them plausible choices. This tests which feature is listed, while q4 tests how to adjust for a difference in condition.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS gives renovation cost as a possible basis and cautions that purchaser reaction, uncertainty, and timing can also matter. The wrong choices offer distinct cost proxies that do not measure the work needed.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The paragraph explicitly names neighborhood desirability and appearance. The other options are plausible location factors. The textbook publisher and chapter host are correctly credited, and the item tests a location adjustment factor rather than the definition of a market area.",
+      "review_round": "editorial re-review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt defines market area by demand and competition. County, assessment, and physical-location boundaries are plausible competing definitions, and the named guide settles the distinction.",
+      "review_round": "unchanged from generated replacement review"
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS directly links the stated principle to substitution. The other choices are distinct valuation concepts, although the word “substitute” gives a vocabulary cue.",
+      "review_round": "unchanged from generated replacement review"
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Unify assigns lowering resistance without conceding the point to Acknowledge. The distractors are genuine later steps in the same named method.",
+      "review_round": "unchanged from generated replacement review"
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt gives essentially the same example under Clarify. Isolate is a credible distractor because it also involves a follow-up question, but it checks for other barriers rather than what “wait” means.",
+      "review_round": "unchanged from generated replacement review"
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Unify defines Isolate as checking whether the stated objection is the real and only concern. The other choices describe distinct actions from the same method.",
+      "review_round": "unchanged from generated replacement review"
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt defines Respond as briefly addressing the actual concern. The other options describe real steps, though option C also previews the correct answer to q5.",
+      "review_round": "unchanged from generated replacement review"
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The cited excerpt preserves the full definition of Close despite truncating its example. The other actions map to separate steps. This is a distinct learning point, although q4 has already shown the answer wording.",
+      "review_round": "unchanged from generated replacement review"
+    }
+  ],
+  "example_sha256": {
+    "valuation-fundamentals": "033e8630f5e75305aaf7276bf4dfa9cdc41720c3bc3f813d877a496d3ead946d",
+    "professional-skills": "e16ae92b31d356d7950782d1dd41e5f08936a8eef6bba7caeae23278113427da",
+    "buyer-objections": "0ab7d705281f6eb68070e2a7ab60c1f482e82480e40967727b2f063bc8144144"
+  },
+  "method": "Eight fresh personal annotations plus seven previously passed Questions verified unchanged. These are owner judgments about reviewed saved content, not model accuracy scores or new agent annotations.",
+  "publisher_checks_supplied_by_owner": [
+    "https://guide-selling.fanniemae.com/sel/b4-1.3-08/comparable-sales",
+    "https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf",
+    "https://www.performanceprogramscompany.com/principles-of-real-estate-practice.html",
+    "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf#page=9"
+  ]
+}

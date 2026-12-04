@@ -1,0 +1,380 @@
+{
+  "id": "valuation-fundamentals",
+  "record_url": "https://github.com/vincentoei/99Learn/blob/bfdf724ffbb2e2d323298ea3b349f44ade5ccc95/docs/evidence/issue-4-hosted-after-review-fix.json",
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "text": "According to the guidance on selecting comparable sales, which of the following is explicitly listed as a physical characteristic that should be similar between a comparable sale and the subject property?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "The number of nearby competing lenders"
+          },
+          {
+            "id": "B",
+            "text": "Style"
+          },
+          {
+            "id": "C",
+            "text": "The seller's original asking price"
+          },
+          {
+            "id": "D",
+            "text": "The buyer's financing method"
+          }
+        ],
+        "correct_choice_id": "B",
+        "explanation": "This is a direct identification question. The passage says comparable sales should have similar physical and legal characteristics, and it specifically lists style as one of the physical characteristics to compare.",
+        "citations": [
+          {
+            "source_id": "s-42029cacb75b4764",
+            "passage_id": "p-363e5c20abb16014",
+            "quote": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "What does the guidance say the appraiser should do if the available comparable sales are not similar enough within the subject property's market area?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Use only listing prices instead of sales prices"
+          },
+          {
+            "id": "B",
+            "text": "Stop the valuation because no adjustment is allowed"
+          },
+          {
+            "id": "C",
+            "text": "Decide whether expanding the market area search is appropriate"
+          },
+          {
+            "id": "D",
+            "text": "Ignore the market area and use any closed sale available"
+          }
+        ],
+        "correct_choice_id": "C",
+        "explanation": "The reasoning is to identify the stated next step. The passage says that if the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate.",
+        "citations": [
+          {
+            "source_id": "s-42029cacb75b4764",
+            "passage_id": "p-363e5c20abb16014",
+            "quote": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "Which statement best matches the guidance on how comparable sales should relate to the subject property?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "They should always come from outside the subject property's market area"
+          },
+          {
+            "id": "B",
+            "text": "They must be identical to the subject property to be usable"
+          },
+          {
+            "id": "C",
+            "text": "They should be based on asking prices rather than closed sales"
+          },
+          {
+            "id": "D",
+            "text": "They should be competitive and appeal to the same market participants as the subject property"
+          }
+        ],
+        "correct_choice_id": "D",
+        "explanation": "This is a direct match to the passage. It says comparable sales do not need to be identical, but they should be competitive and appeal to the same market participants who would also consider purchasing the subject property.",
+        "citations": [
+          {
+            "source_id": "s-42029cacb75b4764",
+            "passage_id": "p-363e5c20abb16014",
+            "quote": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "According to the comparable-evidence guidance, why are adjustments often required when using comparable sales?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Because comparable evidence will often be imperfect and rarely matches the property exactly"
+          },
+          {
+            "id": "B",
+            "text": "Because only new construction can be used as evidence"
+          },
+          {
+            "id": "C",
+            "text": "Because adjustments are needed only when a sale is not arm's-length"
+          },
+          {
+            "id": "D",
+            "text": "Because the market value of all properties is identical"
+          }
+        ],
+        "correct_choice_id": "A",
+        "explanation": "This requires recognizing the stated rationale. The passage explains that it is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments are needed for differences such as location and condition.",
+        "citations": [
+          {
+            "source_id": "s-fd03a55795d9c018",
+            "passage_id": "p-e2dcfefb1d2460ce",
+            "quote": "It is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference."
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "What does the guidance say the appraiser should account for when completing the analysis of comparable sales?",
+        "choices": [
+          {
+            "id": "A",
+            "text": "Only the property's tax assessment history"
+          },
+          {
+            "id": "B",
+            "text": "Only the size of the lot"
+          },
+          {
+            "id": "C",
+            "text": "Only recent listing activity in the area"
+          },
+          {
+            "id": "D",
+            "text": "All factors that affect value"
+          }
+        ],
+        "correct_choice_id": "D",
+        "explanation": "This is a straightforward statement of principle. The passage says the appraiser is responsible for determining the best comparables and should account for all factors that affect value when completing the analysis.",
+        "citations": [
+          {
+            "source_id": "s-42029cacb75b4764",
+            "passage_id": "p-363e5c20abb16014",
+            "quote": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+          }
+        ]
+      }
+    ],
+    "topic": "Property valuation fundamentals: comparable sales, location and condition",
+    "count": 5,
+    "requested_count": 5,
+    "context": {
+      "in_domain": true,
+      "location_dependent": false,
+      "geography": null,
+      "temporal_scope": "timeless",
+      "requested_period": null,
+      "topic": "Property valuation fundamentals: comparable sales, location and condition",
+      "refinement": ""
+    },
+    "difficulty": "easy",
+    "sources": [
+      {
+        "id": "s-42029cacb75b4764",
+        "url": "https://guide-selling.fanniemae.com/sel/b4-1.3-08/comparable-sales",
+        "title": "Comparable Sales | Fannie Mae",
+        "retrieved_at": "2026-12-04T03:02:09.622712Z",
+        "publication_date": null,
+        "passages": [
+          {
+            "id": "p-363e5c20abb16014",
+            "text": "#### Selection of Comparable Sales\n\nThe appraiser is responsible for determining which comparables are the best and most appropriate for the assignment. Fannie Mae expects the appraiser to account for all factors that affect value when completing the analysis. Comparable sales should have similar physical and legal characteristics when compared to the subject property. These characteristics include, but are not limited to, site, room count, finished area, style, and condition. External factors, including Federal Emergency Management Agency (FEMA) designated flood zone, should be given consideration when selecting comparables.\n\nWhen choosing comparable sales, the appraiser should examine the market area of the subject property, assess its characteristics, and identify similar comparable sales. Market area is defined as the geographic region, for a subject property, from which most demand comes and in which most of the competition is located. This does not mean comparable sales must be identical to the subject property, but instead should be competitive and appeal to the same market participants that would also consider purchasing the subject property. If the available comparable sales are not similar, the appraiser needs to decide whether an expansion of the market area search is appropriate. If this occurs, the appraiser must provide commentary to explain the rationale for selecting comparable sales outside the subject's market area and make location adjustments if warranted.\n\nComparable sales from within the same market area (including subdivision or project) as the subjec"
+          }
+        ],
+        "context": {
+          "source_id": "s-42029cacb75b4764",
+          "publisher": "Fannie Mae",
+          "authority": "industry",
+          "suitability_note": "Authoritative U.S. appraisal guidance on selecting comparable sales and considering condition, style, and location adjustments.",
+          "geography": null,
+          "segment": null,
+          "metric": null,
+          "reporting_period": null
+        }
+      },
+      {
+        "id": "s-fd03a55795d9c018",
+        "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+        "title": "Comparable evidence in real estate valuation",
+        "retrieved_at": "2026-12-04T03:02:09.622712Z",
+        "publication_date": null,
+        "passages": [
+          {
+            "id": "p-38fc740a614851ea",
+            "text": "A comparable can be defined as an item of information used during the valuation process as \nevidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n• comprehensive – there should be several comparables rather than a single transaction or event \n• very similar or, if possible, identical to the item being valued \n• recent, i.e. representative of the market on the date of valuation \n• the result of an arm’s-length transaction in the market \n• verifiable \n• consistent with local market practice and \n• the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being valued. In such circumstances the evidence avail"
+          },
+          {
+            "id": "p-67aecba708b30b50",
+            "text": "There are several reasons for this.\n\n• A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. \n• A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. \n• Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not"
+          },
+          {
+            "id": "p-2b063767d529f51d",
+            "text": "• A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. \n• Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. \n\nFor all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore, need to analyse and interpret the available evidence and use it as guidance rather than as direct evidence of value."
+          },
+          {
+            "id": "p-e2dcfefb1d2460ce",
+            "text": "It is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference."
+          }
+        ],
+        "context": {
+          "source_id": "s-fd03a55795d9c018",
+          "publisher": "RICS",
+          "authority": "industry",
+          "suitability_note": "Professional valuation guidance on comparable evidence and the need for adjustments when comparables do not exactly match the subject property.",
+          "geography": null,
+          "segment": null,
+          "metric": null,
+          "reporting_period": null
+        }
+      },
+      {
+        "id": "s-e26a5fe293e05c5d",
+        "url": "https://selling-guide.fanniemae.com/sel/b4-1.3-07/sales-comparison-approach-section-appraisal-report",
+        "title": "Sales Comparison Approach Section of the Appraisal Report | Fannie Mae",
+        "retrieved_at": "2026-12-04T03:02:09.622712Z",
+        "publication_date": null,
+        "passages": [
+          {
+            "id": "p-6bbd2bca44640ca4",
+            "text": "The appraiser’s analysis of a property must take into consideration all factors that have an effect on value. The appraiser must analyze all closed sales, contract ... This is particularly important in changing (increasing or declining values) markets."
+          }
+        ],
+        "context": null
+      },
+      {
+        "id": "s-25f39af5be0aebb5",
+        "url": "https://www.biggerpockets.com/resources/comparable-properties-spreadsheet",
+        "title": "Comparable Properties Spreadsheet",
+        "retrieved_at": "2026-12-04T03:02:09.622712Z",
+        "publication_date": null,
+        "passages": [
+          {
+            "id": "p-6faa33f9a3d9c1ab",
+            "text": "A property is worth what a buyer recently paid for something like it, nearby. Comps turn that into a number you can defend:\n\n- Market value: what the property should sell for as it stands today.\n- After-repair value (ARV): what it should sell for once your rehab is done, using comps that are already in that finished condition."
+          },
+          {
+            "id": "p-1fc54482ab3e946f",
+            "text": "Asking prices aren't comps. A listing tells you what a seller hopes to get; a closed sale tells you what a buyer actually paid.\n\n## 2. Set your comp criteria\n\nStart tight and widen only when you can't find enough sales. Good comps match the subject property on:\n\n- Location: the same neighborhood or subdivision, ideally within half a mile. In rural areas you may need to go a few miles. Don't cross a highway, school district line or other boundary buyers care about.\n- Sale date: sold in the last three to six months. In a fast-moving market, the most recent sales count most.\n- Property type: single-family with single-family, duplex with duplex, condo with condo.\n- Size: living area within about 20% of the subject's square footage.\n- Beds and baths: the same count, or within one.\n- Age and style: built around the same time, in a similar style.\n- Condition: the condition the property is in now for market value, or the condition it will be in after your rehab for ARV.\n\nAim for at least three good sold comps. Five or six give you more confidence."
+          },
+          {
+            "id": "p-3fd08a74ae7b3c54",
+            "text": "The common adjustments are square footage, bedrooms and bathrooms, garage and parking, lot size, condition and updates, and features like a finished basement or pool. Local agents and appraisers can tell you what each one is worth in your market; the values differ a lot from place to place."
+          }
+        ],
+        "context": null
+      },
+      {
+        "id": "s-f0203930fab04661",
+        "url": "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf",
+        "title": "Appraising and Estimating",
+        "retrieved_at": "2026-12-04T03:02:09.622712Z",
+        "publication_date": null,
+        "passages": [
+          {
+            "id": "p-470833d1ac519081",
+            "text": " location\n\nAn adjustment may be made if there are differences between the comparable's location and the subject's, including neighborhood desirability and appearance, zoning restrictions, and general price levels.\n\n physical characteristics"
+          }
+        ],
+        "context": null
+      }
+    ],
+    "metadata": {
+      "generated_at": "2026-12-04T03:02:29.903862Z",
+      "elapsed_ms": 25804,
+      "deadline_seconds": 90,
+      "search_engine": "exa",
+      "calls": [
+        {
+          "stage": "research",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 1500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 5459,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 2384,
+            "completion_tokens": 764,
+            "total_tokens": 3148,
+            "cost": 0.012226
+          }
+        },
+        {
+          "stage": "generation",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 6500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 3666,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 3062,
+            "completion_tokens": 886,
+            "total_tokens": 3948,
+            "cost": 0.0062835
+          }
+        },
+        {
+          "stage": "review",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 4000,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 6405,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 5568,
+            "completion_tokens": 1074,
+            "total_tokens": 6642,
+            "cost": 0.009009
+          }
+        },
+        {
+          "stage": "repair",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 6500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 3326,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 4910,
+            "completion_tokens": 952,
+            "total_tokens": 5862,
+            "cost": 0.0079665
+          }
+        },
+        {
+          "stage": "re_review",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 4000,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 6875,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 5563,
+            "completion_tokens": 1093,
+            "total_tokens": 6656,
+            "cost": 0.00718995
+          }
+        }
+      ],
+      "review_notice": "Model review is fallible and does not guarantee correctness."
+    }
+  }
+}

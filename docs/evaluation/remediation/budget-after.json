@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-04T06:32:36.642697+00:00",
+  "kind": "read_only_budget_snapshot",
+  "model_calls": 0,
+  "key": {
+    "http_status": 200,
+    "numeric_metadata": {
+      "limit": 2.5,
+      "limit_remaining": 1.20057617,
+      "limit_reset": null,
+      "usage": 1.29942383,
+      "usage_daily": 1.29701023
+    }
+  },
+  "credits": {
+    "http_status": 200,
+    "numeric_metadata": {
+      "total_credits": 25,
+      "total_usage": 19.25350301
+    }
+  },
+  "historical_pre_rotation_key_usage": 0.69412445,
+  "docs": "https://openrouter.ai/docs/api/api-reference/credits/get-remaining-credits"
+}

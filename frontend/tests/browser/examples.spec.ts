@@ -17,11 +17,8 @@ for (const creditsExhausted of [false, true]) {
         : { width: 390, height: 844 },
     );
     const original = JSON.parse(
-      await readFile(
-        "../docs/evidence/issue-4-hosted-after-review-fix.json",
-        "utf8",
-      ),
-    ).scenarios[2].attempts[0].response.quiz;
+      await readFile("../backend/examples/valuation-fundamentals.json", "utf8"),
+    ).quiz;
     let generationRequests = 0;
     page.on("request", (request) => {
       if (request.url().endsWith("/api/quizzes")) generationRequests++;
@@ -54,7 +51,7 @@ for (const creditsExhausted of [false, true]) {
     ).toBeVisible();
     await expect(
       page.getByLabel("Saved example context").locator("time"),
-    ).toHaveAttribute("datetime", "2026-12-04T03:02:29.903862Z");
+    ).toHaveAttribute("datetime", original.metadata.generated_at);
     await expect(page.getByLabel("Saved example context")).toContainText(
       "not refreshed",
     );
@@ -77,18 +74,31 @@ for (const creditsExhausted of [false, true]) {
     expect(quizExport.quiz).toEqual(original);
     expect(quizExport).not.toHaveProperty("result");
 
-    await page.getByRole("radio").nth(1).check(); // q1: B
+    const firstChoice = original.questions[0].correct_choice_id;
+    const secondWrongChoice =
+      original.questions[1].correct_choice_id === "A" ? "B" : "A";
+    const choiceIndex = (id: string) => ["A", "B", "C", "D"].indexOf(id);
+    await page.getByRole("radio").nth(choiceIndex(firstChoice)).check();
     await page.getByRole("button", { name: "Next Question" }).click();
-    await page.getByRole("radio").nth(3).check(); // q2: D (incorrect)
+    await page.getByRole("radio").nth(choiceIndex(secondWrongChoice)).check();
     await page.getByRole("button", { name: "Previous", exact: true }).click();
-    await expect(page.getByRole("radio").nth(1)).toBeChecked();
+    await expect(
+      page.getByRole("radio").nth(choiceIndex(firstChoice)),
+    ).toBeChecked();
     await page.reload();
-    await expect(page.getByRole("radio").nth(1)).toBeChecked();
+    await expect(
+      page.getByRole("radio").nth(choiceIndex(firstChoice)),
+    ).toBeChecked();
     await page
       .getByRole("button", { name: "Question 2, answered", exact: true })
       .click();
-    await expect(page.getByRole("radio").nth(3)).toBeChecked();
-    const selections: Record<string, string> = { q1: "B", q2: "D" };
+    await expect(
+      page.getByRole("radio").nth(choiceIndex(secondWrongChoice)),
+    ).toBeChecked();
+    const selections: Record<string, string> = {
+      q1: firstChoice,
+      q2: secondWrongChoice,
+    };
     for (let index = 2; index < 5; index++) {
       await page
         .getByRole("button", {
@@ -113,15 +123,19 @@ for (const creditsExhausted of [false, true]) {
     );
     await page.locator("details").first().locator("summary").click();
     await expect(page.locator("blockquote").first()).toHaveText(
-      original.sources[0].passages[0].text,
+      original.questions[0].citations[0].quote,
+    );
+    const firstSource = original.sources.find(
+      (source: { id: string }) =>
+        source.id === original.questions[0].citations[0].source_id,
     );
     await expect(
       page
         .getByRole("link", {
-          name: `Open Source: ${original.sources[0].title} (opens in a new tab)`,
+          name: `Open Source: ${firstSource.title} (opens in a new tab)`,
         })
         .first(),
-    ).toHaveAttribute("href", original.sources[0].url);
+    ).toHaveAttribute("href", firstSource.url);
     await expect(page.locator(".explanation").first()).toHaveText(
       original.questions[0].explanation,
     );
@@ -198,5 +212,72 @@ for (const unavailable of ["validation", "connection"]) {
     await expect(
       page.getByRole("button", { name: "Download Quiz JSON" }),
     ).toHaveCount(0);
+  });
+}
+
+for (const id of ["professional-skills", "buyer-objections"]) {
+  test(`evaluation example ${id} plays publicly with original evidence and exports`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const original = JSON.parse(
+      await readFile(`../backend/examples/${id}.json`, "utf8"),
+    );
+    let paidRequests = 0;
+    page.on("request", (request) => {
+      if (request.url().endsWith("/api/quizzes")) paidRequests++;
+    });
+    await page.goto("/");
+    await page.getByLabel("Saved Quiz").selectOption(id);
+    await page.screenshot({
+      path: `test-results/${id}-entry.png`,
+      fullPage: true,
+    });
+    await page
+      .getByRole("button", { name: "Play saved example", exact: true })
+      .click();
+    await expect(page.getByLabel("Saved example context")).toContainText(
+      "not refreshed",
+    );
+    await expect(page.getByText("Correct answer", { exact: true })).toHaveCount(
+      0,
+    );
+    for (let index = 0; index < 5; index++) {
+      const question = original.quiz.questions[index];
+      await expect(
+        page.getByRole("heading", { name: question.text, exact: true }),
+      ).toBeVisible();
+      await page.getByRole("radio").nth(0).check();
+      if (index < 4)
+        await page.getByRole("button", { name: "Next Question" }).click();
+    }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.getByRole("button", { name: "Submit Quiz" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Your Result", exact: true }),
+    ).toBeVisible();
+    await page.locator("details").first().locator("summary").click();
+    await expect(page.locator("blockquote").first()).toHaveText(
+      original.quiz.questions[0].citations[0].quote,
+    );
+    const downloaded = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download Result JSON" }).click();
+    const result = await jsonDownload(await downloaded);
+    expect(result.quiz).toEqual(original.quiz);
+    expect(result.origin.id).toBe(id);
+    expect(paidRequests).toBe(0);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: `test-results/${id}-result.png`,
+      fullPage: true,
+    });
   });
 }

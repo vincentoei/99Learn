@@ -8,6 +8,14 @@ passages and Source metadata. This implements [issue #2](https://github.com/vinc
 [issue #5](https://github.com/vincentoei/99Learn/issues/5), and
 [issue #6](https://github.com/vincentoei/99Learn/issues/6).
 
+[Issue #7 evaluation and submission evidence](docs/evaluation/README.md) retains
+six fixed live requests, separate controlled cases, exact prompts and three real
+Quizzes. **Vincent’s original 15/15 review is retained.** Targeted prompt/review changes,
+replacement Quizzes and a conservative budget reconciliation are complete.
+Vincent reviewed all 15 generated replacements and requested eight targeted
+revisions. Seven passed Questions are unchanged; Vincent personally approved the eight
+editorial revisions on 2026-12-04, and all three hosted examples are verified; the evidence ledger records actual status.
+
 ## Local run
 
 Tested with Node **20.20.2**, npm **10.8.2**, Python **3.12.13**, and uv **0.11.14**.
@@ -52,11 +60,13 @@ trade-off, not secure examination software.
 
 ## Saved example and downloads
 
-**Play saved example** opens a real, previously generated five-Question easy
-valuation Quiz in the same Quiz/Result journey. No demo code, provider key,
+Choose one of three real five-Question easy Quizzes under **Saved Quiz**, then
+**Play saved example**: valuation fundamentals, a second valuation Quiz, or
+handling buyer objections. Each opens the same Quiz/Result journey. No demo code, provider key,
 generation credits or paid calls are needed for playback. Both local servers
 must be running; provider configuration is optional for this path.
-The public `GET /api/examples/valuation-fundamentals` endpoint validates the
+The public `GET /api/examples/{example_id}` endpoint accepts `valuation-fundamentals`,
+`professional-skills` or `buyer-objections` and validates the
 retained Quiz schema, counts, identifiers, distinct Questions/choices and
 Citation references/verbatim quotes using the same final Quiz contract as live
 generation. Missing or malformed records return HTTP 503 `example_unavailable`;
@@ -66,10 +76,17 @@ Loading does not rerun model review or apply today's freshness window to old dat
 The [structured record](backend/examples/valuation-fundamentals.json) and
 [readable version](backend/examples/valuation-fundamentals.md) retain the Topic,
 original model/settings, generation timestamp, date/period context, Sources
-and passages from an existing successful hosted generation. Its provenance links
-to that exact earlier record. The interface labels it saved and preserves its
+and passages from real bounded API attempts. Each provenance link identifies
+the generation record or disclosed editorial revision manifest. The two valuation
+examples include eight targeted Codex edits after Vincent’s review; raw generated
+versions are archived. Earlier model approval is not claimed for these edits. The interface labels it saved and preserves its
 original context rather than presenting the evidence as refreshed or current.
 Synthetic provider fixtures used by other tests are not presented as real examples.
+The two additional [structured/readable records](docs/evaluation/README.md#three-replacement-quizzes)
+include a final fixed-set success and explicitly recorded release follow-ups.
+The original examples and Vincent’s original annotations are archived separately.
+All three reviewed examples are deployed and playable on the public demo.
+Exact generated/editorial provenance and original negative findings remain public.
 
 **Download Quiz JSON** is available during the Quiz and on the Result screen.
 It includes the answer key (also before submission), explanations, Sources and
@@ -85,6 +102,20 @@ state does not provide accounts, shared Quiz links, persisted server history or
 cross-device continuation. There is no import/resume-from-export feature.
 See [issue #5 acceptance evidence](docs/evidence/issue-5.md) for verification
 and remaining limits.
+
+## Evaluation and submission
+
+[The issue #7 evidence index](docs/evaluation/README.md) separates actual live
+outcomes, automated checks, model judgments and Vincent’s personal annotations with
+denominators. It includes fixed free/paid rerun commands, real failures,
+observed model rationale, budget metadata and a criterion-by-criterion ledger.
+[Assessment-field text](docs/evaluation/assessment.md) includes the actual
+system and expanded user prompts inline; [prompt disclosure](docs/evaluation/prompts.md)
+also retains schemas and settings. Controlled repair capture is labeled separately
+from real generation. [The personal review checklist](docs/evaluation/owner-review.md)
+retains Vincent’s original annotations and known baseline findings. The
+[replacement review packet](docs/evaluation/remediation/editorial-review.md) retains
+Vincent’s passing re-review of all eight edits and the seven unchanged passes.
 
 ## Generation contract
 
@@ -165,7 +196,7 @@ no provider request, and recovery always needs explicit submission.
 At most **five paid attempts**, including failures, with no transport retry or
 model fallback, a **90-second shared deadline**, and **1 MB** per provider response.
 Output limits: scope 700, research 1,500, generation/repair 6,500, review/re-review
-4,000 tokens. Requests receive only the remaining deadline. Low reasoning effort,
+6,000 tokens. Requests receive only the remaining deadline. Low reasoning for scope/research and medium for generation/review/repair,
 required parameter support and no fallback are explicit. Temperature is omitted.
 Sanitized timing, model/provider and numeric usage/cost metadata are returned.
 
@@ -237,7 +268,8 @@ node scripts/hosted_browser_smoke.mjs https://99learn-web.vercel.app
 That script has no retry loop. A rejected candidate is recorded as a failed
 attempt and never treated as a successful Quiz.
 Do not confuse fixture passes, model judgments, or agent inspection with human
-review. No human quality review has been performed or claimed in this slice.
+review. [Vincent’s personal review](docs/evaluation/owner-review.md), dated
+2026-12-04, covers 15/15 saved Questions and records unresolved quality issues.
 
 ## CI
 
@@ -348,3 +380,8 @@ and [structured output](https://openrouter.ai/docs/guides/features/structured-ou
 Deployment configuration follows [Vercel FastAPI](https://vercel.com/docs/frameworks/backend/fastapi),
 [function duration](https://vercel.com/docs/functions/configuring-functions/duration)
 and [external rewrite limits](https://vercel.com/docs/limits#proxied-request-timeout).
+
+Issue #7’s reviewed examples and targeted quality fixes deployed on 2026-12-04.
+All three saved Quiz/Result/export flows passed at 390px and 1280px, and one real
+final generation completed through Result in 24.293s. The small mobile wrapping
+fix and all failed iterations remain in the [final acceptance evidence](docs/evaluation/README.md).

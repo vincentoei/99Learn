@@ -21,7 +21,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/examples/valuation-fundamentals": {
+  "/api/examples/{example_id}": {
     parameters: {
       query?: never;
       header?: never;
@@ -29,7 +29,7 @@ export interface paths {
       cookie?: never;
     };
     /** Saved Example */
-    get: operations["saved_example_api_examples_valuation_fundamentals_get"];
+    get: operations["saved_example_api_examples__example_id__get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -192,6 +192,11 @@ export interface components {
       outcome: "success";
       quiz: components["schemas"]["Quiz"];
     };
+    /** HTTPValidationError */
+    HTTPValidationError: {
+      /** Detail */
+      detail?: components["schemas"]["ValidationError"][];
+    };
     /** Metadata */
     Metadata: {
       /**
@@ -272,9 +277,9 @@ export interface components {
     SavedExample: {
       /**
        * Id
-       * @constant
+       * @enum {string}
        */
-      id: "valuation-fundamentals";
+      id: "valuation-fundamentals" | "professional-skills" | "buyer-objections";
       /**
        * Record Url
        * Format: uri
@@ -365,6 +370,15 @@ export interface components {
       /** Refinement */
       refinement: string;
     };
+    /** ValidationError */
+    ValidationError: {
+      /** Location */
+      loc: (string | number)[];
+      /** Message */
+      msg: string;
+      /** Error Type */
+      type: string;
+    };
   };
   responses: never;
   parameters: never;
@@ -396,11 +410,13 @@ export interface operations {
       };
     };
   };
-  saved_example_api_examples_valuation_fundamentals_get: {
+  saved_example_api_examples__example_id__get: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        example_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -412,6 +428,15 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["SavedExample"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
       /** @description Service Unavailable */

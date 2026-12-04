@@ -310,3 +310,23 @@ async def test_refused_or_incomplete_output_is_never_repaired(
     assert response.json()["outcome"] == outcome
     assert "quiz" not in response.json()
     assert len(calls) == 1
+
+
+@pytest.mark.asyncio
+async def test_weak_distractors_are_withheld_even_when_review_approves(monkeypatch):
+    def mutate(body, result):
+        if (
+            body.get("response_format", {}).get("json_schema", {}).get("name")
+            == "review"
+        ):
+            message = result["choices"][0]["message"]
+            verdict = json.loads(message["content"])
+            verdict["approved"] = True
+            verdict["questions"][0]["plausible_distractors"] = False
+            message["content"] = json.dumps(verdict)
+
+    response, calls = await generate_with_fixture(monkeypatch, mutate)
+    assert response.status_code == 422
+    assert response.json()["validation_check"] == "review_rejected"
+    assert "quiz" not in response.json()
+    assert len(calls) == 5

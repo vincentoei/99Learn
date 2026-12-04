@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-12-04T06:36:49.616Z",
+  "kind": "anonymous_public_access",
+  "branch": "feat/issue-7-evaluation-evidence",
+  "authentication": "Fresh Chromium context, no storageState, Authorization headers or signed-in account",
+  "checks": [
+    {
+      "url": "https://github.com/vincentoei/99Learn",
+      "http_status": 200,
+      "signed_out_sign_in_link": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/README.md",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/backend/examples/valuation-fundamentals.json",
+      "http_status": 200,
+      "authenticated": false,
+      "matches_local_reviewed_record": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/backend/examples/professional-skills.json",
+      "http_status": 200,
+      "authenticated": false,
+      "matches_local_reviewed_record": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/backend/examples/buyer-objections.json",
+      "http_status": 200,
+      "authenticated": false,
+      "matches_local_reviewed_record": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/docs/evaluation/prompts.md",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/docs/evaluation/assessment.md",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/docs/evaluation/remediation/editorial-review.json",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/docs/evaluation/remediation/editorial-revisions.json",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/health",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/examples/valuation-fundamentals",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/examples/professional-skills",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://99learn-web.vercel.app/api/examples/buyer-objections",
+      "http_status": 200,
+      "authenticated": false
+    }
+  ],
+  "outcome": "passed"
+}

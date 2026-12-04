@@ -1,0 +1,195 @@
+{
+  "reviewer": "Vincent",
+  "review_date": "2026-12-04",
+  "reviewed": 15,
+  "denominator": 15,
+  "decision": "Hold deployment for revisions",
+  "example_sha256": {
+    "buyer-objections": "0ab7d705281f6eb68070e2a7ab60c1f482e82480e40967727b2f063bc8144144",
+    "professional-skills": "f1f11ee0d9ba6b9e3913af552c0191cc0d4fd2b99b80d48dd3109648d7cc3b73",
+    "valuation-fundamentals": "59d4775e0a66f4428e7bd2fa2b0713326c6c0700167eb1ea17428fd8c8651758"
+  },
+  "annotations": [
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Fannie Mae explicitly names a FEMA-designated flood zone in its U.S. guidance. The three other choices are all physical property features, so the external factor stands out."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt defines market area by demand and competition. County boundaries are a plausible confusion, but the tax-rate option is implausible and the citywide option overstates its scope."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS names and explains substitution. The distractors use real economic concepts, but their definitions make them easy to eliminate, especially the claim that the highest listing price sets value."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS permits an adjustment based on renovation cost in this situation. Tenure, sale timing, and room count are separate adjustment factors, and none addresses the repair difference."
+    },
+    {
+      "example_id": "valuation-fundamentals",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "McKissock explicitly lists school quality as a location factor. Every wrong choice describes the building itself, so the location answer stands out."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q1",
+      "support": "fail",
+      "ambiguity": "fail",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt supports C as the exact list of examples, but the stem asks what comparables should have. Fannie Mae gives a non-exhaustive list, so bedroom count and age remain defensible considerations under the broader wording."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt defines market area by demand and competition. County, assessment, and physical-location boundaries are plausible competing definitions, and the named guide settles the distinction."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS directly links the stated principle to substitution. The other choices are distinct valuation concepts, although the word “substitute” gives a vocabulary cue."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "RICS supports renovation cost as a possible adjustment. Rental incentives, zoning, and financing costs do not address the only difference stated in the scenario."
+    },
+    {
+      "example_id": "professional-skills",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "fail",
+      "repetition": "pass",
+      "source_suitability": "fail",
+      "note": "The cited paragraph explicitly names neighborhood desirability and appearance. All three wrong choices are transaction factors, leaving one obvious location answer. The excerpt is from Principles of Real Estate Practice, which McKissock hosts and Performance Programs Company publishes."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q1",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Unify assigns lowering resistance without conceding the point to Acknowledge. The distractors are genuine later steps in the same named method."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q2",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt gives essentially the same example under Clarify. Isolate is a credible distractor because it also involves a follow-up question, but it checks for other barriers rather than what “wait” means."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q3",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "Unify defines Isolate as checking whether the stated objection is the real and only concern. The other choices describe distinct actions from the same method."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q4",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The excerpt defines Respond as briefly addressing the actual concern. The other options describe real steps, though option C also previews the correct answer to q5."
+    },
+    {
+      "example_id": "buyer-objections",
+      "question_id": "q5",
+      "support": "pass",
+      "ambiguity": "pass",
+      "distractors": "pass",
+      "repetition": "pass",
+      "source_suitability": "pass",
+      "note": "The cited excerpt preserves the full definition of Close despite truncating its example. The other actions map to separate steps. This is a distinct learning point, although q4 has already shown the answer wording."
+    }
+  ],
+  "counts": {
+    "support": {
+      "pass": 14,
+      "fail": 1
+    },
+    "ambiguity": {
+      "pass": 14,
+      "fail": 1
+    },
+    "distractors": {
+      "fail": 8,
+      "pass": 7
+    },
+    "repetition": {
+      "pass": 15
+    },
+    "source_suitability": {
+      "pass": 14,
+      "fail": 1
+    }
+  },
+  "cross_quiz_note": "Three learning points recur across the two valuation Quizzes: market area, substitution and renovation cost. Repetition marks above evaluate within each Quiz.",
+  "publisher_checks_reported_by_reviewer": [
+    "https://guide-selling.fanniemae.com/sel/b4-1.3-08/comparable-sales",
+    "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf#page=9",
+    "https://www.performanceprogramscompany.com/principles-of-real-estate-practice.html",
+    "https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf#page=9",
+    "https://www.rics.org/content/dam/ricsglobal/documents/standards/comparable_evidence_in_real_estate_valuation.pdf#page=21",
+    "https://www.mckissock.com/blog/appraisal/appraisal-adjustments-types-methods-and-cheat-sheet/",
+    "https://njtoprealestateteam.com/objections/"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-04T06:29:32.315990+00:00",
+  "kind": "frontend_mobile_wrap_fix_checks",
+  "prior_failure": "Buyer Quiz at390px expanded document to1194px because mobile last paragraph used nowrap. Existing tests checked only Result overflow; added Quiz-state check failed before fix.",
+  "checks": [
+    {
+      "name": "Browser journeys",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test:browser",
+        "--",
+        "--reporter=line"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 16.217,
+      "output": "\n> 99learn-web@0.1.0 test:browser\n> playwright test --reporter=line\n\n\n\n\n\n\nRunning 24 tests using 3 workers\n\n\u001b[1A\u001b[2K[1/24] tests/browser/examples.spec.ts:11:7 \u203a real saved example preserves the journey and exports without credentials\n\u001b[1A\u001b[2K[2/24] tests/browser/accessibility.spec.ts:13:5 \u203a Topic examples explain live generation without submitting or replacing input\n\u001b[1A\u001b[2K[3/24] tests/browser/quiz.spec.ts:23:7 \u203a credits_exhausted shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[4/24] tests/browser/accessibility.spec.ts:34:7 \u203a keyboard completes saved Quiz and exports at 320px\n\u001b[1A\u001b[2K[5/24] tests/browser/quiz.spec.ts:23:7 \u203a refused shows a distinct failure and preserves input without automatic retries\n\n\u001b[1A\u001b[2K[6/24] tests/browser/quiz.spec.ts:23:7 \u203a incomplete_output shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[7/24] tests/browser/quiz.spec.ts:23:7 \u203a timeout shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[8/24] tests/browser/accessibility.spec.ts:34:7 \u203a keyboard completes saved Quiz and exports at 768px\n\u001b[1A\u001b[2K[9/24] tests/browser/quiz.spec.ts:23:7 \u203a call_limit shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[10/24] tests/browser/examples.spec.ts:11:7 \u203a real saved example preserves the journey and exports after credits exhaustion\n\u001b[1A\u001b[2K[11/24] tests/browser/quiz.spec.ts:51:5 \u203a evidence shortfall preserves settings and requires explicit Topic refinement recovery\n\u001b[1A\u001b[2K[12/24] tests/browser/quiz.spec.ts:102:5 \u203a Learner can request the default Quiz\n\u001b[1A\u001b[2K[13/24] tests/browser/accessibility.spec.ts:34:7 \u203a keyboard completes saved Quiz and exports at 1280px\n\u001b[1A\u001b[2K[14/24] tests/browser/quiz.spec.ts:114:5 \u203a complete generated Quiz preserves answers, hides correctness and reveals evidence in Results\n\n\n\u001b[1A\u001b[2K[15/24] tests/browser/examples.spec.ts:182:7 \u203a saved example validation failure is visible and leaves generation settings usable\n\u001b[1A\u001b[2K[16/24] tests/browser/accessibility.spec.ts:144:5 \u203a access errors receive focus and identify the field without losing settings\n\u001b[1A\u001b[2K[17/24] tests/browser/examples.spec.ts:182:7 \u203a saved example connection failure is visible and leaves generation settings usable\n\n\u001b[1A\u001b[2K[18/24] tests/browser/quiz.spec.ts:236:5 \u203a invalid access code shows actionable failure and keeps the request\n\u001b[1A\u001b[2K[19/24] tests/browser/accessibility.spec.ts:167:5 \u203a loading announces a stable message outside busy content and provider failure offers saved recovery\n\u001b[1A\u001b[2K[20/24] tests/browser/examples.spec.ts:219:7 \u203a evaluation example professional-skills plays publicly with original evidence and exports\n\u001b[1A\u001b[2K[21/24] tests/browser/quiz.spec.ts:255:5 \u203a loading truthfully reports elapsed wait and a provider failure can be retried\n\u001b[1A\u001b[2K[22/24] tests/browser/examples.spec.ts:219:7 \u203a evaluation example buyer-objections plays publicly with original evidence and exports\n\u001b[1A\u001b[2K[23/24] tests/browser/quiz.spec.ts:286:5 \u203a scoped controls survive clarification and an explicit five-Question offer through Result\n\u001b[1A\u001b[2K[24/24] tests/browser/quiz.spec.ts:348:5 \u203a historical clarification focuses the period field after controls are enabled\n\u001b[1A\u001b[2K  24 passed (15.7s)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22mINFO:     Started server process [682477]\n\u001b[2m[WebServer] \u001b[22mINFO:     Waiting for application startup.\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22mINFO:     Application startup complete.\n\u001b[2m[WebServer] \u001b[22mINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m(node:682502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n\u001b[2m[WebServer] \u001b[22m(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m(node:682537) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n\u001b[2m[WebServer] \u001b[22m(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n"
+    },
+    {
+      "name": "Frontend types",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.645,
+      "output": "\n> 99learn-web@0.1.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n\u2713 Types generated successfully\n"
+    },
+    {
+      "name": "Production build",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.26,
+      "output": "\n> 99learn-web@0.1.0 build\n> next build --webpack\n\n\u25b2 Next.js 16.5.0 (webpack)\n- Environments: .env.local\n\u2713 Running next.config.ts took 22ms\n- Experiments (use with caution):\n  \u00b7 proxyTimeout: 95000\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 2.9s\n  Running TypeScript ...\n  Finished TypeScript in 1218ms ...\n  Collecting page data using 4 workers ...\n  Generating static pages using 4 workers (0/3) ...\n\u2713 Generating static pages using 4 workers (3/3) in 96ms\n  Finalizing page optimization ...\n  Collecting build traces ...\n\nRoute (app)\n\u250c \u25cb /\n\u2514 \u25cb /_not-found\n\n\n\u25cb  (Static)  prerendered as static content\n\n"
+    }
+  ]
+}

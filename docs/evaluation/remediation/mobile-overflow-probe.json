@@ -1,0 +1,17 @@
+{
+  "kind": "controlled_browser_style_probe_not_remote_mutation",
+  "before": {
+    "viewport": 390,
+    "document_width": 1194,
+    "focus_width": 1174,
+    "white_space": "nowrap"
+  },
+  "after": {
+    "viewport": 390,
+    "document_width": 390,
+    "focus_width": 350,
+    "white_space": "normal"
+  },
+  "variable_changed": "white-space normal on the mobile last paragraph",
+  "model_calls": 0
+}

@@ -65,10 +65,15 @@ class OpenRouter:
                 "Generation reached its deadline. No Quiz was published. Try again when ready.",
                 504,
             )
+        reasoning_effort = (
+            "medium"
+            if stage in ("generation", "review", "repair", "re_review")
+            else "low"
+        )
         payload: dict[str, Any] = {
             "model": self.model,
             "max_tokens": max_tokens,
-            "reasoning": {"effort": "low"},
+            "reasoning": {"effort": reasoning_effort},
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": content},
@@ -101,7 +106,7 @@ class OpenRouter:
             provider=None,
             max_tokens=max_tokens,
             temperature=None,
-            reasoning_effort="low",
+            reasoning_effort=reasoning_effort,
             elapsed_ms=0,
             status="failed",
             usage={},

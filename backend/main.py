@@ -64,17 +64,24 @@ def create_app(
         return {"status": "ok"}
 
     @app.get(
-        "/api/examples/valuation-fundamentals",
+        "/api/examples/{example_id}",
         response_model=SavedExample,
         responses={503: {"model": SavedExampleFailure}},
     )
-    async def saved_example() -> SavedExample | JSONResponse:
+    async def saved_example(example_id: str) -> SavedExample | JSONResponse:
         try:
-            return SavedExample.model_validate_json(
-                (
-                    Path(__file__).parent / "examples/valuation-fundamentals.json"
-                ).read_text()
+            if example_id not in (
+                "valuation-fundamentals",
+                "professional-skills",
+                "buyer-objections",
+            ):
+                raise ValueError("Unknown saved example")
+            example = SavedExample.model_validate_json(
+                (Path(__file__).parent / f"examples/{example_id}.json").read_text()
             )
+            if example.id != example_id:
+                raise ValueError("Saved example identifier mismatch")
+            return example
         except (OSError, ValueError):
             return JSONResponse(
                 status_code=503,

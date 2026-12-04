@@ -151,6 +151,7 @@ class QuestionReview(Contract):
     question_id: str
     supported: bool
     single_answer: bool
+    plausible_distractors: bool
     distinct_learning_point: bool
     easy_english: bool
     suitable_source: bool
@@ -238,7 +239,7 @@ class Quiz(Candidate):
 
 
 class SavedExample(Contract):
-    id: Literal["valuation-fundamentals"]
+    id: Literal["valuation-fundamentals", "professional-skills", "buyer-objections"]
     record_url: HttpUrl
     quiz: Quiz
 

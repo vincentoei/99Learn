@@ -28,6 +28,7 @@ class RecordingTransport(httpx.AsyncBaseTransport):
     async def handle_async_request(self, request):
         started = time.monotonic()
         record = {
+            "request_payload": json.loads(request.content),
             "http_status": None,
             "elapsed_ms": None,
             "model": None,
@@ -107,16 +108,8 @@ class RecordingTransport(httpx.AsyncBaseTransport):
         await self.inner.aclose()
 
 
-async def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path)
-    parser.add_argument(
-        "--request-json",
-        type=Path,
-        help="Optional GenerationRequest JSON file; no credentials",
-    )
-    args = parser.parse_args()
-    payload = json.loads(args.request_json.read_text()) if args.request_json else {}
+async def run_probe(payload):
+    """Exercise the public API once; caller decides where sanitized evidence lives."""
     transport = RecordingTransport()
     app = create_app(transport=transport)
     started = time.monotonic()
@@ -129,6 +122,7 @@ async def main():
             headers={"X-Demo-Code": os.environ.get("DEMO_ACCESS_CODE", "")},
             timeout=95,
         )
+    await transport.aclose()
     result = {
         "kind": "real_openrouter_attempt",
         "request": payload,
@@ -138,11 +132,26 @@ async def main():
         "provider_records": transport.records,
         "response": response.json(),
     }
-    serialized = json.dumps(result, indent=2)
+    serialized = json.dumps(result)
     for name in ("OPENROUTER_API_KEY", "DEMO_ACCESS_CODE"):
         value = os.environ.get(name)
         if value:
             serialized = serialized.replace(value, "[REDACTED]")
+    return json.loads(serialized)
+
+
+async def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--request-json",
+        type=Path,
+        help="Optional GenerationRequest JSON file; no credentials",
+    )
+    args = parser.parse_args()
+    payload = json.loads(args.request_json.read_text()) if args.request_json else {}
+    result = await run_probe(payload)
+    serialized = json.dumps(result, indent=2)
     destination = (
         args.output
         or Path(__file__).resolve().parents[1] / "docs/evidence/live-probe.json"
@@ -155,11 +164,12 @@ async def main():
                 "artifact": str(destination),
                 "outcome": result["response"]["outcome"],
                 "elapsed_ms": result["elapsed_ms"],
-                "calls": len(transport.records),
-                "retained_sources": sum(len(r["sources"]) for r in transport.records),
+                "calls": len(result["provider_records"]),
+                "retained_sources": sum(len(r["sources"]) for r in result["provider_records"]),
             }
         )
     )
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

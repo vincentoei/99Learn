@@ -493,9 +493,6 @@ fieldset {
   .quiz-topline p:first-child {
     max-width: 22ch;
   }
-  .quiz-topline p:last-child {
-    white-space: nowrap;
-  }
   .submit-row {
     flex-direction: column;
     align-items: stretch;

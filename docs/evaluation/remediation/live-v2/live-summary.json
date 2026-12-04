@@ -1,0 +1,92 @@
+{
+  "kind": "live_retrieval_evaluation",
+  "started_at": "2026-12-04T05:49:12.078752+00:00",
+  "base_commit": "70b3a694585198d1a2dea13aec6dffa93293ccb5",
+  "working_tree_notice": "May include uncommitted issue #7 changes; exact outgoing prompts/settings are retained per attempt.",
+  "pipeline_sha256": "b3dcc73f478ddbcde894fa7eef84b69abb98522e897a26b32cc9d69b2495c4a7",
+  "budget_before": {
+    "limit": 2.5,
+    "limit_remaining": 1.83504207,
+    "usage": 0.66495793,
+    "limit_reset": null
+  },
+  "stop_after_reported_usd": 0.3,
+  "maximum_attempts": 6,
+  "maximum_calls_per_attempt": 5,
+  "results": [
+    {
+      "id": "professional-skills",
+      "artifact": "professional-skills.json",
+      "http_status": 200,
+      "outcome": "success",
+      "elapsed_ms": 16114,
+      "paid_attempts": 3,
+      "reported_cost_usd": 0.02744275,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "id": "buyer-objections",
+      "artifact": "buyer-objections.json",
+      "http_status": 200,
+      "outcome": "success",
+      "elapsed_ms": 18852,
+      "paid_attempts": 4,
+      "reported_cost_usd": 0.029905,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "id": "current-market",
+      "artifact": "current-market.json",
+      "http_status": 422,
+      "outcome": "evidence_shortfall",
+      "elapsed_ms": 6797,
+      "paid_attempts": 2,
+      "reported_cost_usd": 0.01264825,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "id": "historical-market",
+      "artifact": "historical-market.json",
+      "http_status": 422,
+      "outcome": "evidence_shortfall",
+      "elapsed_ms": 19739,
+      "paid_attempts": 4,
+      "reported_cost_usd": 0.0325735,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "id": "missing-geography",
+      "artifact": "missing-geography.json",
+      "http_status": 422,
+      "outcome": "clarification",
+      "elapsed_ms": 4140,
+      "paid_attempts": 1,
+      "reported_cost_usd": 0.000621,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "id": "weak-evidence",
+      "artifact": "weak-evidence.json",
+      "http_status": 422,
+      "outcome": "clarification",
+      "elapsed_ms": 4818,
+      "paid_attempts": 1,
+      "reported_cost_usd": 0.00155325,
+      "cost_complete": true,
+      "questions_published": 0
+    }
+  ],
+  "reported_cost_usd": 0.10474375000000001,
+  "budget_after": {
+    "limit": 2.5,
+    "limit_remaining": 1.70044867,
+    "usage": 0.79955133,
+    "limit_reset": null
+  },
+  "billing_notice": "Reported call costs and delayed key counters are separate observations, not a reconciled invoice. Prior retired-key/account spending cannot be established from this key. This runner does not enforce account-wide or concurrent spending."
+}

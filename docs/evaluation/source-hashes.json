@@ -1,0 +1,12 @@
+{
+  "base_commit": "70b3a694585198d1a2dea13aec6dffa93293ccb5",
+  "sha256": {
+    "backend/pipeline.py": "3c037a97968c845e120a79132b7492554ee084c0a211798f5cf2ea7a4beadbe7",
+    "backend/provider.py": "3474234cd61c84f84c5d0f775f792ef25f7beee42776f1ad3d608369ca0ce60a",
+    "backend/main.py": "36d1f88cec250d9135b9e0bc343a5542649380540f20a1e3d197dca7bbcd645f",
+    "backend/models.py": "03c91b3961e7fbb5b2952a2a1d14b79bb42aba52e0fefba6a0cd66a4a76aceb2",
+    "scripts/evaluate.py": "0076617ad43c862774ea9bea85341f1e916ffd6c65dd3581d0fe14545d7ded4a",
+    "scripts/live_probe.py": "95a306e57d9090a451e1747204b8efa29c4983c3bc722b73fb8c267c68c8ff21"
+  },
+  "notice": "Final remediation app/evaluation source hashes; original hashes retained in remediation/before-source-hashes.json. Documentation/review annotations can change afterward without changing these files."
+}

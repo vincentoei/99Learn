@@ -114,6 +114,7 @@ def review(evidence=None):
                 "question_id": f"q{i + 1}",
                 "supported": True,
                 "single_answer": True,
+                "plausible_distractors": True,
                 "distinct_learning_point": True,
                 "easy_english": True,
                 "suitable_source": True,

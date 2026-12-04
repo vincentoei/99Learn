@@ -27,10 +27,21 @@
         }
       }
     },
-    "/api/examples/valuation-fundamentals": {
+    "/api/examples/{example_id}": {
       "get": {
         "summary": "Saved Example",
-        "operationId": "saved_example_api_examples_valuation_fundamentals_get",
+        "operationId": "saved_example_api_examples__example_id__get",
+        "parameters": [
+          {
+            "name": "example_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Example Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -43,11 +54,21 @@
             }
           },
           "503": {
-            "description": "Service Unavailable",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SavedExampleFailure"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -459,6 +480,19 @@
         ],
         "title": "GenerationSuccess"
       },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
       "Metadata": {
         "properties": {
           "generated_at": {
@@ -655,7 +689,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "const": "valuation-fundamentals",
+            "enum": [
+              "valuation-fundamentals",
+              "professional-skills",
+              "buyer-objections"
+            ],
             "title": "Id"
           },
           "record_url": {
@@ -912,6 +950,39 @@
           "refinement"
         ],
         "title": "TopicContext"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
       }
     }
   }

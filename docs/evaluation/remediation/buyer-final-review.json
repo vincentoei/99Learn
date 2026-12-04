@@ -1,0 +1,19 @@
+{
+  "kind": "failed_one_fresh_model_review_of_held_fixed_real_candidate",
+  "recorded_at": "2026-12-04T05:53:27.922253+00:00",
+  "attempted_at": null,
+  "paid_calls": 1,
+  "outcome": "incomplete_output",
+  "message": "The provider returned incomplete output. No partial Quiz was published. Explicitly try again or refine the Topic.",
+  "new_review": null,
+  "elapsed_ms": null,
+  "usage": null,
+  "source_record": "docs/evaluation/runs/live-2026-12-04/buyer-objections.json",
+  "capture_limitation": "The initial review_retained.py did not catch PipelineFailure, so this attempt exited before writing provider records. This artifact records the actual command failure only; per-call usage, partial output and latency are unavailable and not invented. The script now retains failure metadata. No retry was made. Key-level budget counters include any charge.",
+  "settings": {
+    "requested_model": "openai/gpt-5.4-mini",
+    "reasoning_effort": "medium",
+    "max_tokens": 4000,
+    "temperature": null
+  }
+}

@@ -35,7 +35,7 @@ kept separate from quality approval, with no invented fixes or reruns.
 One stale README sentence still said no human review existed. This documentation
 finding was **fixed** by linking Vincent's dated 15/15 review and unresolved issues.
 
-Three partial requirements remain disclosed:
+The reviewers identified these partial requirements:
 
 - “Make suitable examples publicly playable through the saved-example flow.”
   Quality concerns leave suitability/remediation and a measured rerun pending;
@@ -47,9 +47,10 @@ Three partial requirements remain disclosed:
   [public-access.json](public-access.json) after publication; see its branch field
   and URLs for the actual scope, rather than inferring it from this review.
 
-Spec findings: **1 documentation defect, fixed; 3 partial requirement areas**
-(the public-artifact area is resolved only when the subsequent anonymous branch
-check records success). No other incorrect implementation or scope creep found.
+Spec findings: **1 documentation defect, fixed; 2 partial requirement areas
+remain** (saved-Quiz suitability/hosted additions and aggregate budget proof).
+Anonymous branch/artifact access is now verified. No other incorrect implementation
+or scope creep found.
 
 Standards:0; Spec:1 fixed documentation defect plus disclosed partial requirements.
 Within Spec, the unresolved saved-Quiz quality findings are the material limitation.

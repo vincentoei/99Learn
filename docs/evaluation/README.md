@@ -217,8 +217,11 @@ valuation example**, not deployment of the new selector/Quizzes. All three are
 playable from this branch locally; hosted release of the two additions is pending.
 No live hosted provider success is inferred from an unpaid check; the existing
 [issue #6 paid browser record](../evidence/issue-6-hosted-live.json) remains separately
-attributed. [Signed-out public access](public-access.json) uses fresh anonymous
-requests and checks the GitHub repository and actual hosted URLs.
+attributed. [Signed-out public access](public-access.json) passed **11 checks** in a fresh
+anonymous Chromium context: the repository, this published branch’s README,
+all three structured real examples and exact prompts are readable without login.
+The same record retains actual hosted status, including 404 for the two undeployed
+additions. No authenticated browser state was used.
 
 The browser holds the answer key, including in pre-submit Quiz exports. Correctness
 is hidden only in the interface until submission; this is self-study. Session

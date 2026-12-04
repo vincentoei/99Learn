@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-04T05:30:25.299Z",
+  "checked_at": "2026-12-04T05:39:17.803Z",
   "kind": "anonymous_public_access",
-  "branch": "main",
+  "branch": "feat/issue-7-evaluation-evidence",
   "authentication": "Fresh Chromium context, no storageState, Authorization headers or signed-in account",
   "checks": [
     {
@@ -10,12 +10,27 @@
       "signed_out_sign_in_link": true
     },
     {
-      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/main/README.md",
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/README.md",
       "http_status": 200,
       "authenticated": false
     },
     {
-      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/main/backend/examples/valuation-fundamentals.json",
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/backend/examples/valuation-fundamentals.json",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/backend/examples/professional-skills.json",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/backend/examples/buyer-objections.json",
+      "http_status": 200,
+      "authenticated": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vincentoei/99Learn/feat/issue-7-evaluation-evidence/docs/evaluation/prompts.md",
       "http_status": 200,
       "authenticated": false
     },

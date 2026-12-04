@@ -1,0 +1,315 @@
+{
+  "kind": "all_remediation_attempts_no_historical_double_counting",
+  "attempts": 28,
+  "paid_calls": 78,
+  "reported_cost_subtotal_usd": 0.7397553,
+  "attempts_missing_per_call_cost": 1,
+  "cost_notice": "Subtotal excludes unavailable per-call cost of the failed held-fixed final review. Key-level usage/cap records cover any charge; provider counter deltas and call costs are separate observations. Every attempt is counted once; saved copies, original history and summary/checkpoint duplicates are excluded.",
+  "results": [
+    {
+      "artifact": "docs/evaluation/remediation/live/historical-market.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 4,
+      "elapsed_ms": 19860,
+      "reported_cost_usd": 0.03212275,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live/buyer-objections.json",
+      "outcome": "success",
+      "paid_calls": 4,
+      "elapsed_ms": 17217,
+      "reported_cost_usd": 0.027244,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live/professional-skills.json",
+      "outcome": "success",
+      "paid_calls": 3,
+      "elapsed_ms": 16008,
+      "reported_cost_usd": 0.028039750000000002,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live/weak-evidence.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 2,
+      "elapsed_ms": 8241,
+      "reported_cost_usd": 0.013902999999999999,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live/missing-geography.json",
+      "outcome": "clarification",
+      "paid_calls": 1,
+      "elapsed_ms": 2410,
+      "reported_cost_usd": 0.000612,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live/current-market.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 2,
+      "elapsed_ms": 8347,
+      "reported_cost_usd": 0.01381225,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-v2/historical-market.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 4,
+      "elapsed_ms": 19739,
+      "reported_cost_usd": 0.0325735,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-v2/buyer-objections.json",
+      "outcome": "success",
+      "paid_calls": 4,
+      "elapsed_ms": 18852,
+      "reported_cost_usd": 0.029905,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-v2/professional-skills.json",
+      "outcome": "success",
+      "paid_calls": 3,
+      "elapsed_ms": 16114,
+      "reported_cost_usd": 0.02744275,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-v2/weak-evidence.json",
+      "outcome": "clarification",
+      "paid_calls": 1,
+      "elapsed_ms": 4818,
+      "reported_cost_usd": 0.00155325,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-v2/missing-geography.json",
+      "outcome": "clarification",
+      "paid_calls": 1,
+      "elapsed_ms": 4140,
+      "reported_cost_usd": 0.000621,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-v2/current-market.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 2,
+      "elapsed_ms": 6797,
+      "reported_cost_usd": 0.01264825,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-final/historical-market.json",
+      "outcome": "incomplete_output",
+      "paid_calls": 4,
+      "elapsed_ms": 60735,
+      "reported_cost_usd": 0.06575725,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-final/buyer-objections.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 4,
+      "elapsed_ms": 40316,
+      "reported_cost_usd": 0.04717675,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-final/professional-skills.json",
+      "outcome": "success",
+      "paid_calls": 3,
+      "elapsed_ms": 41148,
+      "reported_cost_usd": 0.04633975,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-final/weak-evidence.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 2,
+      "elapsed_ms": 7039,
+      "reported_cost_usd": 0.012355,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-final/missing-geography.json",
+      "outcome": "clarification",
+      "paid_calls": 1,
+      "elapsed_ms": 2607,
+      "reported_cost_usd": 0.000702,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/live-final/current-market.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 2,
+      "elapsed_ms": 7207,
+      "reported_cost_usd": 0.012865000000000001,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/valuation-fundamentals.json",
+      "outcome": "success",
+      "paid_calls": 5,
+      "elapsed_ms": 28486,
+      "reported_cost_usd": 0.04319665,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/valuation-fundamentals-v2.json",
+      "outcome": "success",
+      "paid_calls": 5,
+      "elapsed_ms": 27483,
+      "reported_cost_usd": 0.04342765,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/valuation-fundamentals-final.json",
+      "outcome": "success",
+      "paid_calls": 3,
+      "elapsed_ms": 34621,
+      "reported_cost_usd": 0.042217,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/valuation-fundamentals-release.json",
+      "outcome": "success",
+      "paid_calls": 3,
+      "elapsed_ms": 31751,
+      "reported_cost_usd": 0.03903475,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/buyer-objections-final.json",
+      "outcome": "incomplete_output",
+      "paid_calls": 4,
+      "elapsed_ms": 57144,
+      "reported_cost_usd": 0.0520345,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/buyer-objections-release.json",
+      "outcome": "evidence_shortfall",
+      "paid_calls": 4,
+      "elapsed_ms": 62673,
+      "reported_cost_usd": 0.0603565,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/buyer-objections-corrected.json",
+      "outcome": "success",
+      "paid_calls": 4,
+      "elapsed_ms": 27795,
+      "reported_cost_usd": 0.03405325,
+      "cost_complete": true,
+      "questions_published": 5
+    },
+    {
+      "artifact": "docs/evaluation/remediation/buyer-before-after-review.json",
+      "outcome": "model_review",
+      "paid_calls": 1,
+      "elapsed_ms": 6542,
+      "reported_cost_usd": 0.0095115,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/buyer-final-prompt-review.json",
+      "outcome": "model_review",
+      "paid_calls": 1,
+      "elapsed_ms": 6662,
+      "reported_cost_usd": 0.01025025,
+      "cost_complete": true,
+      "questions_published": 0
+    },
+    {
+      "artifact": "docs/evaluation/remediation/buyer-final-review.json",
+      "outcome": "incomplete_output",
+      "paid_calls": 1,
+      "elapsed_ms": null,
+      "reported_cost_usd": null,
+      "cost_complete": false,
+      "questions_published": 0
+    }
+  ],
+  "selected_example_model_judgments": [
+    {
+      "id": "valuation-fundamentals",
+      "source_record": "docs/evaluation/remediation/valuation-fundamentals-release.json",
+      "approved": true,
+      "denominator": 5,
+      "model_checks": {
+        "supported": 5,
+        "single_answer": 5,
+        "plausible_distractors": 5,
+        "distinct_learning_point": 5,
+        "suitable_source": 5,
+        "matches_difficulty": 5,
+        "matches_context": 5,
+        "scope_consistent": 5
+      },
+      "notice": "Model assertions only; personal replacement annotations remain separate."
+    },
+    {
+      "id": "professional-skills",
+      "source_record": "docs/evaluation/remediation/live-final/professional-skills.json",
+      "approved": true,
+      "denominator": 5,
+      "model_checks": {
+        "supported": 5,
+        "single_answer": 5,
+        "plausible_distractors": 5,
+        "distinct_learning_point": 5,
+        "suitable_source": 5,
+        "matches_difficulty": 5,
+        "matches_context": 5,
+        "scope_consistent": 5
+      },
+      "notice": "Model assertions only; personal replacement annotations remain separate."
+    },
+    {
+      "id": "buyer-objections",
+      "source_record": "docs/evaluation/remediation/buyer-objections-corrected.json",
+      "approved": true,
+      "denominator": 5,
+      "model_checks": {
+        "supported": 5,
+        "single_answer": 5,
+        "plausible_distractors": 5,
+        "distinct_learning_point": 5,
+        "suitable_source": 5,
+        "matches_difficulty": 5,
+        "matches_context": 5,
+        "scope_consistent": 5
+      },
+      "notice": "Model assertions only; personal replacement annotations remain separate."
+    }
+  ]
+}

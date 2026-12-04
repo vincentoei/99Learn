@@ -97,7 +97,13 @@ try {
     "Actual hosted access failure visible, focused, input retained, saved recovery offered",
   );
   await page.close();
-  for (const width of [390, 1280]) {
+  for (const { width, exampleId, expectedCorrect } of [390, 1280].flatMap(
+    (width) => [
+      { width, exampleId: "valuation-fundamentals", expectedCorrect: 1 },
+      { width, exampleId: "professional-skills", expectedCorrect: 1 },
+      { width, exampleId: "buyer-objections", expectedCorrect: 2 },
+    ],
+  )) {
     const context = await browser.newContext({
       viewport: { width, height: 900 },
       reducedMotion: "reduce",
@@ -122,7 +128,7 @@ try {
       });
       await learner.screenshot({
         path: new URL(
-          `../docs/evidence/screenshots/${screenshotPrefix}-${state}-${width}.png`,
+          `../docs/evidence/screenshots/${screenshotPrefix}-${exampleId}-${state}-${width}.png`,
           import.meta.url,
         ).pathname,
         fullPage: true,
@@ -134,9 +140,10 @@ try {
         `${state} overflow at ${width}`,
       );
     };
+    await learner.getByLabel("Saved Quiz").selectOption(exampleId);
     await capture("entry");
     const loaded = learner.waitForResponse((response) =>
-      response.url().endsWith("/api/examples/valuation-fundamentals"),
+      response.url().endsWith(`/api/examples/${exampleId}`),
     );
     await learner
       .getByRole("button", { name: "Play saved example", exact: true })
@@ -191,9 +198,9 @@ try {
       assert.equal(exported.origin.kind, "saved_example");
       if (kind === "Result") {
         assert.deepEqual(exported.result.score, {
-          correct: 1,
+          correct: expectedCorrect,
           total: 5,
-          percentage: 20,
+          percentage: expectedCorrect * 20,
         });
         assert.deepEqual(exported.result.selections, {
           q1: "A",
@@ -216,11 +223,12 @@ try {
     assert.equal(generationRequests, 0);
     record.viewports.push({
       width,
+      example_id: exampleId,
       saved_generation_time: saved.quiz.metadata.generated_at,
       generation_requests: generationRequests,
       horizontal_overflow: false,
       downloads: ["quiz", "result"],
-      result: "1/5 (20%)",
+      result: `${expectedCorrect}/5 (${expectedCorrect * 20}%)`,
       checks:
         "saved provenance, navigation, incomplete submit, hidden answers, Result, Source details, exports, reload",
     });

@@ -2,6 +2,7 @@
 
 Chromium must be installed. These tests replace OpenRouter; no paid requests.
 """
+import argparse
 import json
 import os
 import subprocess
@@ -25,6 +26,11 @@ CHECKS = [
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=DEST)
+    args = parser.parse_args()
+    destination = args.output if args.output.is_absolute() else ROOT / args.output
+    destination.parent.mkdir(parents=True, exist_ok=True)
     contracts = [ROOT / 'docs/api.openapi.json', ROOT / 'frontend/lib/api.generated.ts']
     before = [p.read_bytes() for p in contracts]
     record = {
@@ -43,14 +49,14 @@ def main():
         result = subprocess.run(command, cwd=ROOT, env={**os.environ, 'NEXT_TELEMETRY_DISABLED': '1'}, capture_output=True, text=True)
         output = result.stdout + result.stderr
         record['checks'].append({'name': name, 'command': command, 'exit_code': result.returncode, 'elapsed_seconds': round(time.monotonic()-started, 3), 'output': output})
-        DEST.write_text(json.dumps(record, indent=2) + '\n')
+        destination.write_text(json.dumps(record, indent=2) + '\n')
         print(json.dumps({'check': name, 'exit_code': result.returncode}), flush=True)
         if result.returncode:
             raise SystemExit(result.returncode)
     unchanged = before == [p.read_bytes() for p in contracts]
     record['contract_regeneration_unchanged'] = unchanged
     record['finished_at'] = datetime.now(timezone.utc).isoformat()
-    DEST.write_text(json.dumps(record, indent=2) + '\n')
+    destination.write_text(json.dumps(record, indent=2) + '\n')
     if not unchanged:
         raise SystemExit('Generated contract drift; inspect and rerun affected checks.')
 

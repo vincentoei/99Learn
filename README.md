@@ -10,9 +10,11 @@ passages and Source metadata. This implements [issue #2](https://github.com/vinc
 
 [Issue #7 evaluation and submission evidence](docs/evaluation/README.md) retains
 six fixed live requests, separate controlled cases, exact prompts and three real
-Quizzes. **Vincent personally reviewed 15/15 Questions and found quality issues. Issue #7
-remains incomplete:** known quality issues, hosted additions and aggregate final
-billing remain unresolved. The evidence ledger identifies every outstanding criterion.
+Quizzes. **Vincent’s original 15/15 review is retained.** Targeted prompt/review changes,
+replacement Quizzes and a conservative budget reconciliation are complete.
+Vincent reviewed all15 generated replacements and requested eight targeted
+revisions. Seven passed Questions are unchanged; eight editorial edits and
+their hosted deployment await personal review; the evidence ledger records actual status.
 
 ## Local run
 
@@ -74,13 +76,17 @@ Loading does not rerun model review or apply today's freshness window to old dat
 The [structured record](backend/examples/valuation-fundamentals.json) and
 [readable version](backend/examples/valuation-fundamentals.md) retain the Topic,
 original model/settings, generation timestamp, date/period context, Sources
-and passages from an existing successful hosted generation. Its provenance links
-to that exact earlier record. The interface labels it saved and preserves its
+and passages from real bounded API attempts. Each provenance link identifies
+the generation record or disclosed editorial revision manifest. The two valuation
+examples include eight targeted Codex edits after Vincent’s review; raw generated
+versions are archived. Earlier model approval is not claimed for these edits. The interface labels it saved and preserves its
 original context rather than presenting the evidence as refreshed or current.
 Synthetic provider fixtures used by other tests are not presented as real examples.
 The two additional [structured/readable records](docs/evaluation/README.md#three-real-reviewable-quizzes)
-come from issue #7's fixed live API run. These additions are available from this
-branch; production still serves the original example until this branch is deployed.
+include a final fixed-set success and explicitly recorded release follow-ups.
+The original examples and Vincent’s original annotations are archived separately.
+Replacements are available from this branch; production still serves the original
+example until personal replacement review and deployment are complete.
 
 **Download Quiz JSON** is available during the Quiz and on the Result screen.
 It includes the answer key (also before submission), explanations, Sources and
@@ -107,8 +113,9 @@ observed model rationale, budget metadata and a criterion-by-criterion ledger.
 system and expanded user prompts inline; [prompt disclosure](docs/evaluation/prompts.md)
 also retains schemas and settings. Controlled repair capture is labeled separately
 from real generation. [The personal review checklist](docs/evaluation/owner-review.md)
-retains Vincent’s completed annotations and the unresolved support, distractor,
-repetition and Source-attribution findings.
+retains Vincent’s original annotations and known baseline findings. The
+[replacement review packet](docs/evaluation/remediation/editorial-review.md) needs
+fresh personal annotations before the replacement release.
 
 ## Generation contract
 
@@ -189,7 +196,7 @@ no provider request, and recovery always needs explicit submission.
 At most **five paid attempts**, including failures, with no transport retry or
 model fallback, a **90-second shared deadline**, and **1 MB** per provider response.
 Output limits: scope 700, research 1,500, generation/repair 6,500, review/re-review
-4,000 tokens. Requests receive only the remaining deadline. Low reasoning effort,
+6,000 tokens. Requests receive only the remaining deadline. Low reasoning for scope/research and medium for generation/review/repair,
 required parameter support and no fallback are explicit. Temperature is omitted.
 Sanitized timing, model/provider and numeric usage/cost metadata are returned.
 

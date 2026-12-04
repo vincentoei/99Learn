@@ -1,0 +1,199 @@
+{
+  "kind": "controlled_provider_boundary_fixtures",
+  "checked_at": "2026-12-04T05:58:12.184362+00:00",
+  "clock": "Temporal cases fix 2026-12-04 UTC inside the existing tests",
+  "results": [
+    {
+      "id": "professional-skills",
+      "test": "tests/test_generation.py::test_default_quiz_retains_evidence_and_requires_positive_review",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_default_quiz_retains_evidence_and_requires_positive_review",
+          "seconds": 0.008,
+          "outcome": "passed"
+        }
+      ],
+      "output": ".                                                                        [100%]\n1 passed in 0.17s\n"
+    },
+    {
+      "id": "difficulty-context",
+      "test": "tests/test_scoped_topics.py::test_difficulty_and_scope_reach_all_stages",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_difficulty_and_scope_reach_all_stages[easy]",
+          "seconds": 0.008,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_difficulty_and_scope_reach_all_stages[medium]",
+          "seconds": 0.006,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_difficulty_and_scope_reach_all_stages[hard]",
+          "seconds": 0.005,
+          "outcome": "passed"
+        }
+      ],
+      "output": "...                                                                      [100%]\n3 passed in 0.20s\n"
+    },
+    {
+      "id": "current-stale-undated-future",
+      "test": "tests/test_scoped_topics.py::test_current_market_requires_recent_publication_and_reporting_period",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_current_market_requires_recent_publication_and_reporting_period[2026-09-05-Q3 2026-success]",
+          "seconds": 0.009,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_current_market_requires_recent_publication_and_reporting_period[2026-09-04-Q3 2026-evidence_shortfall]",
+          "seconds": 0.004,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_current_market_requires_recent_publication_and_reporting_period[None-Q3 2026-evidence_shortfall]",
+          "seconds": 0.003,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_current_market_requires_recent_publication_and_reporting_period[2026-12-05-Q3 2026-evidence_shortfall]",
+          "seconds": 0.003,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_current_market_requires_recent_publication_and_reporting_period[2026-12-01-Q1 2020-evidence_shortfall]",
+          "seconds": 0.006,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_current_market_requires_recent_publication_and_reporting_period[2026-12-01-Q1 2027-evidence_shortfall]",
+          "seconds": 0.005,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_current_market_requires_recent_publication_and_reporting_period[2026-12-01-None-evidence_shortfall]",
+          "seconds": 0.005,
+          "outcome": "passed"
+        }
+      ],
+      "output": ".......                                                                  [100%]\n7 passed in 0.20s\n"
+    },
+    {
+      "id": "historical-market",
+      "test": "tests/test_scoped_topics.py::test_historical_request_uses_requested_period_with_honest_unknown_publication",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_historical_request_uses_requested_period_with_honest_unknown_publication",
+          "seconds": 0.008,
+          "outcome": "passed"
+        }
+      ],
+      "output": ".                                                                        [100%]\n1 passed in 0.18s\n"
+    },
+    {
+      "id": "missing-geography",
+      "test": "tests/test_scoped_topics.py::test_location_requires_explicit_input_and_can_resume",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_location_requires_explicit_input_and_can_resume[None-clarification]",
+          "seconds": 0.006,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_location_requires_explicit_input_and_can_resume[Singapore-success]",
+          "seconds": 0.006,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_location_requires_explicit_input_and_can_resume[Guessed country-clarification]",
+          "seconds": 0.003,
+          "outcome": "passed"
+        }
+      ],
+      "output": "...                                                                      [100%]\n3 passed in 0.18s\n"
+    },
+    {
+      "id": "weak-evidence",
+      "test": "tests/test_generation.py::test_research_prose_without_returned_passages_is_a_shortfall",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_research_prose_without_returned_passages_is_a_shortfall[annotations0]",
+          "seconds": 0.005,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_research_prose_without_returned_passages_is_a_shortfall[None]",
+          "seconds": 0.003,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_research_prose_without_returned_passages_is_a_shortfall[annotations2]",
+          "seconds": 0.003,
+          "outcome": "passed"
+        }
+      ],
+      "output": "...                                                                      [100%]\n3 passed in 0.17s\n"
+    },
+    {
+      "id": "conflicting-sources",
+      "test": "tests/test_scoped_topics.py::test_conflicting_metric_scopes_are_withheld",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_conflicting_metric_scopes_are_withheld",
+          "seconds": 0.007,
+          "outcome": "passed"
+        }
+      ],
+      "output": ".                                                                        [100%]\n1 passed in 0.17s\n"
+    },
+    {
+      "id": "stale-selected-passage",
+      "test": "tests/test_scoped_topics.py::test_a_recent_period_elsewhere_in_source_cannot_freshen_an_old_citation",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_a_recent_period_elsewhere_in_source_cannot_freshen_an_old_citation",
+          "seconds": 0.008,
+          "outcome": "passed"
+        }
+      ],
+      "output": ".                                                                        [100%]\n1 passed in 0.18s\n"
+    },
+    {
+      "id": "call-bound-and-partial-count",
+      "test": "tests/test_scoped_topics.py::test_partial_candidates_never_publish_or_offer_five",
+      "exit_code": 0,
+      "tests": [
+        {
+          "name": "test_partial_candidates_never_publish_or_offer_five[0]",
+          "seconds": 0.007,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_partial_candidates_never_publish_or_offer_five[4]",
+          "seconds": 0.004,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_partial_candidates_never_publish_or_offer_five[6]",
+          "seconds": 0.004,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_partial_candidates_never_publish_or_offer_five[9]",
+          "seconds": 0.004,
+          "outcome": "passed"
+        }
+      ],
+      "output": "....                                                                     [100%]\n4 passed in 0.19s\n"
+    }
+  ]
+}

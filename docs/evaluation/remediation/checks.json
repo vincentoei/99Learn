@@ -1,0 +1,148 @@
+{
+  "kind": "automated_delivered_change_checks",
+  "started_at": "2026-12-04T05:59:16.356009+00:00",
+  "prior_attempts": [
+    "Saved professional-skills API test: HTTP 404 before endpoint, then 20/20 example tests passed.",
+    "Buyer-objections API test: HTTP 503 before retained file, then 21/21 example tests passed.",
+    "Browser startup failed because sandbox could not bind localhost; rerun outside port sandbox.",
+    "Browser startup failed at default browser path; used installed /tmp/99learn-playwright Chromium.",
+    "Selector browser check failed waiting for Saved Quiz before UI existed; targeted rerun passed after implementation.",
+    "Prettier invoked with wrong relative paths once; corrected repository-relative paths."
+  ],
+  "checks": [
+    {
+      "name": "API tests",
+      "command": [
+        "uv",
+        "run",
+        "--no-env-file",
+        "--directory",
+        "backend",
+        "python",
+        "-m",
+        "pytest"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.264,
+      "output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.1, pluggy-1.7.0\nrootdir: /home/vincentoei/projects/99learn/backend\nconfigfile: pyproject.toml\ntestpaths: tests\nplugins: asyncio-1.3.0, anyio-4.16.0\nasyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 149 items\n\ntests/test_citation_selection.py ....                                    [  2%]\ntests/test_examples.py .......................                           [ 18%]\ntests/test_generation.py ............................................    [ 47%]\ntests/test_generation_replay.py .                                        [ 48%]\ntests/test_recovery.py .............................                     [ 67%]\ntests/test_scoped_topics.py ............................................ [ 97%]\n....                                                                     [100%]\n\n============================= 149 passed in 1.03s ==============================\n"
+    },
+    {
+      "name": "API types",
+      "command": [
+        "uv",
+        "run",
+        "--no-env-file",
+        "--directory",
+        "backend",
+        "mypy",
+        "main.py",
+        "models.py",
+        "provider.py",
+        "pipeline.py",
+        "offers.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.114,
+      "output": "Success: no issues found in 5 source files\n"
+    },
+    {
+      "name": "API lint",
+      "command": [
+        "uv",
+        "run",
+        "--no-env-file",
+        "--directory",
+        "backend",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.019,
+      "output": "All checks passed!\n"
+    },
+    {
+      "name": "Score tests",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.749,
+      "output": "\n> 99learn-web@0.1.0 test\n> vitest run\n\n\n RUN  v4.0.14 /home/vincentoei/projects/99learn/frontend\n\n \u2713 tests/score.test.ts (4 tests) 3ms\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  12:59:18\n   Duration  224ms (transform 39ms, setup 0ms, import 47ms, tests 3ms, environment 0ms)\n\n"
+    },
+    {
+      "name": "Browser journeys",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test:browser",
+        "--",
+        "--reporter=line"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 24.498,
+      "output": "\n> 99learn-web@0.1.0 test:browser\n> playwright test --reporter=line\n\n\n\n\n\n\n\n\nRunning 24 tests using 3 workers\n\n\u001b[1A\u001b[2K[1/24] tests/browser/examples.spec.ts:11:7 \u203a real saved example preserves the journey and exports without credentials\n\u001b[1A\u001b[2K[2/24] tests/browser/accessibility.spec.ts:13:5 \u203a Topic examples explain live generation without submitting or replacing input\n\u001b[1A\u001b[2K[3/24] tests/browser/quiz.spec.ts:23:7 \u203a credits_exhausted shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[4/24] tests/browser/accessibility.spec.ts:34:7 \u203a keyboard completes saved Quiz and exports at 320px\n\u001b[1A\u001b[2K[5/24] tests/browser/quiz.spec.ts:23:7 \u203a refused shows a distinct failure and preserves input without automatic retries\n\n\u001b[1A\u001b[2K[6/24] tests/browser/quiz.spec.ts:23:7 \u203a incomplete_output shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[7/24] tests/browser/quiz.spec.ts:23:7 \u203a timeout shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[8/24] tests/browser/quiz.spec.ts:23:7 \u203a call_limit shows a distinct failure and preserves input without automatic retries\n\u001b[1A\u001b[2K[9/24] tests/browser/accessibility.spec.ts:34:7 \u203a keyboard completes saved Quiz and exports at 768px\n\u001b[1A\u001b[2K[10/24] tests/browser/examples.spec.ts:11:7 \u203a real saved example preserves the journey and exports after credits exhaustion\n\u001b[1A\u001b[2K[11/24] tests/browser/quiz.spec.ts:51:5 \u203a evidence shortfall preserves settings and requires explicit Topic refinement recovery\n\u001b[1A\u001b[2K[12/24] tests/browser/quiz.spec.ts:102:5 \u203a Learner can request the default Quiz\n\u001b[1A\u001b[2K[13/24] tests/browser/accessibility.spec.ts:34:7 \u203a keyboard completes saved Quiz and exports at 1280px\n\u001b[1A\u001b[2K[14/24] tests/browser/quiz.spec.ts:114:5 \u203a complete generated Quiz preserves answers, hides correctness and reveals evidence in Results\n\n\n\u001b[1A\u001b[2K[15/24] tests/browser/examples.spec.ts:182:7 \u203a saved example validation failure is visible and leaves generation settings usable\n\n\u001b[1A\u001b[2K[16/24] tests/browser/accessibility.spec.ts:144:5 \u203a access errors receive focus and identify the field without losing settings\n\u001b[1A\u001b[2K[17/24] tests/browser/quiz.spec.ts:236:5 \u203a invalid access code shows actionable failure and keeps the request\n\u001b[1A\u001b[2K[18/24] tests/browser/examples.spec.ts:182:7 \u203a saved example connection failure is visible and leaves generation settings usable\n\u001b[1A\u001b[2K[19/24] tests/browser/accessibility.spec.ts:167:5 \u203a loading announces a stable message outside busy content and provider failure offers saved recovery\n\u001b[1A\u001b[2K[20/24] tests/browser/quiz.spec.ts:255:5 \u203a loading truthfully reports elapsed wait and a provider failure can be retried\n\u001b[1A\u001b[2K[21/24] tests/browser/examples.spec.ts:219:7 \u203a evaluation example professional-skills plays publicly with original evidence and exports\n\u001b[1A\u001b[2K[22/24] tests/browser/examples.spec.ts:219:7 \u203a evaluation example buyer-objections plays publicly with original evidence and exports\n\u001b[1A\u001b[2K[23/24] tests/browser/quiz.spec.ts:286:5 \u203a scoped controls survive clarification and an explicit five-Question offer through Result\n\u001b[1A\u001b[2K[24/24] tests/browser/quiz.spec.ts:348:5 \u203a historical clarification focuses the period field after controls are enabled\n\u001b[1A\u001b[2K  24 passed (23.8s)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22mINFO:     Started server process [664614]\n\u001b[2m[WebServer] \u001b[22mINFO:     Waiting for application startup.\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22mINFO:     Application startup complete.\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22mINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m(node:664640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n\u001b[2m[WebServer] \u001b[22m(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m(node:664687) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n\u001b[2m[WebServer] \u001b[22m(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m(node:664705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n\u001b[2m[WebServer] \u001b[22m(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n\u001b[1A\u001b[2K\u001b[2m[WebServer] \u001b[22m[browser] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled (app/page.tsx:73:41)\n"
+    },
+    {
+      "name": "Frontend types",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.628,
+      "output": "\n> 99learn-web@0.1.0 typecheck\n> next typegen && tsc --noEmit\n\nGenerating route types...\n\u2713 Types generated successfully\n"
+    },
+    {
+      "name": "Production build",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.333,
+      "output": "\n> 99learn-web@0.1.0 build\n> next build --webpack\n\n\u25b2 Next.js 16.5.0 (webpack)\n- Environments: .env.local\n\u2713 Running next.config.ts took 28ms\n- Experiments (use with caution):\n  \u00b7 proxyTimeout: 95000\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 2.6s\n  Running TypeScript ...\n  Finished TypeScript in 1139ms ...\n  Collecting page data using 4 workers ...\n  Generating static pages using 4 workers (0/3) ...\n\u2713 Generating static pages using 4 workers (3/3) in 96ms\n  Finalizing page optimization ...\n  Collecting build traces ...\n\nRoute (app)\n\u250c \u25cb /\n\u2514 \u25cb /_not-found\n\n\n\u25cb  (Static)  prerendered as static content\n\n"
+    },
+    {
+      "name": "Export OpenAPI",
+      "command": [
+        "uv",
+        "run",
+        "--no-env-file",
+        "--directory",
+        "backend",
+        "python",
+        "../scripts/export_contract.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.412,
+      "output": ""
+    },
+    {
+      "name": "Generate TypeScript contract",
+      "command": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "contract"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.859,
+      "output": "\n> 99learn-web@0.1.0 contract\n> openapi-typescript ../docs/api.openapi.json -o lib/api.generated.ts && prettier --write lib/api.generated.ts\n\n\u2728 openapi-typescript 7.10.1\n\ud83d\ude80 ../docs/api.openapi.json \u2192 lib/api.generated.ts [49.8ms]\nlib/api.generated.ts 72ms\n"
+    }
+  ],
+  "contract_regeneration_unchanged": true,
+  "finished_at": "2026-12-04T05:59:55.243422+00:00"
+}

@@ -1,12 +1,12 @@
 # Saved real Quiz: buyer-objections
 
-Original generation record: https://github.com/vincentoei/99Learn/blob/feat/issue-7-evaluation-evidence/docs/evaluation/runs/live-2026-12-04/buyer-objections.json
+Original generation record: https://github.com/vincentoei/99Learn/blob/feat/issue-7-evaluation-evidence/docs/evaluation/remediation/buyer-objections-corrected.json
 
-Retained unchanged. Playback makes no paid call. Model review is fallible. See [personal owner review and known findings](../../docs/evaluation/owner-review.md). These are evaluation samples, not an endorsement of content quality.
+Saved record; inspect its provenance for the original model generation and any disclosed editorial changes. Playback makes no paid call. Model review is fallible. See [personal owner review and findings](../../docs/evaluation/remediation/editorial-review.md). These are evaluation samples, not a guarantee of content quality.
 
-Topic: Handling buyer objections in property sales
+Topic: Handling buyer objections using Unify Real Estate's Objection Handling Playbook
 Difficulty: easy; count: 5
-Generated: 2026-12-04T05:23:34.993175Z
+Generated: 2026-12-04T05:58:14.646655Z
 
 ## Context and actual model/settings
 
@@ -15,15 +15,15 @@ Generated: 2026-12-04T05:23:34.993175Z
   "context": {
     "in_domain": true,
     "location_dependent": false,
-    "geography": null,
+    "geography": "New Jersey",
     "temporal_scope": "timeless",
     "requested_period": null,
-    "topic": "Handling buyer objections in property sales",
-    "refinement": ""
+    "topic": "Handling buyer objections using Unify Real Estate's Objection Handling Playbook",
+    "refinement": "The New Jersey playbook's A.C.I.R.C. method: the distinct functions of Acknowledge, Clarify, Isolate, Respond and Close, using only the actual retained playbook passages"
   },
   "metadata": {
-    "generated_at": "2026-12-04T05:23:34.993175Z",
-    "elapsed_ms": 17092,
+    "generated_at": "2026-12-04T05:58:14.646655Z",
+    "elapsed_ms": 27793,
     "deadline_seconds": 90.0,
     "search_engine": "exa",
     "calls": [
@@ -35,13 +35,13 @@ Generated: 2026-12-04T05:23:34.993175Z
         "max_tokens": 700,
         "temperature": null,
         "reasoning_effort": "low",
-        "elapsed_ms": 2331,
+        "elapsed_ms": 2982,
         "status": "complete",
         "usage": {
-          "prompt_tokens": 272,
-          "completion_tokens": 87,
-          "total_tokens": 359,
-          "cost": 0.0005955
+          "prompt_tokens": 324,
+          "completion_tokens": 187,
+          "total_tokens": 511,
+          "cost": 0.0010845
         }
       },
       {
@@ -52,13 +52,13 @@ Generated: 2026-12-04T05:23:34.993175Z
         "max_tokens": 1500,
         "temperature": null,
         "reasoning_effort": "low",
-        "elapsed_ms": 4018,
+        "elapsed_ms": 3720,
         "status": "complete",
         "usage": {
-          "prompt_tokens": 2530,
-          "completion_tokens": 512,
-          "total_tokens": 3042,
-          "cost": 0.0112015
+          "prompt_tokens": 2640,
+          "completion_tokens": 425,
+          "total_tokens": 3065,
+          "cost": 0.0108925
         }
       },
       {
@@ -68,14 +68,14 @@ Generated: 2026-12-04T05:23:34.993175Z
         "provider": "OpenAI",
         "max_tokens": 6500,
         "temperature": null,
-        "reasoning_effort": "low",
-        "elapsed_ms": 5653,
+        "reasoning_effort": "medium",
+        "elapsed_ms": 15007,
         "status": "complete",
         "usage": {
-          "prompt_tokens": 2843,
-          "completion_tokens": 893,
-          "total_tokens": 3736,
-          "cost": 0.00615075
+          "prompt_tokens": 3443,
+          "completion_tokens": 2060,
+          "total_tokens": 5503,
+          "cost": 0.01185225
         }
       },
       {
@@ -83,16 +83,16 @@ Generated: 2026-12-04T05:23:34.993175Z
         "requested_model": "openai/gpt-5.4-mini",
         "actual_model": "openai/gpt-5.4-mini",
         "provider": "OpenAI",
-        "max_tokens": 4000,
+        "max_tokens": 6000,
         "temperature": null,
-        "reasoning_effort": "low",
-        "elapsed_ms": 5085,
+        "reasoning_effort": "medium",
+        "elapsed_ms": 6081,
         "status": "complete",
         "usage": {
-          "prompt_tokens": 5353,
-          "completion_tokens": 922,
-          "total_tokens": 6275,
-          "cost": 0.00816375
+          "prompt_tokens": 6912,
+          "completion_tokens": 1120,
+          "total_tokens": 8032,
+          "cost": 0.010224
         }
       }
     ],
@@ -101,19 +101,35 @@ Generated: 2026-12-04T05:23:34.993175Z
 }
 ```
 
-## q1: According to the objection-handling sequence, what is the step immediately after clarifying the buyer’s concern?
+## q1: According to Unify Real Estate’s A.C.I.R.C. method, which step is meant to lower resistance without automatically agreeing with the objection?
 
-- A. Close
-- B. Respond
-- C. Isolate
-- D. Acknowledge
+- A. Acknowledge, because it reduces resistance while not conceding the point.
+- B. Clarify, because it narrows the objection into a specific concern.
+- C. Respond, because it gives a brief fact or comparison.
+- D. Close, because it asks for the next step after the answer.
 
-Correct: C
+Correct: A
 
-The sequence is Acknowledge, Clarify, Isolate, Respond, Close. So after Clarify comes Isolate.
+Acknowledge is the step described as lowering resistance without automatically agreeing. The other choices describe later steps in the sequence, but this function belongs specifically to Acknowledge.
 
-Evidence: s-5010d1b7bb9c699d / p-c3f28dcd7dd909bb
+Evidence: s-5010d1b7bb9c699d / p-970613d12081e76b
 
+> The Objection Handling Playbook | Unify Real Estate
+>
+> Free 45-page playbook · Unify Real Estate Team
+>
+> # Every objection is not a no. It is a question in disguise.
+>
+> Most agents hear resistance and start defending. The Objection Handling Playbook is the 45-page system our New Jersey agents run for buyer, seller, and prospecting objections — the A.C.I.R.C. framework behind every response, all 30 objections scripted word for word, the mistakes that create more resistance, and the practice drills that turn scripts into muscle memory.
+>
+>  45 pages 30 objections, scripted in full The A.C.I.R.C. framework Buyer + seller + prospecting Practice & mastery drills
+>
+> ### Get The Playbook
+>
+> Enter your info and it is sent to you right away.
+>
+> Sent to your email and phone in under 60 seconds. Unsubscribe anytime.
+>
 > ## One sequence. Thirty objections.
 >
 > Learn the sequence once, and every objection in the playbook — buyer, seller, or prospecting — runs through the same five steps.
@@ -124,243 +140,270 @@ Evidence: s-5010d1b7bb9c699d / p-c3f28dcd7dd909bb
 > | Clarify | Discover what the words mean to this person. | “When you say you want to wait, what specifically are you waiting for?” |
 > | Isolate | Confirm whether this is the real and only concern. | “Other than that, is anything else holding you back?” |
 > | Respond | Answer the actual concern concisely — a fact, option, comparison, or question, not a lecture. | Keep it brief and relevant to what was actually said. |
-> | Close | Ask for one clear, appropriate next step. | “Would Tuesday at 5:00 or Wednesday at 6:30 work better?” |
->
-> An objection is not automatically rejection. It usually reveals an unanswered question, an unreduced risk, an undemonstrated value, a missing decision-maker, or an unsaid truth.
->
-> Weak agents hear resistance and start defending themselves. Strong agents get curious.
->
-> Skipping Clarify means you may solve the wrong problem. Skipping Isolate means you may discover three more objections after you respond. Skipping Close means the conversation ends without a defined next step.
+> | Close | Ask for one clear, appropriate next step. | “Would Tuesday at 5:
 
-## q2: Which set lists the four broad categories that most buyer objections fall into?
+## q2: A buyer says, “I want to wait,” and the agent asks, “What specifically are you waiting for?” Which A.C.I.R.C. step is the agent using?
 
-- A. Marketing, financing, staffing, and timing
-- B. Financial concerns, timing and logistics, risk or commitment aversion, and the property itself
-- C. Price cuts, escrow delays, contract disputes, and repairs
-- D. Location, style, school district, and closing costs
+- A. Acknowledge, because it shows the concern was heard without argument.
+- B. Clarify, because it discovers what the words mean to this person.
+- C. Isolate, because it checks whether it is the only concern.
+- D. Respond, because it gives the answer to the concern immediately.
 
 Correct: B
 
-The passage explicitly names four categories: financial concerns, timing and logistics, risk or commitment aversion, and the property itself.
+That question is a Clarify move. The playbook says Clarify is used to discover what the words mean to this person, which is exactly what the agent is doing by asking what the buyer is waiting for.
 
-Evidence: s-75b68dacea21525c / p-471e1116bb639fd1
+Evidence: s-5010d1b7bb9c699d / p-970613d12081e76b
 
-> ## How to approach buyer objections
+> The Objection Handling Playbook | Unify Real Estate
 >
-> Think about tone. Your reflexive reaction to a buyer’s objection might be to get defensive and tell them, in so many words, that they’re wrong. This is not the right way to handle objections and could strengthen their resistance.
+> Free 45-page playbook · Unify Real Estate Team
 >
-> First, let them talk — and listen to what they’re saying. You’ll likely realize they’re making one of a few common objections, whether it’s anxiety about money, the market, the home search process or the commitment to buying a home.
+> # Every objection is not a no. It is a question in disguise.
 >
-> Before you tackle their specific objection, make sure you’ve heard them. Repeat what they’ve told you to signal they’ve been heard and understood. If you don’t quite understand their objection, ask follow-up questions until you do.
+> Most agents hear resistance and start defending. The Objection Handling Playbook is the 45-page system our New Jersey agents run for buyer, seller, and prospecting objections — the A.C.I.R.C. framework behind every response, all 30 objections scripted word for word, the mistakes that create more resistance, and the practice drills that turn scripts into muscle memory.
 >
-> While you’re listening, maintain open, empathetic body language. Don’t frown or cross your arms. Verbally acknowledge what they tell you, and keep a nonjudgmental, receptive posture.
+>  45 pages 30 objections, scripted in full The A.C.I.R.C. framework Buyer + seller + prospecting Practice & mastery drills
 >
-> ## The 4 most common objections
+> ### Get The Playbook
 >
-> Now, about those buyer objections. Almost all buyer objections will fall into four categories:
+> Enter your info and it is sent to you right away.
 >
-> - Financial concerns
-> - Timing and logistics
-> - Risk or commitment aversion
-> - The property itself
+> Sent to your email and phone in under 60 seconds. Unsubscribe anytime.
 >
-> Let’s touch on these objections and how to overcome them.
+> ## One sequence. Thirty objections.
 >
-> ### 1. Financial concerns
+> Learn the sequence once, and every objection in the playbook — buyer, seller, or prospecting — runs through the same five steps.
 >
-> This category can include concerns about their credit rating or ability to qualify for a mortgage, as well as worries about their financial stability, the price of the homes they’ve targeted or the size of their down payment.
->
-> Point out ways to ease their financial burden. Options like credit repair, no-down-payment mortgage programs or even a simple explanatio
+> | Step | Action | Example |
+> | --- | --- | --- |
+> | Acknowledge | Lower resistance without automatically agreeing. | “That makes sense.” |
+> | Clarify | Discover what the words mean to this person. | “When you say you want to wait, what specifically are you waiting for?” |
+> | Isolate | Confirm whether this is the real and only concern. | “Other than that, is anything else holding you back?” |
+> | Respond | Answer the actual concern concisely — a fact, option, comparison, or question, not a lecture. | Keep it brief and relevant to what was actually said. |
+> | Close | Ask for one clear, appropriate next step. | “Would Tuesday at 5:
 
-## q3: When a client is unsure whether to trust the person helping them, what advice is given about the response style?
+## q3: Which A.C.I.R.C. step is used to confirm whether the stated objection is the real and only concern?
 
-- A. Use evasive language to keep the discussion moving
-- B. Argue immediately so the client sees confidence
-- C. Stay nonjudgmental, listen first, and signal that the client has been heard
-- D. Change the subject to financing details right away
+- A. Close, because it asks for one clear next step.
+- B. Respond, because it answers the concern with a fact or comparison.
+- C. Isolate, because it checks whether anything else is holding the person back.
+- D. Acknowledge, because it lowers resistance before any follow-up.
 
 Correct: C
 
-The passage says to let them talk, listen first, repeat what they told you so they feel heard, and maintain an open, empathetic, nonjudgmental posture.
+Isolate is the step that confirms whether the objection is the real and only concern. The playbook’s example is asking whether anything else is holding the person back.
 
-Evidence: s-75b68dacea21525c / p-471e1116bb639fd1
+Evidence: s-5010d1b7bb9c699d / p-970613d12081e76b
 
-> ## How to approach buyer objections
+> The Objection Handling Playbook | Unify Real Estate
 >
-> Think about tone. Your reflexive reaction to a buyer’s objection might be to get defensive and tell them, in so many words, that they’re wrong. This is not the right way to handle objections and could strengthen their resistance.
+> Free 45-page playbook · Unify Real Estate Team
 >
-> First, let them talk — and listen to what they’re saying. You’ll likely realize they’re making one of a few common objections, whether it’s anxiety about money, the market, the home search process or the commitment to buying a home.
+> # Every objection is not a no. It is a question in disguise.
 >
-> Before you tackle their specific objection, make sure you’ve heard them. Repeat what they’ve told you to signal they’ve been heard and understood. If you don’t quite understand their objection, ask follow-up questions until you do.
+> Most agents hear resistance and start defending. The Objection Handling Playbook is the 45-page system our New Jersey agents run for buyer, seller, and prospecting objections — the A.C.I.R.C. framework behind every response, all 30 objections scripted word for word, the mistakes that create more resistance, and the practice drills that turn scripts into muscle memory.
 >
-> While you’re listening, maintain open, empathetic body language. Don’t frown or cross your arms. Verbally acknowledge what they tell you, and keep a nonjudgmental, receptive posture.
+>  45 pages 30 objections, scripted in full The A.C.I.R.C. framework Buyer + seller + prospecting Practice & mastery drills
 >
-> ## The 4 most common objections
+> ### Get The Playbook
 >
-> Now, about those buyer objections. Almost all buyer objections will fall into four categories:
+> Enter your info and it is sent to you right away.
 >
-> - Financial concerns
-> - Timing and logistics
-> - Risk or commitment aversion
-> - The property itself
+> Sent to your email and phone in under 60 seconds. Unsubscribe anytime.
 >
-> Let’s touch on these objections and how to overcome them.
+> ## One sequence. Thirty objections.
 >
-> ### 1. Financial concerns
+> Learn the sequence once, and every objection in the playbook — buyer, seller, or prospecting — runs through the same five steps.
 >
-> This category can include concerns about their credit rating or ability to qualify for a mortgage, as well as worries about their financial stability, the price of the homes they’ve targeted or the size of their down payment.
->
-> Point out ways to ease their financial burden. Options like credit repair, no-down-payment mortgage programs or even a simple explanatio
+> | Step | Action | Example |
+> | --- | --- | --- |
+> | Acknowledge | Lower resistance without automatically agreeing. | “That makes sense.” |
+> | Clarify | Discover what the words mean to this person. | “When you say you want to wait, what specifically are you waiting for?” |
+> | Isolate | Confirm whether this is the real and only concern. | “Other than that, is anything else holding you back?” |
+> | Respond | Answer the actual concern concisely — a fact, option, comparison, or question, not a lecture. | Keep it brief and relevant to what was actually said. |
+> | Close | Ask for one clear, appropriate next step. | “Would Tuesday at 5:
 
-## q4: In the guidance on objections, why is it recommended to be honest and transparent rather than evasive?
+## q4: In Unify Real Estate’s playbook, which action best fits the Respond step?
 
-- A. It helps avoid confusion and builds trust
-- B. It guarantees the buyer will accept the first offer
-- C. It eliminates the need for follow-up questions
-- D. It replaces the need for any proof or facts
+- A. Ask a focused question that narrows the objection into something specific.
+- B. Show you heard the concern without automatically agreeing to it.
+- C. Request one clear, appropriate next step after the objection is answered.
+- D. Answer the actual concern concisely with a fact, option, comparison, or question.
+
+Correct: D
+
+Respond is the step where you answer the actual concern concisely. The passage says it can be a fact, option, comparison, or question, and it should be brief and relevant rather than a lecture.
+
+Evidence: s-5010d1b7bb9c699d / p-970613d12081e76b
+
+> The Objection Handling Playbook | Unify Real Estate
+>
+> Free 45-page playbook · Unify Real Estate Team
+>
+> # Every objection is not a no. It is a question in disguise.
+>
+> Most agents hear resistance and start defending. The Objection Handling Playbook is the 45-page system our New Jersey agents run for buyer, seller, and prospecting objections — the A.C.I.R.C. framework behind every response, all 30 objections scripted word for word, the mistakes that create more resistance, and the practice drills that turn scripts into muscle memory.
+>
+>  45 pages 30 objections, scripted in full The A.C.I.R.C. framework Buyer + seller + prospecting Practice & mastery drills
+>
+> ### Get The Playbook
+>
+> Enter your info and it is sent to you right away.
+>
+> Sent to your email and phone in under 60 seconds. Unsubscribe anytime.
+>
+> ## One sequence. Thirty objections.
+>
+> Learn the sequence once, and every objection in the playbook — buyer, seller, or prospecting — runs through the same five steps.
+>
+> | Step | Action | Example |
+> | --- | --- | --- |
+> | Acknowledge | Lower resistance without automatically agreeing. | “That makes sense.” |
+> | Clarify | Discover what the words mean to this person. | “When you say you want to wait, what specifically are you waiting for?” |
+> | Isolate | Confirm whether this is the real and only concern. | “Other than that, is anything else holding you back?” |
+> | Respond | Answer the actual concern concisely — a fact, option, comparison, or question, not a lecture. | Keep it brief and relevant to what was actually said. |
+> | Close | Ask for one clear, appropriate next step. | “Would Tuesday at 5:
+
+## q5: What does the Close step ask the agent to do?
+
+- A. Ask for one clear, appropriate next step.
+- B. Check whether any other concern is still unresolved.
+- C. Find out what the objection means to the other person.
+- D. Offer a brief fact or comparison tied to the concern.
 
 Correct: A
 
-The passage states that honesty and transparency build trust, while evasive tactics or confusing information should be avoided.
+Close is the step that asks for one clear, appropriate next step. The other choices describe Isolate, Clarify, and Respond, respectively.
 
-Evidence: s-4a4868f4745c103b / p-546f96752bb4f5da
+Evidence: s-5010d1b7bb9c699d / p-970613d12081e76b
 
-> By being honest and transparent with your responses, you build trust. Avoid evasive tactics or information that may cause confusion. Instead, provide proof points, such as supporting facts and figures to help clients process information. ... For example, a
-
-## q5: If a buyer asks, “I’m looking for the listing agent,” what is the main distinction the response is meant to clarify?
-
-- A. The listing agent represents the seller, while the buyer’s agent represents the buyer’s interests
-- B. Both agents always represent the same side in a deal
-- C. The listing agent is always more knowledgeable about financing
-- D. The buyer’s agent is only needed after closing
-
-Correct: A
-
-The passage explains that the seller’s agent works to get the highest price for the seller, whereas the buyer’s agent works to get the best deal for the buyer.
-
-Evidence: s-e05690094455eebb / p-b02c6f99d6225674
-
-> To be clear about my role, StreetEasy referred you to me because I’m an Expert buyer’s agent and have done deals in this [building/neighborhood/property type].
+> The Objection Handling Playbook | Unify Real Estate
 >
-> The seller’s agent may have a lot of information about the property, but keep in mind that their job is to get the highest price for the seller, whereas mine is to get the best deal for you.
+> Free 45-page playbook · Unify Real Estate Team
+>
+> # Every objection is not a no. It is a question in disguise.
+>
+> Most agents hear resistance and start defending. The Objection Handling Playbook is the 45-page system our New Jersey agents run for buyer, seller, and prospecting objections — the A.C.I.R.C. framework behind every response, all 30 objections scripted word for word, the mistakes that create more resistance, and the practice drills that turn scripts into muscle memory.
+>
+>  45 pages 30 objections, scripted in full The A.C.I.R.C. framework Buyer + seller + prospecting Practice & mastery drills
+>
+> ### Get The Playbook
+>
+> Enter your info and it is sent to you right away.
+>
+> Sent to your email and phone in under 60 seconds. Unsubscribe anytime.
+>
+> ## One sequence. Thirty objections.
+>
+> Learn the sequence once, and every objection in the playbook — buyer, seller, or prospecting — runs through the same five steps.
+>
+> | Step | Action | Example |
+> | --- | --- | --- |
+> | Acknowledge | Lower resistance without automatically agreeing. | “That makes sense.” |
+> | Clarify | Discover what the words mean to this person. | “When you say you want to wait, what specifically are you waiting for?” |
+> | Isolate | Confirm whether this is the real and only concern. | “Other than that, is anything else holding you back?” |
+> | Respond | Answer the actual concern concisely — a fact, option, comparison, or question, not a lecture. | Keep it brief and relevant to what was actually said. |
+> | Close | Ask for one clear, appropriate next step. | “Would Tuesday at 5:
 
 ## Retained Sources (excerpts, not full articles)
 
 ```json
 [
   {
-    "id": "s-75b68dacea21525c",
-    "url": "https://www.inman.com/2024/02/19/4-common-buyer-objections-and-how-to-resolve-them/",
-    "title": "4 Common Buyer Objections And How To Resolve Them | Inman Real Estate News",
-    "retrieved_at": "2026-12-04T05:23:24.250948Z",
-    "publication_date": null,
-    "passages": [
-      {
-        "id": "p-471e1116bb639fd1",
-        "text": "## How to approach buyer objections \n\nThink about tone. Your reflexive reaction to a buyer\u2019s objection might be to get defensive and tell them, in so many words, that they\u2019re wrong. This is not the right way to handle objections and could strengthen their resistance.\n\nFirst, let them talk \u2014 and listen to what they\u2019re saying. You\u2019ll likely realize they\u2019re making one of a few common objections, whether it\u2019s anxiety about money, the market, the home search process or the commitment to buying a home. \n\nBefore you tackle their specific objection, make sure you\u2019ve heard them. Repeat what they\u2019ve told you to signal they\u2019ve been heard and understood. If you don\u2019t quite understand their objection, ask follow-up questions until you do.\n\nWhile you\u2019re listening, maintain open, empathetic body language. Don\u2019t frown or cross your arms. Verbally acknowledge what they tell you, and keep a nonjudgmental, receptive posture.\n\n## The 4 most common objections\n\nNow, about those buyer objections. Almost all buyer objections will fall into four categories: \n\n- Financial concerns\n- Timing and logistics \n- Risk or commitment aversion\n- The property itself\n\nLet\u2019s touch on these objections and how to overcome them. \n\n### 1. Financial concerns\n\nThis category can include concerns about their credit rating or ability to qualify for a mortgage, as well as worries about their financial stability, the price of the homes they\u2019ve targeted or the size of their down payment. \n\nPoint out ways to ease their financial burden. Options like credit repair, no-down-payment mortgage programs or even a simple explanatio"
-      }
-    ],
-    "context": {
-      "source_id": "s-75b68dacea21525c",
-      "publisher": "Inman Real Estate News",
-      "authority": "industry",
-      "suitability_note": "Industry guidance on buyer objection handling; suitable for sales-skills advice and common objection framing.",
-      "geography": null,
-      "segment": null,
-      "metric": null,
-      "reporting_period": null
-    }
-  },
-  {
-    "id": "s-4a4868f4745c103b",
-    "url": "https://weichertfranchise.com/blog/how-to-flip-the-script-on-sales-objections/",
-    "title": "Real Estate: Overcoming Sales Objections",
-    "retrieved_at": "2026-12-04T05:23:24.250948Z",
-    "publication_date": null,
-    "passages": [
-      {
-        "id": "p-546f96752bb4f5da",
-        "text": "By being honest and transparent with your responses, you build trust. Avoid evasive tactics or information that may cause confusion. Instead, provide proof points, such as supporting facts and figures to help clients process information. ... For example, a"
-      }
-    ],
-    "context": {
-      "source_id": "s-4a4868f4745c103b",
-      "publisher": "Weichert Franchise",
-      "authority": "industry",
-      "suitability_note": "Industry sales guidance; suitable for general objection-response principles such as transparency and trust-building.",
-      "geography": null,
-      "segment": null,
-      "metric": null,
-      "reporting_period": null
-    }
-  },
-  {
-    "id": "s-a4996d87a61f11ab",
-    "url": "https://www.jamilacademy.com/blog/buyer-consultation-script",
-    "title": "Buyer Consultation Script 2026 | Win Every Buyer Meeting",
-    "retrieved_at": "2026-12-04T05:23:24.250948Z",
-    "publication_date": null,
-    "passages": [
-      {
-        "id": "p-3a6a5012a56a9fb2",
-        "text": "## Top buyer objections (and how to handle them)\n\nQuick Answer\n\nThe five most common buyer consultation objections are: \"I just want to look first,\" \"Can I sign after I find a house,\" \"Your fee is too high,\" \"Can't I just call the listing agent directly,\" and \"Let me think about it.\" Each has a clean response that reframes the objection as a question to be answered, not a wall to push against.\n\nEvery objection is a question in disguise. The buyer isn't fighting you \u2014 they're trying to make sense of something new. Here are the five most common and exactly what to say to each.\n\nObjection #1\n\n\"I just want to look at a few homes first.\"\n\nResponse:\"I get it \u2014 and that's exactly why we do this meeting before any showings. Looking at homes without representation now just means I can't legally walk you through one. We can sign a short-term agreement for the next two weeks if you want a low-commitment way to start. After that we'll know if it's a fit.\"\n\nObjection #2\n\n\"Can I just sign once I find the house I want?\"\n\nResponse:\"Unfortunately no \u2014 NAR rules require the agreement before any showing. But here's the upside: signing now means I represent only you. Without it, I can't advocate for your interests in negotiation. You'd be on your own with a listing agent who legally represents the seller.\"\n\nObjection #3\n\n\"Your fee is too high \u2014 another agent quoted me less.\"\n\nResponse:\"Fair. Here's what my fee buys you: [list specific deliverables \u2014 inspection negotiation, contractor referrals, off-market access, X market-data tools, X negotiation system]. If the cheaper agent has all of that,"
-      }
-    ],
-    "context": null
-  },
-  {
-    "id": "s-e05690094455eebb",
-    "url": "https://www.zillowstatic.com/bedrock/app/uploads/sites/29/2024/08/Responding-to-Common-Objections-08272024.pdf",
-    "title": "Responding to Common Objections",
-    "retrieved_at": "2026-12-04T05:23:24.250948Z",
-    "publication_date": null,
-    "passages": [
-      {
-        "id": "p-1b4d2df3a429fadc",
-        "text": "### \u201cAre you the listing agent? I\u2019m looking for the listing agent.\u201d"
-      },
-      {
-        "id": "p-b02c6f99d6225674",
-        "text": "To be clear about my role, StreetEasy referred you to me because I\u2019m an Expert buyer\u2019s agent and have done deals in this [building/neighborhood/property type].\n\nThe seller\u2019s agent may have a lot of information about the property, but keep in mind that their job is to get the highest price for the seller, whereas mine is to get the best deal for you."
-      },
-      {
-        "id": "p-b40cc1461e333ffd",
-        "text": "They aren\u2019t clear on the difference between the seller\u2019s agent and the buyer\u2019s agent They don\u2019t want to bother their agent to ask a question, or their agent isn\u2019t very responsive or attentive They\u2019ve only spoken with a listing agent or saw an apartment with an agent a while ago, and because of that, they think they\u2019re working with that person They aren\u2019t 100% satisfied with the service their current agent has provided and are therefore open to a new agent relationship Unlike you, their agent hasn\u2019t been handling all"
-      }
-    ],
-    "context": {
-      "source_id": "s-e05690094455eebb",
-      "publisher": "Zillow",
-      "authority": "industry",
-      "suitability_note": "Industry buyer-agent guidance; suitable for clarifying buyer-vs-listing-agent roles in objection handling.",
-      "geography": null,
-      "segment": null,
-      "metric": null,
-      "reporting_period": null
-    }
-  },
-  {
     "id": "s-5010d1b7bb9c699d",
     "url": "https://njtoprealestateteam.com/objections/",
     "title": "The Objection Handling Playbook | Unify Real Estate",
-    "retrieved_at": "2026-12-04T05:23:24.250948Z",
+    "retrieved_at": "2026-12-04T05:57:53.555909Z",
     "publication_date": null,
     "passages": [
       {
-        "id": "p-c3f28dcd7dd909bb",
-        "text": "## One sequence. Thirty objections.\n\nLearn the sequence once, and every objection in the playbook \u2014 buyer, seller, or prospecting \u2014 runs through the same five steps.\n\n| Step | Action | Example |\n| --- | --- | --- |\n| Acknowledge | Lower resistance without automatically agreeing. | \u201cThat makes sense.\u201d |\n| Clarify | Discover what the words mean to this person. | \u201cWhen you say you want to wait, what specifically are you waiting for?\u201d |\n| Isolate | Confirm whether this is the real and only concern. | \u201cOther than that, is anything else holding you back?\u201d |\n| Respond | Answer the actual concern concisely \u2014 a fact, option, comparison, or question, not a lecture. | Keep it brief and relevant to what was actually said. |\n| Close | Ask for one clear, appropriate next step. | \u201cWould Tuesday at 5:00 or Wednesday at 6:30 work better?\u201d |\n\nAn objection is not automatically rejection. It usually reveals an unanswered question, an unreduced risk, an undemonstrated value, a missing decision-maker, or an unsaid truth.\n\nWeak agents hear resistance and start defending themselves. Strong agents get curious.\n\nSkipping Clarify means you may solve the wrong problem. Skipping Isolate means you may discover three more objections after you respond. Skipping Close means the conversation ends without a defined next step."
+        "id": "p-970613d12081e76b",
+        "text": "The Objection Handling Playbook | Unify Real Estate\n\nFree 45-page playbook \u00b7 Unify Real Estate Team\n\n# Every objection is not a no. It is a question in disguise.\n\nMost agents hear resistance and start defending. The Objection Handling Playbook is the 45-page system our New Jersey agents run for buyer, seller, and prospecting objections \u2014 the A.C.I.R.C. framework behind every response, all 30 objections scripted word for word, the mistakes that create more resistance, and the practice drills that turn scripts into muscle memory.\n\n 45 pages 30 objections, scripted in full The A.C.I.R.C. framework Buyer + seller + prospecting Practice & mastery drills \n\n### Get The Playbook\n\nEnter your info and it is sent to you right away.\n\nSent to your email and phone in under 60 seconds. Unsubscribe anytime.\n\n## One sequence. Thirty objections.\n\nLearn the sequence once, and every objection in the playbook \u2014 buyer, seller, or prospecting \u2014 runs through the same five steps.\n\n| Step | Action | Example |\n| --- | --- | --- |\n| Acknowledge | Lower resistance without automatically agreeing. | \u201cThat makes sense.\u201d |\n| Clarify | Discover what the words mean to this person. | \u201cWhen you say you want to wait, what specifically are you waiting for?\u201d |\n| Isolate | Confirm whether this is the real and only concern. | \u201cOther than that, is anything else holding you back?\u201d |\n| Respond | Answer the actual concern concisely \u2014 a fact, option, comparison, or question, not a lecture. | Keep it brief and relevant to what was actually said. |\n| Close | Ask for one clear, appropriate next step. | \u201cWould Tuesday at 5:"
+      },
+      {
+        "id": "p-705e2f0e26cbf138",
+        "text": "This playbook is for education and practice and does not guarantee sales, listings, closings, income or any other result. Adapt every response to the actual facts, the person\u2019s instructions and communication preferences, your natural voice, brokerage policy, agency duties, fair-housing requirements, and applicable law. Use only approved agreements and accurate market information. Honor opt-outs immediately. Never use false urgency, unsupported claims, discriminatory language, or pressure someone to breach an existing agreement."
       }
     ],
     "context": {
       "source_id": "s-5010d1b7bb9c699d",
       "publisher": "Unify Real Estate",
       "authority": "industry",
-      "suitability_note": "Industry playbook describing an objection-handling sequence; suitable for procedural steps in sales conversations.",
-      "geography": null,
-      "segment": null,
-      "metric": null,
+      "suitability_note": "Directly names the Unify Real Estate playbook and gives the A.C.I.R.C. step definitions used in the questions; suitable for this source-specific objection-handling quiz.",
+      "geography": "New Jersey",
+      "segment": "buyer, seller, and prospecting objections",
+      "metric": "A.C.I.R.C. framework step functions",
       "reporting_period": null
     }
+  },
+  {
+    "id": "s-c008aee4e32e0a4e",
+    "url": "https://www.myeracareer.com/post/objection-handling-real-estate",
+    "title": "7 Objection Handling Scripts and a One Week Practice Plan for Agents",
+    "retrieved_at": "2026-12-04T05:57:53.555909Z",
+    "publication_date": null,
+    "passages": [
+      {
+        "id": "p-ef77a7c9678dd893",
+        "text": "## The Four-Move Framework for Handling Any Objection\n\nEvery objection in real estate, no matter how it\u2019s phrased, responds to the same four-step sequence. CloseDaily\u2019s research on objection scripts confirms this repeatable pattern works on both familiar pushback and objections you\u2019ve never heard before, because it isolates the real concern rather than guessing at it.\n\n1. Acknowledge. Repeat back what you heard in your own words, without a \u201cbut\u201d attached. \u201cYou\u2019re worried about locking into a contract before you\u2019ve seen how the market moves this spring,\u201d lands very differently than \u201cI understand, but let me explain why that\u2019s not a concern.\u201d\n2. Isolate. Ask one clarifying question that narrows a vague objection into something specific and solvable. \u201cWhen you say you want to wait, is that about price or about timing your move?\u201d\n3. Reframe. Answer with evidence, not opinion. Pull a comp, cite days-on-market data, or state plainly what your fee covers.\n4. Advance. Propose a small, low-risk next step. Not \u201csign today,\u201d but \u201clet\u2019s set a 15-minute call Thursday to walk through three comps.\u201d\n\nPro Tip: Never skip the isolate step to save time. Reframing before you know the real concern means you\u2019re often answering a question the client didn\u2019t ask, which reads as scripted and tone-deaf.\n\nThe sequence works because it respects the client\u2019s pace instead of racing to a close."
+      }
+    ],
+    "context": null
+  },
+  {
+    "id": "s-968c41f6d67b6917",
+    "url": "https://www.luxurypresence.com/blogs/real-estate-objection-handling-scripts/",
+    "title": "25 Real Estate Objection Handling Scripts",
+    "retrieved_at": "2026-12-04T05:57:53.555909Z",
+    "publication_date": null,
+    "passages": [
+      {
+        "id": "p-b28546482f85e189",
+        "text": "The acknowledge, clarify, guide process\n\n1. Acknowledge. Show that you heard the concern without arguing or dismissing it.\n2. Clarify. Ask one focused question that reveals what is still unresolved.\n3. Guide. Offer a next step tied to the answer you just received.\n\nAn initial objection may not tell the whole story. \"Your commission is too high\" may be about the number. It may also mean the prospect cannot see the scope of your work. A short clarifying question keeps you from answering the wrong concern."
+      },
+      {
+        "id": "p-d3218d09817edc6b",
+        "text": "### Script 1: \"We're waiting for interest rates to drop\"\n\n\"I understand why you would want to wait. ... Let's compare buying now with two waiting scenarios using today's payment, your target down payment, and local prices. If rates fall later and you qualify, refinancing may be available, though it requires a new application, lender approval, and additional costs. A lower rate later could change financing costs. Once the purchase closes, the original purchase price is fixed.\""
+      },
+      {
+        "id": "p-130a166dd262cd0f",
+        "text": "### Script 4: \"This house is out of our budget\""
+      }
+    ],
+    "context": null
+  },
+  {
+    "id": "s-6f3820a2f29bd638",
+    "url": "https://njtoprealestateteam.com/how-to-stand-out-as-a-real-estate-agent/",
+    "title": "How to Stand Out as a Real Estate Agent by Creating a Better Client Experience - Unify Real Estate - New Jersey Real Estate Team",
+    "retrieved_at": "2026-12-04T05:57:53.555909Z",
+    "publication_date": null,
+    "passages": [
+      {
+        "id": "p-07428cf6b4d1041d",
+        "text": "## Why We Do Not Rush Buyers Into Pre-Approval\n\nHere is a specific example of what this looks like at Unify.\n\nThe standard move for many agents when a buyer reaches out is to push them toward pre-approval immediately. From the agent\u2019s perspective, that makes sense. You want to know if they are serious. You want to know what they can afford. You want to know whether they are worth your time.\n\nBut think about how that can feel from the buyer\u2019s side.\n\nThey may be excited. They may be nervous. They may be buying for the first time. They may not fully understand the process. They reach out to an agent because they want help, and the first thing they hear is that they need to go talk to a lender and have their finances reviewed.\n\nBefore trust. Before education. Before understanding what they actually need.\n\nThat can feel less like guidance and more like a transaction filter.\n\nAt Unify, we believe the relationship should come first. Before we rush a buyer into pre-approval, we want them to understand the process. We want to explain what buying a home actually looks like, what steps are involved, what questions they should be asking, and how we are going to support them.\n\nThat does not mean pre-approval is not important. It absolutely is. But the order matters.\n\nWhen a client feels informed before they feel processed, the relationship changes. They trust you more because you took the time to guide them before asking them to qualify themselves.\n\nThat is one way to stand out as a real estate agent.\n\nYou make the experience more human."
+      }
+    ],
+    "context": null
+  },
+  {
+    "id": "s-1545f690e680a294",
+    "url": "https://njtoprealestateteam.com/open-house-guide/",
+    "title": "Open House to Appointment System | Unify Real Estate",
+    "retrieved_at": "2026-12-04T05:57:53.555909Z",
+    "publication_date": null,
+    "passages": [
+      {
+        "id": "p-f438b937ce668260",
+        "text": "These six reveal the visitor\u2019s real situation and the next step that is actually"
+      },
+      {
+        "id": "p-a12e561e8d66a07b",
+        "text": "2\u201cWhat stood out to you, positively or negatively?\u201d\n\n3\u201cWhat are the two things the right home must have?\u201d\n\n4\u201cWhat timing would be ideal if you found the right option?\u201d"
+      }
+    ],
+    "context": null
   }
 ]
 ```

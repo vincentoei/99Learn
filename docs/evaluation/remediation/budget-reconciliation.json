@@ -1,0 +1,21 @@
+{
+  "kind": "conservative_project_budget_reconciliation",
+  "owner_context": "Vincent clarified in chat that API keys were swapped between 99Learn and another project; the other project now uses the old 99Learn key.",
+  "old_key_usage_at_recorded_rotation_usd": 0.69412445,
+  "current_key_usage_before_remediation_usd": 0.50533753,
+  "conservative_observed_project_usage_before_remediation_usd": 1.19946198,
+  "current_key_lifetime_cap_usd": 2.5,
+  "conservative_project_ceiling_with_current_key_cap_usd": 3.19412445,
+  "project_budget_usd": 10,
+  "account_lifetime_usage_before_remediation_usd": 18.18629545,
+  "method": "Count the entire old-key usage at the recorded rotation plus the entire current-key usage/cap, including pre-swap activity from the other project. Exclude later old-key charges attributed by the owner to the other project. This deliberately overcounts shared pre-swap usage and does not equate account lifetime activity to this project.",
+  "limitations": "Provider snapshots/caps and owner attribution, not an exact invoice or proof about unrelated/unrecorded keys. Any new 99Learn key or different key history requires a new reconciliation. Keep the current cap unchanged.",
+  "evidence": [
+    "docs/evidence/issue-3-budget.json",
+    "docs/evidence/issue-3-key-rotation.json",
+    "docs/evaluation/remediation/budget-before.json",
+    "docs/evaluation/remediation/budget-after.json"
+  ],
+  "current_key_usage_after_remediation_usd": 1.26733558,
+  "conservative_observed_project_usage_after_remediation_usd": 1.96146003
+}

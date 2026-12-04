@@ -151,6 +151,7 @@ class QuestionReview(Contract):
     question_id: str
     supported: bool
     single_answer: bool
+    plausible_distractors: bool
     distinct_learning_point: bool
     easy_english: bool
     suitable_source: bool

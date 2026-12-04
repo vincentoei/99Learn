@@ -37,12 +37,12 @@ async def test_public_example_preserves_real_quiz_without_provider_work(
     original = json.loads(
         (
             Path(__file__).parents[2]
-            / "docs/evidence/issue-4-hosted-after-review-fix.json"
+            / "docs/evaluation/remediation/editorial-revisions.json"
         ).read_text()
-    )["scenarios"][2]["attempts"][0]["response"]["quiz"]
+    )["examples"]["valuation-fundamentals"]["quiz"]
     assert example["quiz"] == original
     assert example["id"] == "valuation-fundamentals"
-    assert example["record_url"].endswith("issue-4-hosted-after-review-fix.json")
+    assert example["record_url"].endswith("editorial-revisions.json")
     assert "must-not-leak" not in response.text
     assert "example.org" not in response.text
     assert calls == []
@@ -160,10 +160,10 @@ async def test_evaluation_example_is_public_and_preserves_live_provenance(monkey
     original = json.loads(
         (
             Path(__file__).parents[2]
-            / "docs/evaluation/runs/live-2026-12-04/professional-skills.json"
+            / "docs/evaluation/remediation/editorial-revisions.json"
         ).read_text()
     )
-    assert response.json()["quiz"] == original["response"]["quiz"]
+    assert response.json()["quiz"] == original["examples"]["professional-skills"]["quiz"]
     assert response.json()["id"] == "professional-skills"
 
 
@@ -178,7 +178,7 @@ async def test_buyer_example_preserves_the_actual_generated_quiz(monkeypatch):
     original = json.loads(
         (
             Path(__file__).parents[2]
-            / "docs/evaluation/runs/live-2026-12-04/buyer-objections.json"
+            / "docs/evaluation/remediation/buyer-objections-corrected.json"
         ).read_text()
     )
     assert response.json()["quiz"] == original["response"]["quiz"]

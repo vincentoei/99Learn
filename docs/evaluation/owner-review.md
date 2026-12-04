@@ -16,13 +16,13 @@ Each dimension is pass/fail/unsure. Support concerns the cited excerpt, not fact
 | repetition | 14 | 1 | 0 | 15 |
 | source_suitability | 11 | 4 | 0 | 15 |
 
-No Quiz received pass on every dimension for every Question. These examples are retained as review evidence, not endorsed teaching material. The browser still permits playback; reviewers should read these findings before relying on the content.
+No Quiz received pass on every dimension for every Question. These examples are retained as review evidence, not endorsed teaching material. These original records remain archived for comparison; replacement Questions require a separate review.
 
 The model approved the published Questions; this personal review exposes support, repetition and attribution concerns it missed. Weak distractors were not separately scored by the model. These are observed limitations; no quality improvement is claimed.
 
 ## valuation-fundamentals
 
-[Questions, answers and passages](../../backend/examples/valuation-fundamentals.md)
+[Questions, answers and passages](original-examples/valuation-fundamentals.md)
 
 | Question | Support | Ambiguity | Distractors | Repetition | Source suitability | Personal annotation |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ The model approved the published Questions; this personal review exposes support
 
 ## professional-skills
 
-[Questions, answers and passages](../../backend/examples/professional-skills.md)
+[Questions, answers and passages](original-examples/professional-skills.md)
 
 | Question | Support | Ambiguity | Distractors | Repetition | Source suitability | Personal annotation |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ The model approved the published Questions; this personal review exposes support
 
 ## buyer-objections
 
-[Questions, answers and passages](../../backend/examples/buyer-objections.md)
+[Questions, answers and passages](original-examples/buyer-objections.md)
 
 | Question | Support | Ambiguity | Distractors | Repetition | Source suitability | Personal annotation |
 | --- | --- | --- | --- | --- | --- | --- |

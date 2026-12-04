@@ -4,6 +4,7 @@ No retries. Outputs are create-only so reruns cannot silently replace evidence.
 """
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import subprocess
@@ -46,7 +47,8 @@ async def live(cases, destination):
     record = {
         "kind": "live_retrieval_evaluation", "started_at": datetime.now(timezone.utc).isoformat(),
         "base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "working_tree_notice": "Includes uncommitted issue #7 evidence tooling; prompts and gates unchanged.",
+        "working_tree_notice": "May include uncommitted issue #7 changes; exact outgoing prompts/settings are retained per attempt.",
+        "pipeline_sha256": hashlib.sha256((ROOT / "backend/pipeline.py").read_bytes()).hexdigest(),
         "budget_before": before, "stop_after_reported_usd": 0.30,
         "maximum_attempts": 6, "maximum_calls_per_attempt": 5,
         "results": [], "reported_cost_usd": 0,

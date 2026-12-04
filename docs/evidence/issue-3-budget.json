@@ -1,6 +1,6 @@
 {
   "observed_on_utc": "2026-12-04",
-  "source": "GET https://openrouter.ai/api/v1/key using the existing server-only key",
+  "source": "GET https://openrouter.ai/api/v1/key using the key from the repository root .env only; rechecked after the user reported a replacement key",
   "paid_model_calls_in_this_ticket": 0,
   "provider_key": {
     "limit": 10,
@@ -21,10 +21,17 @@
     "development_evaluation": 5.5,
     "demo": 2.5
   },
-  "recommended_lifetime_key_cap_usd": 9,
   "observed_usage_allocation": "Historical key usage has no reliable development/demo split. Conservatively count all observed usage against development; this is a planning allocation, not a billing fact.",
   "conservative_development_remaining_to_target_usd": 5.30587555,
   "conservative_development_remaining_to_stop_usd": 4.80587555,
-  "provider_cap_change": "Not performed: no management API key or authenticated provider dashboard is available. Existing lifetime cap is US$10 and does not protect the reserve.",
-  "billing_notice": "Usage is provider-reported, not a complete invoice or an exact billing guarantee. Account credit balance and other keys are not included."
+  "provider_cap_change": "No cap changed. The local .env key reports US$10; the user reports a replacement key capped at US$2.50. Verifying which key is active in production remains outstanding; no recommendation to raise the replacement key cap is intended.",
+  "billing_notice": "Usage is provider-reported, not a complete invoice or an exact billing guarantee. Account credit balance and other keys are not included.",
+  "observed_environment": "Local development configuration; production key identity and cap were not verified.",
+  "replacement_key": {
+    "cap_usd_reported_by_user": 2.5,
+    "independently_verified": false,
+    "note": "The user reports previously supplying a replacement key with a US$2.50 cap. The numeric US$10 snapshot belongs only to the key currently in local .env and must not be presented as the replacement or production key cap."
+  },
+  "recommended_lifetime_key_cap_usd": 9,
+  "recommended_lifetime_key_cap_scope": "Maximum for a shared development/demo key only. Retain the replacement demo key US$2.50 cap; do not raise it to US$9."
 }

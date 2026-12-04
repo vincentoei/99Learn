@@ -5,6 +5,17 @@ Branch: `feat/issue-3-quiz-recovery`, based on updated `main` at
 `0537f0265bf85cb4627287a2ca0e577d1764e1be`. Only issue #3 is implemented.
 Local untracked glossary/ADRs and `challenge2.md` are excluded from the commits.
 
+## Budget evidence correction
+
+The user reports previously providing a replacement key capped at **US$2.50**.
+The earlier US$10 observation queried only the key in the repository root
+`.env`; a fresh metadata-only check returned the same US$10 limit and
+US$0.69412445 usage for that local key. It did not establish the replacement
+key's cap or which key is active in production. The earlier conclusion that
+production needed its cap lowered was too broad and is withdrawn. A US$2.50
+demo cap already leaves US$0.50 headroom against the US$3 demo target; keep it.
+Production key selection and replacement-key usage remain unverified.
+
 ## Acceptance criteria
 
 | # | Criterion | Evidence and limits |
@@ -15,7 +26,7 @@ Local untracked glossary/ADRs and `challenge2.md` are excluded from the commits.
 | 4 | Shared 90-second deadline, remaining external timeout, bounded output, controlled failure without partial success. | API tests cover initial timeout, timeout across stages, an already-expired deadline with zero paid requests, shrinking per-request timeouts, provider read timeout, and the 1 MB response bound. Output limits are 1500/6500/2200/6500/2200 tokens. Both an outer cancellation deadline and per-call remaining timeout apply; final approval also checks expiry. Hosted cancellation/billing behavior remains unverified because no deployment or paid probe was requested for this ticket. |
 | 5 | Shortfall preserves the request and offers Topic refinement; never pad/shorten. | No retained passages stops after research. Persistent failed semantic review returns `evidence_shortfall` after the one repair. All candidates still require exactly five Questions. The screen keeps the demo code, refinement, fixed Topic/count/Difficulty. “Refine Topic” focuses an optional narrowing field; it makes no request. Ten Questions and ten-to-five recovery remain outside this ticket. |
 | 6 | Actionable failure states in the generation screen, preserved input, no expensive loops. | API fixtures distinguish access denial, provider credentials/rate limits/unavailability, exhausted credits/key/workspace budgets, refusal, incomplete output, call allowance and timeout. Raw provider errors/credentials never reach the client. Browser tests verify distinct titles/actions and retained input. Browser connection timeout also maps to timeout. The submit button is the only way to start another generation attempt. |
-| 7 | Spending controls with headroom and usage against $6/$3/$1 targets. | **Partial / external configuration outstanding.** A real read-only `GET /api/v1/key` verified the existing $10 lifetime key limit, $0.69412445 reported usage and $9.30587555 remaining. Sanitized data and planning allocations are in [issue-3-budget.json](issue-3-budget.json). README records $6 development/evaluation, $3 demo and $1 reserve, suggests stopping at $5.50/$2.50, and a lifetime cap of at most $9 to protect the reserve. Lowering the current provider cap was not possible: only an inference key is configured; no management key or authenticated dashboard is available. Historical usage has no reliable phase split; conservatively charging all observed usage to development leaves $5.30587555 to its target, or $4.80587555 to its stop threshold. Demo allocation is $3 and reserve is $1, not verified separate balances. No paid model calls were made for this ticket. These figures/targets are not exact billing guarantees. |
+| 7 | Spending controls with headroom and usage against $6/$3/$1 targets. | **Replacement-key selection/usage unverified.** The user reports a replacement key capped at $2.50, leaving $0.50 headroom against the $3 demo target. Retain that cap. The independently verified $10 limit, $0.69412445 usage and $9.30587555 remaining belong only to the key currently in local root `.env`, not necessarily the replacement or production key. Sanitized observations and the correction are in [issue-3-budget.json](issue-3-budget.json). Historical local-key usage has no reliable phase split; the conservative development allocation leaves $5.30587555 to its $6 target, or $4.80587555 to the $5.50 stop threshold. The $1 reserve is a planning allocation, not a verified separate balance. No paid model calls were made. These figures are not exact billing guarantees. |
 | 8 | Controlled API fixtures cover invalid/ambiguous/fabricated output, review, repair, provider states, limits, early success and deadlines. | All simulated failures use `httpx.MockTransport` at the provider boundary with the real API/pipeline. The complete API suite passes **77 tests**. No simulated failure reaches a paid provider. Existing live-response replay tests also remain passing. |
 | 9 | Browser shortfall/recovery plus the valid Quiz journey, preserving settings. | Chromium's real Next.js → FastAPI → controlled-provider flow proves a shortfall, retained code/refinement/Topic/five/easy, zero requests while editing, and one explicitly submitted successful recovery. Existing complete valid Quiz → Result/evidence/reload coverage remains. Five browser-response fixtures additionally exercise credits/refusal/incomplete/timeout/call-limit display. Mobile screenshot: [issue-3-shortfall-mobile.png](screenshots/issue-3-shortfall-mobile.png). Physical-device and other browser-engine checks were not performed. |
 
@@ -61,12 +72,12 @@ same fixture convention already exists in the preceding ticket's tests.
 
 ### Spec
 
-One partial requirement: “Configure provider spending controls with headroom
+At review time, one partial requirement was reported: “Configure provider spending controls with headroom
 and record available usage against US$6 development/evaluation, US$3 demo,
 US$1 reserve targets.” The recorded key cap remains $10; the proposed $9 cap
 and earlier stop thresholds are recommendations. The current control permits
 spending the reserve. This is disclosed as external work outstanding because
-no management key or authenticated dashboard was available.
+no management key or authenticated dashboard was available. **Correction after user feedback:** this review used local-key evidence; it did not verify the replacement or production key. The user-reported $2.50 replacement cap already provides demo headroom. The remaining check is active-key selection and its usage, rather than an established need to lower the replacement cap.
 
 No scope creep found. Topic refinement supplies the requested shortfall
 recovery; ten-Question recovery remains deferred. No additional concrete
@@ -75,7 +86,7 @@ semantic review, bounded repair/re-review, deadline/call limits, preserved
 input and explicit recovery align with the spec.
 
 Review totals: **Standards: 1 optional low-priority heuristic, 0 violations;
-Spec: 1 partial acceptance item (provider reserve cap), 0 additional defects.**
+Spec: 1 partial acceptance item (budget verification; corrected scope above), 0 additional defects.**
 No implementation fixes were required by review. Live semantic quality,
 hosted runtime behavior and exact phase-level billing are not established
 by the controlled fixtures.

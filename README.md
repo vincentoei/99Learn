@@ -108,7 +108,9 @@ remains in the Topic/count slice because ten-Question requests are still rejecte
 
 Spending targets are **US$6 development/evaluation, US$3 demo, US$1 reserve**.
 Leave headroom: stop development around US$5.50 and demo around US$2.50; use a
-provider key with a lifetime cap no higher than US$9 to protect the reserve.
+shared development/demo key with a lifetime cap no higher than US$9 to protect
+the reserve. A separate demo key capped at US$2.50 already provides US$0.50
+headroom against the demo target; retain that smaller cap.
 These are planning controls, not exact billing guarantees: concurrent requests,
 search charges, reporting delay and provider enforcement can affect actual cost.
 The app's per-attempt allowance does not enforce these phase/account budgets.

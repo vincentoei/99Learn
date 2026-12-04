@@ -6,9 +6,11 @@ import type {
   Answers,
   GenerationFailure,
   GenerationSuccess,
+  GenerationRequest,
   Quiz,
 } from "@/lib/quiz";
 import { calculateScore } from "@/lib/score";
+import { failureTitles } from "@/lib/generation";
 
 type Session = {
   quiz: Quiz;
@@ -32,6 +34,12 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState("");
+  const [failureOutcome, setFailureOutcome] = useState<
+    GenerationFailure["outcome"] | null
+  >(null);
+  const [refinementOpen, setRefinementOpen] = useState(false);
+  const [refinement, setRefinement] = useState("");
+  const refinementInput = useRef<HTMLInputElement>(null);
   const [storageNotice, setStorageNotice] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const reducedMotion = useReducedMotion();
@@ -92,19 +100,27 @@ export default function Page() {
   async function generate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setFailureOutcome(null);
     setElapsed(0);
     setLoading(true);
     try {
       const response = await fetch("/api/quizzes", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Demo-Code": code },
-        body: JSON.stringify({}),
+        body: JSON.stringify({
+          topic:
+            "Property valuation fundamentals: comparable sales, location and condition",
+          count: 5,
+          difficulty: "easy",
+          refinement,
+        } satisfies GenerationRequest),
         signal: AbortSignal.timeout(95_000),
       });
       const data = (await response.json()) as
         | GenerationSuccess
         | GenerationFailure;
       if (!response.ok || data.outcome !== "success") {
+        if (data.outcome !== "success") setFailureOutcome(data.outcome);
         setError(
           data.outcome !== "success"
             ? data.message
@@ -114,9 +130,15 @@ export default function Page() {
       }
       setSession({ quiz: data.quiz, answers: {}, index: 0, submitted: false });
       setCode("");
-    } catch {
+    } catch (cause) {
+      const timedOut =
+        cause instanceof DOMException &&
+        (cause.name === "TimeoutError" || cause.name === "AbortError");
+      if (timedOut) setFailureOutcome("timeout");
       setError(
-        "We couldn’t reach generation or its response was unreadable. Check your connection and retry; ask the demo owner if it continues.",
+        timedOut
+          ? "Generation took too long. Your settings are preserved. Try again when ready."
+          : "We couldn’t reach generation or its response was unreadable. Check your connection and retry; ask the demo owner if it continues.",
       );
     } finally {
       setLoading(false);
@@ -168,6 +190,45 @@ export default function Page() {
                 <li>English</li>
               </ul>
               <form onSubmit={generate} aria-busy={loading}>
+                <button
+                  className="secondary-button"
+                  type="button"
+                  disabled={loading}
+                  aria-expanded={refinementOpen}
+                  aria-controls="topic-refinement-fields"
+                  onClick={() => {
+                    setRefinementOpen(true);
+                    requestAnimationFrame(() =>
+                      refinementInput.current?.focus(),
+                    );
+                  }}
+                >
+                  Refine Topic
+                </button>
+                <div
+                  id="topic-refinement-fields"
+                  hidden={!refinementOpen}
+                  className="refinement-fields"
+                >
+                  <label className="field-label" htmlFor="topic-refinement">
+                    Topic refinement
+                  </label>
+                  <p id="refinement-help" className="field-help">
+                    Narrow this Topic to a learning focus within property
+                    valuation fundamentals. Keep enough scope for five
+                    Questions.
+                  </p>
+                  <input
+                    id="topic-refinement"
+                    type="text"
+                    ref={refinementInput}
+                    value={refinement}
+                    onChange={(event) => setRefinement(event.target.value)}
+                    maxLength={300}
+                    aria-describedby="refinement-help"
+                    disabled={loading}
+                  />
+                </div>
                 <label className="field-label" htmlFor="demo-code">
                   Demo access code
                 </label>
@@ -187,9 +248,21 @@ export default function Page() {
                   disabled={loading}
                 />
                 {error && (
-                  <p role="alert" className="error-message">
-                    {error}
-                  </p>
+                  <div role="alert" className="error-message">
+                    <p>
+                      <strong>
+                        {failureOutcome
+                          ? (failureTitles[failureOutcome] ??
+                            "Generation unavailable")
+                          : "Connection problem"}
+                      </strong>
+                    </p>
+                    <p>{error}</p>
+                    <p>
+                      Your Topic, five Questions and easy Difficulty are
+                      preserved. Generation starts only when you submit.
+                    </p>
+                  </div>
                 )}
                 {loading && (
                   <div role="status" className="loading-state">

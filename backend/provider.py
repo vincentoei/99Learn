@@ -1,3 +1,4 @@
+import asyncio
 import json
 import time
 from typing import Any
@@ -8,6 +9,7 @@ from pydantic import BaseModel
 from models import CallRecord, FailureOutcome, ValidationCheck
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
+MAX_MODEL_CALLS = 5
 
 
 class PipelineFailure(Exception):
@@ -24,11 +26,21 @@ class PipelineFailure(Exception):
 
 
 class OpenRouter:
-    """One paid request per stage; no automatic retry, repair or model fallback."""
+    """Bound all paid attempts, including failures; never retry or fall back."""
 
-    def __init__(self, client: httpx.AsyncClient, key: str, model: str):
+    def __init__(
+        self,
+        client: httpx.AsyncClient,
+        key: str,
+        model: str,
+        *,
+        expires_at: float | None = None,
+    ):
         self.client, self.key, self.model = client, key, model
         self.calls: list[CallRecord] = []
+        self.expires_at = (
+            expires_at if expires_at is not None else time.monotonic() + 90
+        )
 
     async def complete(
         self,
@@ -38,6 +50,19 @@ class OpenRouter:
         max_tokens: int,
         schema: type[BaseModel] | dict[str, Any] | None = None,
     ) -> dict[str, Any]:
+        if len(self.calls) >= MAX_MODEL_CALLS:
+            raise PipelineFailure(
+                "call_limit",
+                "Generation used its five-call allowance. No Quiz was published. Refine the Topic before starting another attempt.",
+                422,
+            )
+        remaining = self.expires_at - time.monotonic()
+        if remaining <= 0:
+            raise PipelineFailure(
+                "timeout",
+                "Generation reached its deadline. No Quiz was published. Try again when ready.",
+                504,
+            )
         payload: dict[str, Any] = {
             "model": self.model,
             "max_tokens": max_tokens,
@@ -52,7 +77,9 @@ class OpenRouter:
             payload["response_format"] = {
                 "type": "json_schema",
                 "json_schema": {
-                    "name": "candidate" if stage == "generation" else "review",
+                    "name": "candidate"
+                    if stage in ("generation", "repair")
+                    else "review",
                     "strict": True,
                     "schema": schema
                     if isinstance(schema, dict)
@@ -76,15 +103,16 @@ class OpenRouter:
         self.calls.append(record)
         started = time.monotonic()
         try:
-            async with self.client.stream(
-                "POST",
-                ENDPOINT,
-                json=payload,
-                headers={"Authorization": f"Bearer {self.key}"},
-            ) as response:
-                if response.status_code != 200:
-                    message = "The provider rejected generation. Ask the demo owner to check credits, model availability and settings; then retry."
-                    raise PipelineFailure("provider_failure", message)
+            async with (
+                asyncio.timeout(remaining),
+                self.client.stream(
+                    "POST",
+                    ENDPOINT,
+                    json=payload,
+                    headers={"Authorization": f"Bearer {self.key}"},
+                    timeout=httpx.Timeout(remaining),
+                ) as response,
+            ):
                 raw = bytearray()
                 async for chunk in response.aiter_bytes():
                     raw.extend(chunk)
@@ -93,6 +121,59 @@ class OpenRouter:
                             "provider_failure",
                             "Provider output exceeded the limit. Retry generation.",
                         )
+                if response.status_code != 200:
+                    limit_source = None
+                    try:
+                        error_data = json.loads(raw)
+                        if isinstance(error_data, dict):
+                            error = error_data.get("error")
+                            if isinstance(error, dict) and isinstance(
+                                error.get("metadata"), dict
+                            ):
+                                limit_source = error["metadata"].get("limit_source")
+                    except (ValueError, TypeError):
+                        pass
+                    if (
+                        response.status_code == 402
+                        and limit_source == "openrouter_in_flight_budget"
+                    ):
+                        raise PipelineFailure(
+                            "provider_failure",
+                            "The provider's concurrent spending allowance is busy. Wait for running requests to finish before explicitly trying again.",
+                        )
+                    if response.status_code == 402 or (
+                        response.status_code == 403
+                        and limit_source
+                        in (
+                            "openrouter_key_limit",
+                            "openrouter_guardrail_budget",
+                            "openrouter_workspace_budget",
+                        )
+                    ):
+                        raise PipelineFailure(
+                            "credits_exhausted",
+                            "Provider credits or the key spending allowance are exhausted. Ask the demo owner to check the budget before trying again.",
+                        )
+                    if response.status_code in (408, 504):
+                        raise PipelineFailure(
+                            "timeout",
+                            "The provider timed out. No Quiz was published. Try again when ready.",
+                            504,
+                        )
+                    if response.status_code in (401, 403):
+                        raise PipelineFailure(
+                            "provider_failure",
+                            "The provider denied the server key or model access. Ask the demo owner to check provider credentials and permissions.",
+                        )
+                    if response.status_code == 429:
+                        raise PipelineFailure(
+                            "provider_failure",
+                            "The provider is rate limited. Wait before explicitly trying again.",
+                        )
+                    raise PipelineFailure(
+                        "provider_failure",
+                        "The provider is unavailable. Try again later; ask the demo owner to check model availability if it continues.",
+                    )
             data: dict[str, Any] = json.loads(raw)
             if not isinstance(data, dict):
                 raise ValueError("Expected a provider response object")
@@ -119,15 +200,27 @@ class OpenRouter:
                 choice.get("message"), dict
             ):
                 raise ValueError("Expected a provider message object")
-            if choice.get("finish_reason") != "stop" or choice["message"].get(
-                "refusal"
+            if (
+                choice["message"].get("refusal")
+                or choice.get("finish_reason") == "content_filter"
             ):
                 raise PipelineFailure(
-                    "provider_failure",
-                    "The provider refused or returned incomplete output. Retry generation.",
+                    "refused",
+                    "The provider refused this request. Refine the Topic within property valuation fundamentals before trying again.",
+                )
+            if choice.get("finish_reason") != "stop":
+                raise PipelineFailure(
+                    "incomplete_output",
+                    "The provider returned incomplete output. No partial Quiz was published. Explicitly try again or refine the Topic.",
                 )
             record.status = "complete"
             return dict(choice["message"])
+        except (TimeoutError, httpx.TimeoutException) as exc:
+            raise PipelineFailure(
+                "timeout",
+                "Generation reached its deadline or the provider timed out. No Quiz was published. Try again when ready.",
+                504,
+            ) from exc
         except (KeyError, IndexError, TypeError, ValueError, httpx.HTTPError) as exc:
             raise PipelineFailure(
                 "provider_failure",

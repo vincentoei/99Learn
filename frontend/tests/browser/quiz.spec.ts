@@ -1,5 +1,103 @@
 import { test, expect } from "@playwright/test";
 
+for (const [outcome, title, action] of [
+  [
+    "credits_exhausted",
+    "Generation budget unavailable",
+    "Ask the demo owner to check credits.",
+  ],
+  ["refused", "Request refused", "Refine the Topic before trying again."],
+  [
+    "incomplete_output",
+    "Incomplete provider response",
+    "Try generation again when ready.",
+  ],
+  ["timeout", "Generation timed out", "Try generation again when ready."],
+  [
+    "call_limit",
+    "Generation call allowance reached",
+    "Refine the Topic before trying again.",
+  ],
+] as const) {
+  test(`${outcome} shows a distinct failure and preserves input without automatic retries`, async ({
+    page,
+  }) => {
+    let calls = 0;
+    await page.route("**/api/quizzes", async (route) => {
+      calls++;
+      await route.fulfill({
+        status: 502,
+        contentType: "application/json",
+        body: JSON.stringify({ outcome, message: action }),
+      });
+    });
+    await page.goto("/");
+    await page.getByLabel("Demo access code").fill("browser-test-code");
+    await page.getByRole("button", { name: "Generate a Quiz" }).click();
+    await expect(page.getByRole("main").getByRole("alert")).toContainText(
+      title,
+    );
+    await expect(page.getByRole("main").getByRole("alert")).toContainText(
+      action,
+    );
+    await expect(page.getByLabel("Demo access code")).toHaveValue(
+      "browser-test-code",
+    );
+    expect(calls).toBe(1);
+  });
+}
+
+test("evidence shortfall preserves settings and requires explicit Topic refinement recovery", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByLabel("Demo access code").fill("browser-test-code");
+  await page.getByRole("button", { name: "Refine Topic", exact: true }).click();
+  await page
+    .getByLabel("Topic refinement")
+    .fill("A narrow Topic with no evidence");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "More evidence needed",
+  );
+  await expect(page.getByLabel("Topic refinement")).toHaveValue(
+    "A narrow Topic with no evidence",
+  );
+  await expect(page.getByLabel("Demo access code")).toHaveValue(
+    "browser-test-code",
+  );
+  await expect(page.getByLabel("Quiz settings")).toContainText("5 Questions");
+  await expect(page.getByLabel("Quiz settings")).toContainText("Easy");
+  await expect(
+    page.getByRole("heading", {
+      name: "Property valuation fundamentals",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0);
+  await page.screenshot({
+    path: "test-results/shortfall-mobile.png",
+    fullPage: true,
+  });
+  // Editing is free. A second request is made only after the Learner submits.
+  let recoveryRequests = 0;
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/quizzes")) recoveryRequests++;
+  });
+  await page.getByRole("button", { name: "Refine Topic", exact: true }).click();
+  await expect(page.getByLabel("Topic refinement")).toBeFocused();
+  await page
+    .getByLabel("Topic refinement")
+    .fill("Comparable sales, location and condition");
+  expect(recoveryRequests).toBe(0);
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(
+    page.getByText("Question 1 of 5", { exact: true }),
+  ).toBeVisible();
+  expect(recoveryRequests).toBe(1);
+});
+
 test("Learner can request the default Quiz", async ({ page }) => {
   await page.goto("/");
   await expect(

@@ -2,7 +2,8 @@
 
 Generate and complete a five-Question easy English Quiz about property valuation
 fundamentals. Inspect the Result, explanations, retained Evidence passages and
-Source metadata after submitting. This implements [issue #2](https://github.com/vincentoei/99Learn/issues/2),
+Source metadata after submitting. This implements [issue #2](https://github.com/vincentoei/99Learn/issues/2)
+and the recovery controls in [issue #3](https://github.com/vincentoei/99Learn/issues/3),
 not the full parent MVP: free-text Topics, ten Questions, other Difficulties,
 exports, and public saved-example playback belong to later slices.
 
@@ -52,9 +53,12 @@ trade-off, not secure examination software.
 `POST /api/quizzes`, body `{}`, header `X-Demo-Code: <your code>` requests the
 fixed Topic, five Questions and easy Difficulty. Missing or invalid codes are
 rejected in FastAPI before any provider request. Other Topic/count/Difficulty
-values are rejected in this slice. Responses distinguish `success`,
-`access_denied`, `evidence_shortfall`, `invalid_candidate`, `provider_failure`
-and `timeout`; failures never include a candidate Quiz. Validation rejections
+values are rejected in this slice. An optional `refinement` string (up to 300
+characters) narrows the existing Topic. It is passed to research, generation,
+repair and review; it does not enable other Topics, counts or Difficulties.
+Responses distinguish `success`, `access_denied`, `evidence_shortfall`,
+`invalid_candidate`, `provider_failure`, `credits_exhausted`, `refused`,
+`incomplete_output`, `call_limit` and `timeout`; failures never include a candidate Quiz. Validation rejections
 include a safe `validation_check` code without quotes, Questions or credentials.
 
 1. One research call uses the OpenRouter web plugin with **explicit Exa** and
@@ -77,13 +81,41 @@ include a safe `validation_check` code without quotes, Questions or credentials.
    Questions. Every check must pass. Model review remains fallible; deterministic
    attaching a genuine passage alone does not establish factual support.
 
-At most **three paid calls**, no automatic retries or repair, a **90-second
-application deadline**, **1 MB** response limit per call, and output-token limits
-of **1,500 / 6,500 / 2,200** for research/generation/review. Low reasoning effort,
+5. A structural failure or negative semantic review can trigger **one repair**
+   using the same retained evidence and failed checks. A repaired candidate must
+   pass structural validation and a separate re-review. Invalid review output,
+   refusals, incomplete output and provider failures stop immediately. If repair
+   still cannot produce five supported, unambiguous Questions, withhold the Quiz.
+   No Questions are padded, silently dropped or returned as partial success.
+
+At most **five paid attempts**, including failed requests, no transport retries
+or model fallback, a **90-second shared application deadline**, **1 MB** response
+limit per call, and output-token limits of **1,500 / 6,500 / 2,200 / 6,500 / 2,200**
+for research/generation/review/repair/re-review. Early success takes three calls;
+a structural repair may take four. Each external request receives only the
+remaining deadline, with cancellation across the whole attempt. Low reasoning effort,
 required parameter support and no provider fallback are explicit. Temperature
 is omitted because the selected model does not advertise support. Timings,
 actual model/provider, settings and available numeric usage/cost are returned
 without prompts, credentials or arbitrary provider error bodies.
+
+The generation screen keeps the demo code, Topic refinement and fixed settings
+after failures. “Refine Topic” edits the focus without making a provider request;
+“Generate a Quiz” explicitly starts another attempt. Credits/permissions errors
+direct the Learner to the demo owner; rate limits suggest waiting. No recovery
+action automatically starts another expensive attempt. Ten-to-five recovery
+remains in the Topic/count slice because ten-Question requests are still rejected.
+
+Spending targets are **US$6 development/evaluation, US$3 demo, US$1 reserve**.
+Leave headroom: stop development around US$5.50 and demo around US$2.50; use a
+shared development/demo key with a lifetime cap no higher than US$9 to protect
+the reserve. A separate demo key capped at US$2.50 already provides US$0.50
+headroom against the demo target; retain that smaller cap.
+These are planning controls, not exact billing guarantees: concurrent requests,
+search charges, reporting delay and provider enforcement can affect actual cost.
+The app's per-attempt allowance does not enforce these phase/account budgets.
+Current numeric usage, verified controls and outstanding provider configuration
+are recorded in [issue #3 evidence](docs/evidence/issue-3.md).
 
 Actual prompts are constants in [backend/pipeline.py](backend/pipeline.py).
 The starting model is a configurable latency/cost candidate, not a quality

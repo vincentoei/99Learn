@@ -275,7 +275,11 @@
               "evidence_shortfall",
               "provider_failure",
               "timeout",
-              "invalid_candidate"
+              "invalid_candidate",
+              "credits_exhausted",
+              "refused",
+              "incomplete_output",
+              "call_limit"
             ],
             "title": "Outcome"
           },
@@ -341,6 +345,12 @@
             "const": 5,
             "title": "Count",
             "default": 5
+          },
+          "refinement": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Refinement",
+            "default": ""
           }
         },
         "additionalProperties": false,

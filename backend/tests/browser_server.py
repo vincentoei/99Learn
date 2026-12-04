@@ -1,5 +1,6 @@
 """Browser-test server: real API pipeline with a synthetic provider boundary."""
 
+import json
 import os
 
 import httpx
@@ -12,7 +13,15 @@ os.environ["OPENROUTER_API_KEY"] = "fixture-key"
 
 
 async def provider(request: httpx.Request) -> httpx.Response:
-    return httpx.Response(200, json=fixture_provider(request))
+    body = json.loads(request.content)
+    result = fixture_provider(request)
+    if (
+        "plugins" in body
+        and json.loads(body["messages"][1]["content"])["refinement"]
+        == "A narrow Topic with no evidence"
+    ):
+        result["choices"][0]["message"]["annotations"] = []
+    return httpx.Response(200, json=result)
 
 
 app = create_app(transport=httpx.MockTransport(provider))

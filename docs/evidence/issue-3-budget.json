@@ -1,0 +1,75 @@
+{
+  "observed_on_utc": "2026-12-04",
+  "source": "GET https://openrouter.ai/api/v1/key; separate numeric observations for the local development key and the user-supplied replacement demo key",
+  "paid_model_calls_in_this_ticket": 3,
+  "provider_key": {
+    "limit": 10,
+    "limit_remaining": 9.30587555,
+    "limit_reset": null,
+    "usage": 0.69412445,
+    "usage_daily": 0,
+    "usage_weekly": 0.69412445,
+    "usage_monthly": 0.69412445,
+    "include_byok_in_limit": false
+  },
+  "targets_usd": {
+    "development_evaluation": 6,
+    "demo": 3,
+    "reserve": 1
+  },
+  "recommended_stop_thresholds_usd": {
+    "development_evaluation": 5.5,
+    "demo": 2.5
+  },
+  "observed_usage_allocation": "Historical local-key usage has no reliable development/demo split; conservatively count it against development. Attribute supplied replacement-key usage to the intended demo allocation. These are planning allocations, not verified account-wide billing categories.",
+  "conservative_development_remaining_to_target_usd": 5.30587555,
+  "conservative_development_remaining_to_stop_usd": 4.80587555,
+  "provider_cap_change": "The provider cap was not changed. Vercel Production OPENROUTER_API_KEY was updated to the supplied US$2.50 key as a Secret, and the existing production deployment was redeployed. The production alias resolves to the new READY deployment; one hosted generation succeeded.",
+  "billing_notice": "Usage is provider-reported, not a complete invoice or exact billing guarantee. The refreshed key counter and completed smoke-call costs have not reconciled; both are retained in the deployment evidence. Account-wide credits and other keys are not included.",
+  "observed_environment": "The supplied replacement key was explicitly set as the Production Secret on 99learn-api and the existing production deployment was redeployed successfully. A hosted generation succeeded. Local root .env also now matches the supplied key.",
+  "replacement_key": {
+    "cap_usd_reported_by_user": 2.5,
+    "independently_verified": true,
+    "observed_at_utc": "2026-12-04T01:08:36.607867+00:00",
+    "source": "GET https://openrouter.ai/api/v1/key using the replacement key explicitly supplied and authorized by the user",
+    "provider_key": {
+      "limit": 2.5,
+      "limit_remaining": 2.49432644,
+      "limit_reset": null,
+      "usage": 0.00567356,
+      "usage_daily": 0.00325996,
+      "usage_weekly": 0.00567356,
+      "usage_monthly": 0.00567356,
+      "include_byok_in_limit": false
+    },
+    "matches_local_dotenv_key": true,
+    "headroom_against_demo_target_usd": 0.5,
+    "remaining_to_demo_target_usd": 2.99432644,
+    "paid_model_requests_for_verification": 0,
+    "note": "The supplied replacement has a verified US$2.50 non-resetting cap. It was explicitly configured in Production, redeployed, and smoke-tested successfully. The current local root .env also matches this key. Provider-reported key usage may lag completed call records."
+  },
+  "recommended_lifetime_key_cap_usd": 9,
+  "recommended_lifetime_key_cap_scope": "Maximum for a shared development/demo key only. Retain the replacement demo key US$2.50 cap; do not raise it to US$9.",
+  "production_verification": {
+    "project": "99learn-api",
+    "environment": "production",
+    "user_authorized_key_update_and_redeploy": true,
+    "previous_sensitive_export_result": "The earlier production export returned [SENSITIVE]; its temporary file was deleted.",
+    "replacement_key_explicitly_set_as_secret": true,
+    "production_configuration_changed": true,
+    "redeployed_from": "dpl_H4KfLkKKJ9HWnUP3mA2RMZKjeTUz",
+    "deployment_id": "dpl_4BK96hWGPhXtBaj2qbY7vXVmKBqa",
+    "production_alias": "99learn-api.vercel.app",
+    "readyState": "READY",
+    "production_alias_verified": true,
+    "deployed_key_selection_verified_by": "Successful update of Production Secret followed by redeployment of the existing production version and a successful hosted generation.",
+    "provider_cap_independently_verified": true,
+    "hosted_generation_outcome": "success",
+    "hosted_question_count": 5,
+    "paid_model_requests": 3,
+    "reported_smoke_cost_usd": 0.02037625,
+    "evidence": "docs/evidence/issue-3-key-rotation.json",
+    "scope": "Key rotation and redeployment of existing production code; unmerged PR #9 code was not deployed."
+  },
+  "provider_key_scope": "Historical pre-rotation local-key snapshot only. The local .env key now matches the supplied US$2.50 replacement; do not present this old US$10 snapshot as current local or production configuration."
+}

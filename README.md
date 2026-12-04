@@ -39,7 +39,7 @@ account-wide or concurrent-request spending limit.
 ./scripts/dev.sh
 ```
 
-Open **http://127.0.0.1:3000** and choose **Play saved example**, or enter your
+Open **http://127.0.0.1:3000**, choose **Start Quiz**, then **Play saved example**, or enter your
 chosen demo code to generate a new Quiz. FastAPI listens
 on **http://127.0.0.1:8000**; `/api/health` reports readiness, `/docs` shows the API.
 Ctrl+C stops both processes. Alternatively, run these in separate terminals:
@@ -138,7 +138,10 @@ Missing/invalid access codes are rejected before provider work.
 
 1. A schema-constrained scope check extracts geography and historical periods
    only from explicit input. Explicit geography and period form fields are
-   preserved independently of classifier omissions. Missing geography for local Topics returns
+   preserved independently of classifier omissions. A supplied period on a Topic classified as timeless returns a period clarification
+   before research: remove the year for general principles or specify the dated
+   rules/market facts in the Topic. The year is never silently discarded.
+   Missing geography for local Topics returns
    `clarification`; fill in geography on the same screen and explicitly submit
    again with retained settings. Out-of-domain requests return `out_of_domain`
    with property examples and stop before research. The exact unrefined default
@@ -169,7 +172,11 @@ Missing/invalid access codes are rejected before provider work.
    Publisher, authority and suitability assessments remain visible in the Result.
 6. At most one repair/re-review uses the same evidence, and only if both calls
    fit the hard five-call allowance. Scoped requests normally take four calls;
-   a semantic failure after scope checking stops rather than exceeding the cap.
+   a semantic failure after scope checking normally stops rather than exceeding the cap.
+   For a ten-Question draft with at least five individually passing Questions, the
+   remaining fifth call can independently review five selected Questions as a set.
+   Only a fully approved reduced set with valid Source context becomes an explicit
+   five-Question offer; rejection or incomplete review never publishes it.
    Structural failures can still fit a repair/re-review in five calls. The
    unrefined default normally takes three calls and can fit a semantic repair.
 7. Ten-Question requests may produce exactly five independently validated and
@@ -195,10 +202,18 @@ no provider request, and recovery always needs explicit submission.
 
 At most **five paid attempts**, including failures, with no transport retry or
 model fallback, a **90-second shared deadline**, and **1 MB** per provider response.
-Output limits: scope 700, research 1,500, generation/repair 6,500, review/re-review
-6,000 tokens. Requests receive only the remaining deadline. Low reasoning for scope/research and medium for generation/review/repair,
+Output limits: scope 700, research 1,500; generation/repair 6,500 for five
+Questions or 10,000 for ten; review 6,000 for five or 9,000 for ten. A reduced-set
+review uses 6,000. These include reasoning where the provider counts it, so
+completion is still not guaranteed. Ten-Question attempts may cost more than
+the earlier configuration. Requests receive only the remaining deadline. Low reasoning for scope/research and medium for generation/review/repair,
 required parameter support and no fallback are explicit. Temperature is omitted.
 Sanitized timing, model/provider and numeric usage/cost metadata are returned.
+Call records also retain an allowlisted finish reason and available reasoning-token
+counts. Incomplete output identifies its stage; quality rejection that cannot fit
+repair/review reports `call_limit` with the failed check, while missing qualifying
+evidence remains `evidence_shortfall`. No provider response body or credentials
+are included in these diagnostics. Older saved records keep their original metadata.
 
 Spending targets are **US$6 development/evaluation, US$3 demo, US$1 reserve**.
 Leave headroom: stop development around US$5.50 and demo around US$2.50; use a
@@ -314,7 +329,7 @@ provided by the demo owner (locally, `DEMO_ACCESS_CODE` in ignored `.env`).
 
 ### Reviewer walkthrough
 
-1. Open the demo and choose **Play saved example**. This path needs no code
+1. Open the demo, choose **Start Quiz**, then **Play saved example**. This path needs no code
    or credits. Select answers, use Previous/Next or the numbered navigation,
    answer every Question, and submit. Expand Source evidence on the Result.
 2. Download Quiz JSON at any point, or Result JSON after submission. The Quiz
@@ -385,3 +400,29 @@ Issue #7’s reviewed examples and targeted quality fixes deployed on 2026-12-04
 All three saved Quiz/Result/export flows passed at 390px and 1280px, and one real
 final generation completed through Result in 24.293s. The small mobile wrapping
 fix and all failed iterations remain in the [final acceptance evidence](docs/evaluation/README.md).
+
+## Local reliability follow-up
+
+The [reliability report](docs/evidence/reliability/README.md) records the new
+regressions, bounded live runs, exact current prompts and remaining limitations.
+The backend changes were deployed to production on 2026-12-04 and verified through
+the public frontend. Earlier evaluation artifacts
+describe their original releases and are preserved as historical evidence.
+
+## Interface redesign
+
+The new `/` home screen introduces the product with Start Quiz and Read Rules.
+`/rules` explains evidence, scoring, generation and session limits; `/quiz` contains
+saved playback and guided creation. Choose General principles, Current markets or
+Historical learning before entering a Topic. Historical learning reveals a required
+period field; leaving it clears the period from the request. Use this Topic explicitly
+applies a matching example. The backend still checks actual Topic semantics.
+
+The Playful Swiss Modernism design keeps blue/magenta and adds cream/citron, bold
+typography and crisp geometry. Home fits standard tested mobile/desktop viewports;
+accessibility zoom retains natural scrolling. The frontend redesign is deployed at https://99learn-web.vercel.app.
+Production verification passed at 320px, 390px and 1280px: Home/Rules/setup
+navigation, period guidance, all three saved Quiz-to-Result journeys, evidence and
+parseable Result exports. These checks made zero paid generation calls.
+See [release evidence](docs/evidence/ui-redesign.json) and
+[hosted checks](docs/evidence/ui-redesign-hosted.json).

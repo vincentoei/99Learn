@@ -19,7 +19,7 @@ const settings = Object.fromEntries(
       return [line.slice(0, index), line.slice(index + 1)];
     }),
 );
-const code = settings.DEMO_ACCESS_CODE;
+const code = process.env.SMOKE_DEMO_ACCESS_CODE ?? settings.DEMO_ACCESS_CODE;
 assert(code, "Set DEMO_ACCESS_CODE in the ignored root .env first.");
 const origin = new URL(process.argv[2]).origin;
 const requestSettings = process.argv[4] ? JSON.parse(readFileSync(resolve(process.argv[4]), "utf8")) : {};
@@ -98,14 +98,12 @@ try {
       response.request().method() === "POST",
     { timeout: 105_000 },
   );
-  await page
-    .getByRole("button", { name: "Generate a Quiz", exact: true })
-    .click();
-  await page
-    .getByRole("status")
-    .filter({ hasText: "Researching, generating and reviewing" })
-    .waitFor();
-  const response = await generated;
+  // Consume both promises together. A short-lived loading message must never
+  // discard a real response or leave a pending listener during browser cleanup.
+  const [response] = await Promise.all([
+    generated,
+    page.getByRole("button", { name: "Generate a Quiz", exact: true }).click(),
+  ]);
   result.generation_http_status = response.status();
   result.generation_elapsed_ms = Date.now() - started;
   result.response = await response.json();
@@ -215,6 +213,7 @@ try {
     if (settings[name])
       serialized = serialized.replaceAll(settings[name], "[REDACTED]");
   }
+  serialized = serialized.replaceAll(code, "[REDACTED]");
   writeFileSync(destination, serialized + "\n");
   console.log(
     JSON.stringify({

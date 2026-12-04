@@ -1,6 +1,6 @@
 // Anonymous Chromium context: no login, saved auth state or provider credentials.
 import assert from "node:assert/strict";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const require = createRequire(
   new URL("../frontend/package.json", import.meta.url),
@@ -39,15 +39,29 @@ try {
           "backend/examples/professional-skills.json",
           "backend/examples/buyer-objections.json",
           "docs/evaluation/prompts.md",
+          "docs/evaluation/assessment.md",
+          "docs/evaluation/remediation/editorial-review.json",
+          "docs/evaluation/remediation/editorial-revisions.json",
         ]),
   ]) {
     const url = `https://raw.githubusercontent.com/vincentoei/99Learn/${branch}/${path}`;
     const response = await context.request.get(url);
     assert.equal(response.status(), 200, path);
+    const matchesReviewedRecord = path.startsWith("backend/examples/");
+    if (matchesReviewedRecord) {
+      assert.deepEqual(
+        await response.json(),
+        JSON.parse(
+          readFileSync(new URL(`../${path}`, import.meta.url), "utf8"),
+        ),
+        path,
+      );
+    }
     record.checks.push({
       url,
       http_status: response.status(),
       authenticated: false,
+      ...(matchesReviewedRecord ? { matches_local_reviewed_record: true } : {}),
     });
   }
   for (const path of [

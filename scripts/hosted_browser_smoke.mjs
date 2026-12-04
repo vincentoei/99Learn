@@ -54,7 +54,7 @@ page.on("request", (request) => {
   }
 });
 try {
-  const navigation = await page.goto(origin, { timeout: 30_000 });
+  const navigation = await page.goto(`${origin}/quiz`, { timeout: 30_000 });
   assert.equal(navigation.status(), 200);
   await page
     .getByRole("heading", {

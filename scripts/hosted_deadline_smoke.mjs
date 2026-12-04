@@ -64,7 +64,7 @@ try {
     "Both actual hosted origins route and reject missing codes",
   );
   await ceilingPage.goto(`${backendOrigin}/api/health`);
-  await page.goto(origin);
+  await page.goto(`${origin}/quiz`);
   await page.getByLabel("Demo access code").fill(code);
   await page.getByLabel("Question count").selectOption("10");
   await page.getByLabel("Difficulty", { exact: true }).selectOption("hard");

@@ -1,3 +1,18 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "frontend/app/globals.css"
+        ],
+        "createdAt": "2026-12-04T09:50:29.922Z",
+        "reason": "Agent verified computed .working-surface border-radius is 0px with 3px top border in Chromium; CSS regex incorrectly flags an explicitly square surface."
+      }
+    ]
+  }
 }

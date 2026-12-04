@@ -56,7 +56,7 @@ try {
       `${base}: health and missing/invalid code enforcement passed`,
     );
   }
-  await page.goto(origin);
+  await page.goto(`${origin}/quiz`);
   await page
     .getByRole("heading", { name: "Build your property knowledge." })
     .waitFor();
@@ -118,7 +118,7 @@ try {
       )
         generationRequests++;
     });
-    await learner.goto(origin);
+    await learner.goto(`${origin}/quiz`);
     await learner
       .getByRole("button", { name: "Play saved example", exact: true })
       .waitFor();

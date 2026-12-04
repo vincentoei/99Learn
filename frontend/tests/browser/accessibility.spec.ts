@@ -17,7 +17,7 @@ test("Topic examples explain live generation without submitting or replacing inp
   page.on("request", (request) => {
     if (request.url().endsWith("/api/quizzes")) calls++;
   });
-  await page.goto("/");
+  await page.goto("/quiz");
   await expect(
     page.getByRole("heading", { name: "Choose your property Topic" }),
   ).toBeVisible();
@@ -38,7 +38,7 @@ for (const width of [320, 768, 1280]) {
     await page.emulateMedia({
       reducedMotion: width === 320 ? "reduce" : "no-preference",
     });
-    await page.goto("/");
+    await page.goto("/quiz");
     await page.keyboard.press("Tab");
     await expect(
       page.getByRole("link", { name: "Skip to main content" }),
@@ -132,7 +132,7 @@ for (const width of [320, 768, 1280]) {
     await tabTo(page, page.getByRole("button", { name: "Start another Quiz" }));
     await page.keyboard.press("Enter");
     await expect(
-      page.getByRole("heading", { name: "Build your property knowledge." }),
+      page.getByRole("heading", { name: "Follow your curiosity." }),
     ).toBeFocused();
     await page.screenshot({
       path: `test-results/issue-6-entry-${width}.png`,
@@ -144,7 +144,7 @@ for (const width of [320, 768, 1280]) {
 test("access errors receive focus and identify the field without losing settings", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/quiz");
   await page.getByLabel("Demo access code").fill("wrong-code");
   await page
     .getByRole("button", { name: "Generate a Quiz", exact: true })
@@ -182,7 +182,7 @@ test("loading announces a stable message outside busy content and provider failu
       }),
     });
   });
-  await page.goto("/");
+  await page.goto("/quiz");
   await page.getByLabel("Demo access code").fill("browser-test-code");
   await page
     .getByRole("button", { name: "Generate a Quiz", exact: true })

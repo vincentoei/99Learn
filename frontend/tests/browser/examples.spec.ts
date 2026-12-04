@@ -23,7 +23,7 @@ for (const creditsExhausted of [false, true]) {
     page.on("request", (request) => {
       if (request.url().endsWith("/api/quizzes")) generationRequests++;
     });
-    await page.goto("/");
+    await page.goto("/quiz");
     if (creditsExhausted) {
       await page.route("**/api/quizzes", (route) =>
         route.fulfill({
@@ -194,7 +194,7 @@ for (const unavailable of ["validation", "connection"]) {
           })
         : route.abort(),
     );
-    await page.goto("/");
+    await page.goto("/quiz");
     await page
       .getByLabel("Property Topic", { exact: true })
       .fill("Singapore housing prices");
@@ -227,7 +227,7 @@ for (const id of ["professional-skills", "buyer-objections"]) {
     page.on("request", (request) => {
       if (request.url().endsWith("/api/quizzes")) paidRequests++;
     });
-    await page.goto("/");
+    await page.goto("/quiz");
     await page.getByLabel("Saved Quiz").selectOption(id);
     await page.screenshot({
       path: `test-results/${id}-entry.png`,

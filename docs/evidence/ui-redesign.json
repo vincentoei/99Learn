@@ -1,0 +1,73 @@
+{
+  "status": "production_deployed_and_verified",
+  "routes": {
+    "/": "single-section Home with Start Quiz and Read Rules",
+    "/quiz": "guided setup and existing Quiz/Result flow",
+    "/rules": "rules and learning guidance"
+  },
+  "design": "Playful Swiss Modernism; blue/magenta with cream and citron",
+  "verification": {
+    "browser_tests": 28,
+    "score_tests": 4,
+    "frontend_typecheck": "passed",
+    "production_build": "passed",
+    "home_no_scroll_viewports": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "impeccable_first_viewport": "passed at 390x844 and 1440x900; action wholly visible and click works",
+    "finish_review": "three listed fixes resolved: guidance-only labels, required period label, small-screen decoration overlap"
+  },
+  "paid_requests": 0,
+  "limitations": [
+    "Chromium verification only",
+    "Natural scrolling retained for accessibility zoom and unusually small viewports",
+    "Guides do not override written Topic; backend semantics remain authoritative"
+  ],
+  "release_source_hashes": {
+    "frontend/app/page.tsx": "3374e5d4e61bf31036328831345823d5728e315f5dab234573cefd015973ea58",
+    "frontend/app/quiz/page.tsx": "37e1d2d215ca12ee7b652ad9b0f18765e4a610d04e6db487f9179bc9c522e384",
+    "frontend/app/rules/page.tsx": "5a6b15570e19be912cad2ecf40b1cab247ed2bdc78c244587e53aff9df35d71d",
+    "frontend/app/globals.css": "153a6481f7323ce7e510894c4b91add8760b282b8fcaecb31ce5123e3d230d67",
+    "frontend/app/layout.tsx": "bfa4107e843363516aa5062cb2645efd40d14c71ee95955f5e2c8916ac8665e3",
+    "frontend/lib/api.generated.ts": "da918c89ed052a08e6b6b70908a1f2360368c7ec911c7b33e5f781eed892b4ab",
+    "frontend/next.config.ts": "7a1009f0c11fb7f8a1a8a18fca85b722234fc7816f8b1811d1b41a70857ea33e"
+  },
+  "release_prepared_at": "2026-12-04T09:52:15.428917+00:00",
+  "deployment": {
+    "id": "dpl_Bt51GUxXKtVNHFUrvq9waHaaWB36",
+    "url": "https://99learn-9z8psq8s0-vincent-oeis-projects.vercel.app",
+    "production_origin": "https://99learn-web.vercel.app",
+    "ready_state": "READY",
+    "source_note": "Owner-approved tested working tree deployed directly; changes remain uncommitted."
+  },
+  "hosted_verification": "ui-redesign-hosted.json",
+  "prior_verification_attempt": "An initial smoke-script assertion read URL before the client navigation settled; fixed by waiting for the target URL. Full rerun passed.",
+  "subsequent_local_revision": {
+    "checked_at": "2026-12-04T10:24:21.038981+00:00",
+    "note": "Owner manual edits after recorded production deployment; current routes checked locally, not redeployed. Deployment hashes and hosted evidence above describe the earlier release.",
+    "source_hashes": {
+      "frontend/app/page.tsx": "f55ea514b32822068247b892d7d31dce84becda83bbfd0a8c18eede4cd7973d6",
+      "frontend/app/quiz/page.tsx": "4f8978aeb2c01bf2f7acbef89b5d81a40a54e8c728918e2a4db0d69d567819e9",
+      "frontend/app/rules/page.tsx": "c4ac98ac44fb4f69302646ec8ad390f6b9357776d938c603cabd779770891e19"
+    },
+    "checks": {
+      "api_tests": 156,
+      "browser_tests": 28,
+      "score_tests": 4,
+      "typechecks_lint_build": "passed",
+      "api_contract": "no drift",
+      "browser_note": "Reused the owner-running frontend; started fixture-only backend separately. No paid requests."
+    }
+  }
+}

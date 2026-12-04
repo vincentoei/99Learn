@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-04T09:53:04.477Z",
+  "origin": "https://99learn-web.vercel.app",
+  "checks": [
+    "Home, Rules, and Quiz routes navigable",
+    "Home fits all three viewports without scrolling",
+    "Historical guide reveals required period; switching clears year",
+    "All three saved Quiz/Result/evidence/download journeys pass at all widths",
+    "Public health and server access-code gate pass",
+    "No browser errors or paid generation requests"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "home_no_scroll": true,
+      "rules_and_guidance": true,
+      "saved_quiz_result_evidence_exports": 3
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "home_no_scroll": true,
+      "rules_and_guidance": true,
+      "saved_quiz_result_evidence_exports": 3
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "home_no_scroll": true,
+      "rules_and_guidance": true,
+      "saved_quiz_result_evidence_exports": 3
+    }
+  ],
+  "generation_requests": 0
+}

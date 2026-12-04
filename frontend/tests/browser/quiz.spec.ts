@@ -32,7 +32,7 @@ for (const [outcome, title, action] of [
         body: JSON.stringify({ outcome, message: action }),
       });
     });
-    await page.goto("/");
+    await page.goto("/quiz");
     await page.getByLabel("Demo access code").fill("browser-test-code");
     await page.getByRole("button", { name: "Generate a Quiz" }).click();
     await expect(page.getByRole("main").getByRole("alert")).toContainText(
@@ -52,7 +52,7 @@ test("evidence shortfall preserves settings and requires explicit Topic refineme
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/quiz");
   await page.getByLabel("Demo access code").fill("browser-test-code");
   await page.getByRole("button", { name: "Refine Topic", exact: true }).click();
   await page
@@ -100,9 +100,9 @@ test("evidence shortfall preserves settings and requires explicit Topic refineme
 });
 
 test("Learner can request the default Quiz", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/quiz");
   await expect(
-    page.getByRole("heading", { name: "Build your property knowledge." }),
+    page.getByRole("heading", { name: "Follow your curiosity." }),
   ).toBeVisible();
   await page.getByLabel("Demo access code").fill("browser-test-code");
   await page.getByRole("button", { name: "Generate a Quiz" }).click();
@@ -116,7 +116,7 @@ test("complete generated Quiz preserves answers, hides correctness and reveals e
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/quiz");
   await page.getByLabel("Demo access code").fill("browser-test-code");
   const generated = page.waitForResponse((response) =>
     response.url().endsWith("/api/quizzes"),
@@ -236,7 +236,7 @@ test("complete generated Quiz preserves answers, hides correctness and reveals e
 test("invalid access code shows actionable failure and keeps the request", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/quiz");
   await page.getByLabel("Demo access code").fill("wrong-code");
   await page.getByRole("button", { name: "Generate a Quiz" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
@@ -266,7 +266,7 @@ test("loading truthfully reports elapsed wait and a provider failure can be retr
       }),
     });
   });
-  await page.goto("/");
+  await page.goto("/quiz");
   await page.getByLabel("Demo access code").fill("browser-test-code");
   await page.getByRole("button", { name: "Generate a Quiz" }).click();
   await expect(page.getByRole("status")).toContainText(
@@ -287,7 +287,7 @@ test("scoped controls survive clarification and an explicit five-Question offer 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/quiz");
   await expect(page.getByLabel("Question count")).toHaveValue("5");
   await page
     .getByLabel("Property Topic", { exact: true })
@@ -348,7 +348,7 @@ test("scoped controls survive clarification and an explicit five-Question offer 
 test("historical clarification focuses the period field after controls are enabled", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/quiz");
   await page
     .getByLabel("Property Topic", { exact: true })
     .fill("Historical property valuation");
@@ -358,7 +358,7 @@ test("historical clarification focuses the period field after controls are enabl
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
     "Specify the historical Reporting period",
   );
-  await expect(page.getByLabel("Reporting period (optional)")).toBeFocused();
+  await expect(page.getByLabel("Reporting period")).toBeFocused();
   await expect(page.getByLabel("Geography or jurisdiction")).toHaveValue(
     "Singapore",
   );

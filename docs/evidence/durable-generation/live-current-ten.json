@@ -1,0 +1,138 @@
+{
+  "kind": "hosted_durable_generation_probe",
+  "origin": "https://99learn-web.vercel.app",
+  "started_at": "2026-12-04T12:06:33.933Z",
+  "request": {
+    "topic": "Current Singapore private residential prices",
+    "count": 10,
+    "difficulty": "easy",
+    "geography": "Singapore",
+    "temporal_scope": "current"
+  },
+  "admissions": 1,
+  "stages": [
+    {
+      "stage": "preparing",
+      "completed_calls": 0,
+      "elapsed_ms": 5987
+    },
+    {
+      "stage": "research",
+      "completed_calls": 1,
+      "elapsed_ms": 8990
+    },
+    {
+      "stage": "generation",
+      "completed_calls": 2,
+      "elapsed_ms": 16183
+    },
+    {
+      "stage": "review",
+      "completed_calls": 3,
+      "elapsed_ms": 49010
+    }
+  ],
+  "checks": [
+    "Duplicate admission reuses the same job",
+    "Browser reloaded after admission; access code not persisted",
+    "Final result fetched through a short status request"
+  ],
+  "admission_status": 202,
+  "job_id": "wrun_41M90F5ZTH0GZC6FWWCB1042CZ",
+  "response": {
+    "outcome": "evidence_shortfall",
+    "message": "The Source passages could not establish matching geography, property segment, metric and Reporting period for this Quiz. Current markets also require a Reporting period within 90 days. No Quiz was published. Try a narrower Topic or an explicit historical period.",
+    "validation_check": "review_rejected",
+    "clarification_field": null,
+    "evidence_reason": "source_context",
+    "metadata": {
+      "generated_at": "2026-12-04T12:07:44.207794Z",
+      "elapsed_ms": 67652,
+      "deadline_seconds": 180,
+      "search_engine": "exa",
+      "calls": [
+        {
+          "stage": "scope",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 700,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 2646,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 313,
+            "completion_tokens": 88,
+            "total_tokens": 401,
+            "cost": 0.00063075,
+            "reasoning_tokens": 51
+          }
+        },
+        {
+          "stage": "research",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 1500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 4965,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 3094,
+            "completion_tokens": 596,
+            "total_tokens": 3690,
+            "cost": 0.0120025,
+            "reasoning_tokens": 167
+          }
+        },
+        {
+          "stage": "generation",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 10000,
+          "temperature": null,
+          "reasoning_effort": "medium",
+          "elapsed_ms": 33865,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 3441,
+            "completion_tokens": 5294,
+            "total_tokens": 8735,
+            "cost": 0.02640375,
+            "reasoning_tokens": 3721
+          }
+        },
+        {
+          "stage": "review",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 9000,
+          "temperature": null,
+          "reasoning_effort": "medium",
+          "elapsed_ms": 22927,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 7321,
+            "completion_tokens": 3611,
+            "total_tokens": 10932,
+            "cost": 0.02174025,
+            "reasoning_tokens": 2541
+          }
+        }
+      ],
+      "review_notice": "Model review is fallible and does not guarantee correctness."
+    }
+  },
+  "outcome": "failed",
+  "error": "The Source passages could not establish matching geography, property segment, metric and Reporting period for this Quiz. Current markets also require a Reporting period within 90 days. No Quiz was published. Try a narrower Topic or an explicit historical period.\n+ actual - expected\n\n+ 'evidence_shortfall'\n- 'success'\n",
+  "visible_error": "Market context couldn’t be verified\n\nThe Source passages could not establish matching geography, property segment, metric and Reporting period for this Quiz. Current markets also require a Reporting period within 90 days. No Quiz was published. Try a narrower Topic or an explicit historical period.\n\nYour Topic and settings are preserved. Generation starts only when you submit.\n\nPlay the saved example without a code or credits while generation is unavailable.",
+  "elapsed_ms": 72903
+}

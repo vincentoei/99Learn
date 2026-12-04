@@ -1,5 +1,5 @@
 {
-  "status": "hosted_fixture_passed_production_prepared",
+  "status": "production_deployed_workflow_verified_live_quiz_rejected",
   "limits": {
     "job_seconds": 180,
     "provider_call_seconds": 75,
@@ -20,5 +20,54 @@
     "frontend/next.config.ts": "4ed5560ebdd176175151095378a9d0a000454be84f090759eef1bad6418184e0",
     "frontend/package-lock.json": "3e37c74c20b28b9bffc5544daaa9b3e1e1f3b20e982e95d9783dfe1fc890a6dc"
   },
-  "source_note": "Runtime source committed before production deployment; exact commit recorded after commit."
+  "source_note": "Runtime commit was pushed before deployment; subsequent commit records verification evidence only.",
+  "runtime_commit": "3cb0762",
+  "deployments": {
+    "api": {
+      "id": "dpl_HmWDeKgHg4yz6NCaUE2WPMoyUkfU",
+      "url": "https://99learn-bgifflsar-vincent-oeis-projects.vercel.app",
+      "productionUrl": "https://99learn-api.vercel.app",
+      "readyState": "READY"
+    },
+    "web": {
+      "id": "dpl_7tTe1bxsdFnvQnTcLPbDxd2eLZEK",
+      "url": "https://99learn-aj2ufdkg0-vincent-oeis-projects.vercel.app",
+      "productionUrl": "https://99learn-web.vercel.app",
+      "readyState": "READY"
+    }
+  },
+  "public_checks": "hosted-public.json",
+  "live_check": {
+    "evidence": "live-current-ten.json",
+    "attempts": 1,
+    "paid_calls": 4,
+    "pipeline_elapsed_ms": 67652,
+    "browser_elapsed_ms": 72903,
+    "result": "evidence_shortfall",
+    "validation_check": "review_rejected",
+    "evidence_reason": "source_context",
+    "quiz_published": false,
+    "limitation": "The background workflow completed, but the original ten-Question request remains blocked by Source-context review."
+  },
+  "budget": {
+    "before": "budget-before-live.json",
+    "after": "budget-after-live.json",
+    "observed_usage_delta_usd": 0.06077725,
+    "limit_usd": 2.5,
+    "additional_live_attempts": 0
+  },
+  "temporary_project_cleanup": {
+    "approved_by_user": true,
+    "deleted": [
+      "99learn-jobs-api-140941",
+      "99learn-jobs-web-efa526"
+    ],
+    "command": "vercel project delete <name> --confirm-name <name> --scope vincent-oeis-projects",
+    "verified_absent_from_project_listing": true,
+    "production_projects_retained": [
+      "99learn-api",
+      "99learn-web"
+    ],
+    "recorded_at": "2026-12-04T12:10:56.668492+00:00"
+  }
 }

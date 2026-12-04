@@ -52,6 +52,33 @@ SDK currently includes CLI dependencies with remaining audit advisories; no
 forced major SDK downgrade was applied. The prototype does not expose its CLI.
 Production readiness is not inferred from a clean audit or from fixture success.
 
-Production deployments, temporary-project cleanup and the one bounded live
-provider attempt are recorded when observed. Fixture evidence is not a claim
-about live Question quality.
+## Production outcome
+
+Runtime commit `3cb0762` is deployed to both production projects. The prototype
+is available at <https://99learn-web.vercel.app/quiz?generation=durable>.
+[Release metadata](release.json) records deployment IDs and runtime hashes.
+
+The single authorized [live check](live-current-ten.json) used the original
+Singapore private residential prices request: ten Questions, easy, Singapore,
+current markets. It made four paid calls, survived browser reload, reused the
+same job on duplicate admission, and returned its result through a short status
+request. The pipeline took 67.652 seconds; browser observation took 72.903 seconds.
+Review rejected the Source context (`source_context` / `review_rejected`): the
+passages did not establish matching geography, property segment, metric and
+Reporting period. No Quiz was published. The browser probe therefore records
+`failed`; this is not a successful ten-Question generation. There was no timeout
+and no additional live attempt. The source-quality problem remains unresolved.
+
+[Before](budget-before-live.json) and [after](budget-after-live.json) key usage
+increased by US$0.06077725. The US$2.50 cap is unchanged, with approximately
+US$0.57837 remaining. [Public production checks](hosted-public.json) passed all
+three saved examples at mobile and desktop sizes, including Result, evidence,
+exports, reload, access-code enforcement and client asset secret checks. Those
+checks made no generation calls. An earlier check during deployment promotion
+timed out waiting for an example button; the full post-promotion run passed.
+
+After explicit user approval, both temporary fixture projects
+`99learn-jobs-api-140941` and `99learn-jobs-web-efa526` were deleted with Vercel's
+named-confirmation command. A subsequent project listing confirmed their absence
+and retained `99learn-api` and `99learn-web`. Fixture evidence demonstrates the
+background workflow beyond 90 seconds; it does not establish live Question quality.

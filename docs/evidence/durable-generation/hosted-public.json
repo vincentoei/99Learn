@@ -1,0 +1,93 @@
+{
+  "kind": "real_hosted_public_browser_check",
+  "checked_at": "2026-12-04T12:07:42.030Z",
+  "origin": "https://99learn-web.vercel.app",
+  "backend": "https://99learn-api.vercel.app",
+  "checks": [
+    "https://99learn-api.vercel.app: health and missing/invalid code enforcement passed",
+    "https://99learn-web.vercel.app: health and missing/invalid code enforcement passed",
+    "Actual hosted access failure visible, focused, input retained, saved recovery offered"
+  ],
+  "viewports": [
+    {
+      "width": 390,
+      "example_id": "valuation-fundamentals",
+      "saved_generation_time": "2026-12-04T05:56:13.482614Z",
+      "generation_requests": 0,
+      "horizontal_overflow": false,
+      "downloads": [
+        "quiz",
+        "result"
+      ],
+      "result": "1/5 (20%)",
+      "checks": "saved provenance, navigation, incomplete submit, hidden answers, Result, Source details, exports, reload"
+    },
+    {
+      "width": 390,
+      "example_id": "professional-skills",
+      "saved_generation_time": "2026-12-04T05:52:39.714551Z",
+      "generation_requests": 0,
+      "horizontal_overflow": false,
+      "downloads": [
+        "quiz",
+        "result"
+      ],
+      "result": "1/5 (20%)",
+      "checks": "saved provenance, navigation, incomplete submit, hidden answers, Result, Source details, exports, reload"
+    },
+    {
+      "width": 390,
+      "example_id": "buyer-objections",
+      "saved_generation_time": "2026-12-04T05:58:14.646655Z",
+      "generation_requests": 0,
+      "horizontal_overflow": false,
+      "downloads": [
+        "quiz",
+        "result"
+      ],
+      "result": "2/5 (40%)",
+      "checks": "saved provenance, navigation, incomplete submit, hidden answers, Result, Source details, exports, reload"
+    },
+    {
+      "width": 1280,
+      "example_id": "valuation-fundamentals",
+      "saved_generation_time": "2026-12-04T05:56:13.482614Z",
+      "generation_requests": 0,
+      "horizontal_overflow": false,
+      "downloads": [
+        "quiz",
+        "result"
+      ],
+      "result": "1/5 (20%)",
+      "checks": "saved provenance, navigation, incomplete submit, hidden answers, Result, Source details, exports, reload"
+    },
+    {
+      "width": 1280,
+      "example_id": "professional-skills",
+      "saved_generation_time": "2026-12-04T05:52:39.714551Z",
+      "generation_requests": 0,
+      "horizontal_overflow": false,
+      "downloads": [
+        "quiz",
+        "result"
+      ],
+      "result": "1/5 (20%)",
+      "checks": "saved provenance, navigation, incomplete submit, hidden answers, Result, Source details, exports, reload"
+    },
+    {
+      "width": 1280,
+      "example_id": "buyer-objections",
+      "saved_generation_time": "2026-12-04T05:58:14.646655Z",
+      "generation_requests": 0,
+      "horizontal_overflow": false,
+      "downloads": [
+        "quiz",
+        "result"
+      ],
+      "result": "2/5 (40%)",
+      "checks": "saved provenance, navigation, incomplete submit, hidden answers, Result, Source details, exports, reload"
+    }
+  ],
+  "client_assets_checked": 8,
+  "outcome": "passed"
+}

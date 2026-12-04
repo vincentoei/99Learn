@@ -1,5 +1,5 @@
 {
-  "status": "production_deployed_date_gate_passed_final_quiz_unverified",
+  "status": "production_deployed_date_fix_verified_ten_question_generation_still_times_out",
   "checks": {
     "api_tests": 201,
     "browser_tests": 30,
@@ -13,16 +13,18 @@
     "starting_limit": 2.5,
     "starting_usage": 1.69767958,
     "starting_remaining": 0.80232042,
-    "maximum_live_attempts": 2,
+    "maximum_live_attempts": 3,
     "stop_at_observed_increase": 0.25,
     "stop_if_remaining_below": 0.4,
     "automatic_retries": 0,
     "provider_limit_unchanged": true,
-    "actual_paid_attempts": 2,
-    "last_verified_usage": 1.75094358,
-    "last_verified_remaining": 0.74905642,
-    "observed_usage_increase": 0.053264,
-    "billing_note": "Key-level counters can lag and include concurrent requests; not an exact invoice."
+    "actual_paid_attempts": 3,
+    "last_verified_usage": 1.86085108,
+    "last_verified_remaining": 0.63914892,
+    "observed_usage_increase": 0.1631715,
+    "billing_note": "Key-level counters can lag and include concurrent requests; not an exact invoice.",
+    "additional_attempt_authorization": "Owner explicitly approved one additional controlled live check after two planned attempts.",
+    "further_paid_attempts": 0
   },
   "runtime_source_hashes": {
     "backend/main.py": "309a221e651a8f2c681adfe0f45a77276329d4fc5ca7c86c29a27d5b57723692",
@@ -60,5 +62,7 @@
     "observed": "No horizontal overflow; mode selection, required-period validation and focused error state checked."
   },
   "live_check": "hosted-attempt.json",
-  "production_logs": "hosted-log-verification.json"
+  "production_logs": "hosted-log-verification.json",
+  "live_follow_up": "hosted-follow-up.json",
+  "live_follow_up_production_logs": "hosted-follow-up-log-verification.json"
 }

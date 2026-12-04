@@ -1,0 +1,14 @@
+{
+  "kind": "production_logs_for_owner_authorized_follow_up",
+  "request_id": "vgrvf-1796383006262-ce52b30b0151",
+  "frontend_request_id": "vgrvf-1796383006255-ba9406a7f0d5",
+  "started_at": "2026-12-04T11:16:46.262Z",
+  "backend_http_status": 504,
+  "frontend_http_status": 504,
+  "function_duration_ms": 90011,
+  "provider_http_200_records": 5,
+  "last_provider_request_headers_at": "2026-12-04T11:17:59.801Z",
+  "source_page_http_200_records": 4,
+  "source_page_http_403_records": 1,
+  "interpretation": "The exact request passed source-date filtering and made five provider requests. The application deadline expired after 90 seconds. No successful ten-Question Quiz is claimed. Browser response capture separately timed out at 105 seconds; the response body and visible browser error were not retained."
+}

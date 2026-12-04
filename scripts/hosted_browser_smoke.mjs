@@ -40,6 +40,7 @@ const result = {
     "Observed outgoing POST /api/quizzes requests",
   checks: [],
   request: requestSettings,
+  network_failures: [],
 };
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({
@@ -53,6 +54,11 @@ page.on("request", (request) => {
     request.method() === "POST"
   ) {
     result.generation_requests++;
+  }
+});
+page.on("requestfailed", request => {
+  if (request.url() === `${origin}/api/quizzes` && request.method() === "POST") {
+    result.network_failures.push({error: request.failure()?.errorText ?? "unknown", at: new Date().toISOString()});
   }
 });
 try {
@@ -92,6 +98,7 @@ try {
   if (requestSettings.period) await page.getByLabel("Reporting period").fill(requestSettings.period);
   await page.getByLabel("Demo access code").fill(code);
   const started = Date.now();
+  result.generation_started_at = new Date(started).toISOString();
   const generated = page.waitForResponse(
     (response) =>
       response.url() === `${origin}/api/quizzes` &&
@@ -205,6 +212,11 @@ try {
 } catch (error) {
   result.outcome = "failed";
   result.error = error.message;
+  if (result.generation_started_at && !result.generation_elapsed_ms) result.generation_elapsed_ms = Date.now() - Date.parse(result.generation_started_at);
+  if (!page.isClosed()) {
+    const alert = page.getByRole("main").getByRole("alert");
+    if (await alert.isVisible().catch(() => false)) result.visible_error = await alert.innerText();
+  }
   process.exitCode = 1;
 } finally {
   await browser.close();

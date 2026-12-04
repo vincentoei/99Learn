@@ -80,3 +80,27 @@ and [after](budget-after-hosted.json) counters show US$0.74905642 remaining unde
 the unchanged US$2.50 cap. The observed increase across this work is US$0.053264;
 reporting delay/concurrent requests mean this is not an exact invoice. No
 additional paid attempt will run without the owner's authorization.
+
+## Owner-authorized final follow-up
+
+The owner explicitly approved one additional controlled live request, for three
+paid attempts total. [The follow-up](hosted-follow-up.json) sent the exact same
+ten/easy/Singapore inputs once, without retries. Chromium did not retain a
+response before its 105-second capture deadline.
+
+[Independent frontend/backend records](hosted-follow-up-log-verification.json)
+confirm **HTTP 504** from both projects and a **90.011-second** backend duration.
+Runtime logs show five successful provider HTTP responses/requests and four
+successful Source page fetches: the original missing-publication-date gate is
+fixed in this path, but generation/review reached the shared deadline. This
+release does **not** demonstrate a successful live ten-Question current-market
+Quiz. No timeout, call cap, quality gate or model setting was loosened to obtain
+a pass. The remaining live generation/latency limitation is explicit.
+
+[Final counters](budget-after-follow-up.json) show US$0.63914892 remaining under
+the unchanged US$2.50 cap; the observed increase from the initial snapshot is
+US$0.16317150. Counters can lag or include concurrent usage, so this is not an
+exact invoice. No more paid checks will run. The browser checker now also
+records request-failure events and visible UI errors when a response is lost;
+this observability improvement does not establish why these browser captures
+failed and is not presented as an app fix.

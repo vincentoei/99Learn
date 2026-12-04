@@ -167,7 +167,7 @@ async def test_topic_refinement_reaches_research_generation_and_review(monkeypat
         monkeypatch, payload={"refinement": "Focus on comparable sales"}
     )
     assert response.status_code == 200
-    assert len(calls) == 3
+    assert len(calls) == 4
     for call in calls:
         assert (
             json.loads(call["messages"][1]["content"])["refinement"]
@@ -264,7 +264,9 @@ async def test_rejected_ambiguous_quiz_is_repaired_and_independently_reviewed(
     assert len(calls) == 5
     repair = json.loads(calls[3]["messages"][1]["content"])
     assert repair["review"]["questions"][0]["single_answer"] is False
-    assert repair["sources"] == quiz["sources"]
+    assert [{**source, "context": None} for source in quiz["sources"]] == repair[
+        "sources"
+    ]
 
 
 @pytest.mark.asyncio

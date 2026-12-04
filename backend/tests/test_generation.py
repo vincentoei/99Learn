@@ -219,9 +219,9 @@ async def test_overall_deadline_cancels_provider_work(monkeypatch):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "payload", [{"count": 10}, {"difficulty": "hard"}, {"topic": "Mortgage law"}]
+    "payload", [{"count": 7}, {"difficulty": "expert"}, {"topic": "x"}]
 )
-async def test_out_of_slice_requests_make_zero_provider_requests(monkeypatch, payload):
+async def test_invalid_requests_make_zero_provider_requests(monkeypatch, payload):
     response, calls = await generate_with_fixture(monkeypatch, payload=payload)
     assert response.status_code == 422
     assert calls == []

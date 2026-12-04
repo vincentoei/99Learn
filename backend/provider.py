@@ -6,7 +6,7 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
-from models import CallRecord, FailureOutcome, ValidationCheck
+from models import CallRecord, FailureOutcome, ValidationCheck, ClarificationField
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 MAX_MODEL_CALLS = 5
@@ -20,9 +20,11 @@ class PipelineFailure(Exception):
         status: int = 502,
         *,
         validation_check: ValidationCheck | None = None,
+        clarification_field: ClarificationField | None = None,
     ):
         self.outcome, self.message, self.status = outcome, message, status
         self.validation_check = validation_check
+        self.clarification_field = clarification_field
 
 
 class OpenRouter:
@@ -77,9 +79,13 @@ class OpenRouter:
             payload["response_format"] = {
                 "type": "json_schema",
                 "json_schema": {
-                    "name": "candidate"
-                    if stage in ("generation", "repair")
-                    else "review",
+                    "name": (
+                        "candidate"
+                        if stage in ("generation", "repair")
+                        else "scope"
+                        if stage == "scope"
+                        else "review"
+                    ),
                     "strict": True,
                     "schema": schema
                     if isinstance(schema, dict)
@@ -206,7 +212,7 @@ class OpenRouter:
             ):
                 raise PipelineFailure(
                     "refused",
-                    "The provider refused this request. Refine the Topic within property valuation fundamentals before trying again.",
+                    "The provider refused this request. Refine the Topic within the property industry before trying again.",
                 )
             if choice.get("finish_reason") != "stop":
                 raise PipelineFailure(

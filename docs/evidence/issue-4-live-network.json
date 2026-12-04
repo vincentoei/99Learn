@@ -1,0 +1,287 @@
+{
+  "kind": "real_openrouter_attempt",
+  "request": {
+    "topic": "Current Singapore private residential property price index",
+    "count": 5,
+    "difficulty": "medium"
+  },
+  "attempted_at": "2026-12-04T01:51:14.884224+00:00",
+  "elapsed_ms": 7530,
+  "http_status": 422,
+  "provider_records": [
+    {
+      "http_status": 200,
+      "elapsed_ms": 3045,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 273,
+        "completion_tokens": 151,
+        "total_tokens": 424,
+        "cost": 0.00088425
+      },
+      "sources": [],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 273,
+          "completion_tokens": 151,
+          "total_tokens": 424,
+          "cost": 0.00088425
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "{\"in_domain\":true,\"location_dependent\":true,\"geography\":\"Singapore\",\"temporal_scope\":\"current\",\"requested_period\":null}",
+              "refusal": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 4481,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 3267,
+        "completion_tokens": 560,
+        "total_tokens": 3827,
+        "cost": 0.01197025
+      },
+      "sources": [
+        {
+          "id": "s-dc8349e0c08eb9a4",
+          "url": "https://www.propwise.sg/data/private-property-price-index/",
+          "title": "Private property price index Q3 2026: latest | Propwise.sg",
+          "retrieved_at": "2026-12-04T01:51:14.882756Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-8d16c0817acc9df8",
+              "text": "# Private property price index Q3 2026: latest\n\nURA's private residential price index for Q3 2026 is 222.5 (final), up 1.4% on Q2 2026 and up 3.4% on Q3 2025.\n\nAs at Q3 2026, released 23 Oct 2026. Next release expected 4 Jan 2027.\n\nPrivate home prices since 1990 URA price index for all private homes, Q1 2009 = 100. Quarterly.\n\n- Policy measures (select one for details)\n\nLatest: Private 222.5 (Q3 2026), up 3.4% on Q3 2025.\n\nThe index is a market average, not the price of any single home. Marked policy measures are shown for context only.\n\nTable view\n\n| Period | Private homes (URA price index) |\n| --- | --- |\n| Q3 2026 | 222.5 |\n| Q2 2026 | 219.4 |\n| Q1 2026 | 218.3 |\n| Q4 2025 | 216.4 |\n| Q3 2025 | 215.1 |\n| Q2 2025 | 213.2 |\n| Q1 2025 | 211.1 |\n| Q4 2024 | 209.4 |\n| Q3 2024 | 204.7 |"
+            },
+            {
+              "id": "p-5c229b7a105122a9",
+              "text": "Source: URA. Data to Q3 2026."
+            },
+            {
+              "id": "p-483e0a9091a92fed",
+              "text": "Private home prices since 1990: change on a year earlier URA private residential price index, % change on the same quarter a year earlier. Quarterly, from 1991."
+            },
+            {
+              "id": "p-9d9590db215fd268",
+              "text": "Latest: Private 3% (Q3 2026)."
+            },
+            {
+              "id": "p-bb55789710fc430c",
+              "text": "## Recent figures\n\nURA private residential price index, all private homes, last 12 quarters, newest first.\n\n| Quarter | Index | Change on the quarter | Change on a year earlier | Status |\n| --- | --- | --- | --- | --- |\n| Q3 2026 | 222.5 | +1.4% | +3.4% | Final |\n| Q2 2026 | 219.4 | +0.5% | +2.9% | Final |\n| Q1 2026 | 218.3 | +0.9% | +3.4% | Final |\n| Q4 2025 | 216.4 | +0.6% | +3.3% | Final |\n| Q3 2025 | 215.1 | +0.9% | +5.1% | Final |\n| Q2 2025 | 213.2 | +1.0% | +3.4% | Final |\n| Q1 2025 | 211.1 | +0.8% | +3.3% | Final |\n| Q4 2024 | 209.4 | +2.3% | +3.9% | Final |\n| Q3 2024 | 204.7 | -0.7% | +4.4% | Final |\n| Q2 2024 | 206.1 | +0.9% | +6.0% | Final |\n| Q1 2024 | 204.3 | +1.4% | +4.9% | Final |\n| Q4 2023 | 201.5 | +2.8% | +6.8% | Final |\n\n## What it measures\n\nThe URA private residential price index tracks how the prices of private homes, landed and non-landed, move across Singapore, quarter by quarter. URA adjusts it for the mix of homes sold, so a quarter with many city-centre deals does not by itself push the index up.\n\nThe index is set to 100 in its base quarter, the first quarter of 2009. A level on its own is not a price: it only means something next to another level.\n\n## How to read it\n\nRead the change, not the level. The change on the quarter shows the latest move; the change on a year earlier smooths out one-off quarters.\n\nURA publishes a flash estimate on the first working day after each quarter, from deals up to about the middle of the quarter\u2019s last month. It gives the change only. The final index follows a few weeks later and can differ from the flash.\n\nThe inde"
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-e384c69909974cd5",
+          "url": "https://data.gov.sg/datasets/d_97f8a2e995022d311c6c68cfda6d034c/view",
+          "title": "Private Residential Property Price Index (Base Quarter 2009-Q1 = 100), Quarterly | URA | data.gov.sg",
+          "retrieved_at": "2026-12-04T01:51:14.882756Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-7a2b84623428b857",
+              "text": "# Private Residential Property Price Index (Base Quarter 2009-Q1 = 100), Quarterly\n\nURA (Urban Redevelopment Authority)\n\nThe residential statistics were compiled from information in caveats lodged at the option stage with the Singapore Land Registry, supplemented with Stamp Duty data from the Inland Revenue Authority of Singapore, as well as data provided by developers for new sales. A caveat is normally lodged by a purchaser to protect his/her interest of a property shortly after the option to purchase is exercised. The prices in 2009-Q1 are used as the base reference price of the index. The indices are compiled based on a Stratified Hedonic Regression method. The value of properties transacted in the past 5 quarters are used as weights. The weights are revised every 3 years. The latest revision was in 2015-Q1.\n\nData from Q1 1975 to Q3 2026\n\nLast updated 1 month ago (23 Oct 2026)\n\nData from Q1 1975 to Q3 2026\n\nLast updated 1 month ago (23 Oct 2026)\n\n## Data explorer\n\n### PrivateResidentialPropertyPriceIndexBaseQuarter2009Q1100Quarterly.csv (621 rows, 15.5 KB)"
+            },
+            {
+              "id": "p-3628ec164065ad03",
+              "text": "This dataset can be reused and cited in research publications.\n\nUrban Redevelopment Authority. (2016). Private Residential Property Price Index (Base Quarter 2009-Q1 = 100), Quarterly (2026) [Dataset]. data.gov.sg. Retrieved December 3, 2026 from https://data.gov.sg/datasets/d_97f8a2e995022d311c6c68cfda6d034c/view"
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-6e9e067cb6029e82",
+          "url": "https://www.ura.gov.sg/news/media/pr26-69/",
+          "title": "Release of flash estimate for 3rd Quarter 2026 private residential property price index | Urban Redevelopment Authority (URA)",
+          "retrieved_at": "2026-12-04T01:51:14.882756Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-14bde0843684a30b",
+              "text": "# Release of flash estimate for 3rd Quarter 2026 private residential property price index\n\n1 October 2026\n\n- The overall private residential property price index increased by 1.4% in 3rd Quarter 2026, compared to an increase of 0.5% in 2nd Quarter 2026. For the first three quarters of 2026, the property price index increased by an average of 0.9% per quarter, unchanged from the average quarterly increase over the same period in 2025.\n- To cater to housing demand and maintain market stability, the Government is sustaining a high level of private housing supply through the Government Land Sales Programme. A total of 4,745 private residential units will be launched under the Confirmed List in the second half of 2026, bringing the full-year Confirmed List supply to 9,320 units, more than 50% above the annual average over the past 10 years. This will bring the total supply of private residential units (including Executive Condominium units) expected to be completed over the next few years to around 60,600.\n- The macroeconomic outlook remains highly uncertain, including for global and domestic interest rates. Households are advised to exercise prudence when purchasing property and taking out mortgage loans.\n\n1. The Urban Redevelopment Authority (URA) released the flash estimate of the private residential property price index for 3rd Quarter 2026 today.\n2. The flash estimate of the private residential property price index increased by 1.4% on a quarter-to-quarter basis in 3rd Quarter 2026, compared to the 0.5% increase in the previous quarter (see Annex A [PDF, 151.05 KB] (opens i"
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-0f512b2bb2781ed2",
+          "url": "https://www.era.com.sg/press-release/commentary-on-uras-quarterly-report-3q2026",
+          "title": "3Q 2026 URA Real Estate Statistics: Prices Continue to Climb Despite Lower Transactions in Quarter; Fuelled by Landed and OCR (Non-Landed) Market Segments | ERA Singapore Press Release",
+          "retrieved_at": "2026-12-04T01:51:14.882756Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-c984611f8411933d",
+              "text": "# 3Q 2026 URA Real Estate Statistics: Prices Continue to Climb Despite Lower Transactions in Quarter; Fuelled by Landed and OCR (Non-Landed) Market Segments\n\n- ERA Singapore\n- 10 min read\n- PressRelease\n- 23 Oct 2026\n\nAccording to the Urban Redevelopment Authority (URA), private home prices rose 1.4% quarter-on-quarter (q-o-q) in 3Q 2026, continuing the steady growth seen in the previous quarter\u2019s 0.5% increase. The Private Property Price Index (PPI) now stands at 222.5. \n\nAverage quarterly PPI growth now stands at 0.9%, in line with the corresponding period in 2025.\n\nMeanwhile, total private home transactions fell to 5,146 units, down 16.3% q-o-q. This marks the lowest number of transactions in a quarter for 2026, and the lowest observed since 2Q 2025. \n\nPrice index growth in the quarter could be attributed to the launch of highly anticipated projects such as Amberwood at Holland, Dunearn House, and Lentor Gardens Residences. The latter two projects received a positive reception, selling over two-thirds of their available stock and helping drive price growth."
+            },
+            {
+              "id": "p-4ec1aae00462e4e8",
+              "text": "In September, new sales shifted toward higher price brackets: homes priced below $2.5 million made up 38.8% of new non-landed private home sales, excluding ECs, down from 60.3% in August."
+            },
+            {
+              "id": "p-41ab7536e37612b1",
+              "text": "\u201cDespite a more modest increase in prices observed in 2Q 2026 and 1H 2026 overall, resulting in lower launch volume and homebuyer activity due to seasonal factors such as the Chinese New Year holidays, as well as the June school holidays, we have witnessed an uptick in prices in the latest quarter (3Q 2026). \n\nIn 3Q 2026, the URA price index rose 1.4% even as sales volume fell quarter-on-quarter. \n\n\u201cPrice gains in landed homes and non-landed properties in the Outside Central Region supported the increase, with prices rising 2.9% and 2.3%, respectively. This suggests that demand remained firm for certain segments and locations, even as fewer homes changed hands overall,\u201d said Marcus Chu, Chief Executive Officer, ERA Singapore."
+            },
+            {
+              "id": "p-f704d079b53984c4",
+              "text": "Landed home prices also rose 2.9% q-o-q in 3Q 2026, continuing the 2.5% growth seen in the previous quarter."
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-ddad8ead7d692bd7",
+          "url": "https://thefinance.sg/2026/12/02/private-home-prices-since-1990-222-before-inflation-158-after/",
+          "title": "Private Home Prices Since 1990: 222 Before Inflation, 158 After",
+          "retrieved_at": "2026-12-04T01:51:14.882756Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-4dc648b09c8f1567",
+              "text": "Private Home Prices Since 1990: 222 Before Inflation, 158 After\n\n Private Home Prices Since 1990: 222 Before Inflation, 158 After\n\n By Singapore Property Blog \u2022 December 2, 2026\n\nURA's private home price index has risen to 222.5 since 1990, but after consumer prices the rise is smaller. Both lines on one chart. URA\u2019s private home price index reads 222.5 for Q3 2026 (final), with Q1 2009 set at 100. Divide it by consumer prices and the reading falls to 157.8. The gap between the two numbers is what inflation took. Chart: Propwise.sg ..."
+            }
+          ],
+          "context": null
+        }
+      ],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 3267,
+          "completion_tokens": 560,
+          "total_tokens": 3827,
+          "cost": 0.01197025
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "Here are the latest **Singapore private residential property price index** figures from URA\u2019s official data, current as of **4 Dec 2026**:\n\n| Quarter | Index (Q1 2009 = 100) | QoQ change | YoY change |\n|---|---:|---:|---:|\n| **Q3 2026** | **222.5** | **+1.4%** | **+3.4%** |\n| Q2 2026 | 219.4 | +0.5% | +2.9% |\n| Q1 2026 | 218.3 | +0.9% | +3.4% |\n| Q4 2025 | 216.4 | +0.6% | +3.3% |\n| Q3 2025 | 215.1 | +0.9% | +5.1% |\n\nKey points:\n- The **latest final reading is 222.5 for Q3 2026**, released on **23 Oct 2026**.  \n- URA reported the index **rose 1.4% quarter-on-quarter** in Q3 2026, after **+0.5% in Q2 2026**.  \n- The official dataset covers **Q1 1975 to Q3 2026** and is based on a hedonic regression methodology using caveat, stamp duty, and developer sales data.  \n\nSources: [data.gov.sg](https://data.gov.sg/datasets/d_97f8a2e995022d311c6c68cfda6d034c/view), [ura.gov.sg](https://www.ura.gov.sg/news/media/pr26-69/), [propwise.sg](https://www.propwise.sg/data/private-property-price-index/)",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.propwise.sg/data/private-property-price-index/",
+                    "title": "Private property price index Q3 2026: latest | Propwise.sg",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "# Private property price index Q3 2026: latest\n\nURA's private residential price index for Q3 2026 is 222.5 (final), up 1.4% on Q2 2026 and up 3.4% on Q3 2025.\n\nAs at Q3 2026, released 23 Oct 2026. Next release expected 4 Jan 2027.\n\nPrivate home prices since 1990 URA price index for all private homes, Q1 2009 = 100. Quarterly.\n\n- Policy measures (select one for details)\n\nLatest: Private 222.5 (Q3 2026), up 3.4% on Q3 2025.\n\nThe index is a market average, not the price of any single home. Marked policy measures are shown for context only.\n\nTable view\n\n| Period | Private homes (URA price index) |\n| --- | --- |\n| Q3 2026 | 222.5 |\n| Q2 2026 | 219.4 |\n| Q1 2026 | 218.3 |\n| Q4 2025 | 216.4 |\n| Q3 2025 | 215.1 |\n| Q2 2025 | 213.2 |\n| Q1 2025 | 211.1 |\n| Q4 2024 | 209.4 |\n| Q3 2024 | 204.7 |\n\n...\n\nSource: URA. Data to Q3 2026.\n\n...\n\nPrivate home prices since 1990: change on a year earlier URA private residential price index, % change on the same quarter a year earlier. Quarterly, from 1991.\n\n...\n\nLatest: Private 3% (Q3 2026).\n\n...\n\n## Recent figures\n\nURA private residential price index, all private homes, last 12 quarters, newest first.\n\n| Quarter | Index | Change on the quarter | Change on a year earlier | Status |\n| --- | --- | --- | --- | --- |\n| Q3 2026 | 222.5 | +1.4% | +3.4% | Final |\n| Q2 2026 | 219.4 | +0.5% | +2.9% | Final |\n| Q1 2026 | 218.3 | +0.9% | +3.4% | Final |\n| Q4 2025 | 216.4 | +0.6% | +3.3% | Final |\n| Q3 2025 | 215.1 | +0.9% | +5.1% | Final |\n| Q2 2025 | 213.2 | +1.0% | +3.4% | Final |\n| Q1 2025 | 211.1 | +0.8% | +3.3% | Final |\n| Q4 2024 | 209.4 | +2.3% | +3.9% | Final |\n| Q3 2024 | 204.7 | -0.7% | +4.4% | Final |\n| Q2 2024 | 206.1 | +0.9% | +6.0% | Final |\n| Q1 2024 | 204.3 | +1.4% | +4.9% | Final |\n| Q4 2023 | 201.5 | +2.8% | +6.8% | Final |\n\n## What it measures\n\nThe URA private residential price index tracks how the prices of private homes, landed and non-landed, move across Singapore, quarter by quarter. URA adjusts it for the mix of homes sold, so a quarter with many city-centre deals does not by itself push the index up.\n\nThe index is set to 100 in its base quarter, the first quarter of 2009. A level on its own is not a price: it only means something next to another level.\n\n## How to read it\n\nRead the change, not the level. The change on the quarter shows the latest move; the change on a year earlier smooths out one-off quarters.\n\nURA publishes a flash estimate on the first working day after each quarter, from deals up to about the middle of the quarter\u2019s last month. It gives the change only. The final index follows a few weeks later and can differ from the flash.\n\nThe index covers the whole private market. Landed homes and the three regions (core central, rest of central and outside central) each have their own index, on the charts page.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://data.gov.sg/datasets/d_97f8a2e995022d311c6c68cfda6d034c/view",
+                    "title": "Private Residential Property Price Index (Base Quarter 2009-Q1 = 100), Quarterly | URA | data.gov.sg",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "# Private Residential Property Price Index (Base Quarter 2009-Q1 = 100), Quarterly\n\nURA (Urban Redevelopment Authority)\n\nThe residential statistics were compiled from information in caveats lodged at the option stage with the Singapore Land Registry, supplemented with Stamp Duty data from the Inland Revenue Authority of Singapore, as well as data provided by developers for new sales. A caveat is normally lodged by a purchaser to protect his/her interest of a property shortly after the option to purchase is exercised. The prices in 2009-Q1 are used as the base reference price of the index. The indices are compiled based on a Stratified Hedonic Regression method. The value of properties transacted in the past 5 quarters are used as weights. The weights are revised every 3 years. The latest revision was in 2015-Q1.\n\nData from Q1 1975 to Q3 2026\n\nLast updated 1 month ago (23 Oct 2026)\n\nData from Q1 1975 to Q3 2026\n\nLast updated 1 month ago (23 Oct 2026)\n\n## Data explorer\n\n### PrivateResidentialPropertyPriceIndexBaseQuarter2009Q1100Quarterly.csv (621 rows, 15.5 KB)\n\n...\n\nThis dataset can be reused and cited in research publications.\n\nUrban Redevelopment Authority. (2016). Private Residential Property Price Index (Base Quarter 2009-Q1 = 100), Quarterly (2026) [Dataset]. data.gov.sg. Retrieved December 3, 2026 from https://data.gov.sg/datasets/d_97f8a2e995022d311c6c68cfda6d034c/view",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.ura.gov.sg/news/media/pr26-69/",
+                    "title": "Release of flash estimate for 3rd Quarter 2026 private residential property price index | Urban Redevelopment Authority (URA)",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "# Release of flash estimate for 3rd Quarter 2026 private residential property price index\n\n1 October 2026\n\n- The overall private residential property price index increased by 1.4% in 3rd Quarter 2026, compared to an increase of 0.5% in 2nd Quarter 2026. For the first three quarters of 2026, the property price index increased by an average of 0.9% per quarter, unchanged from the average quarterly increase over the same period in 2025.\n- To cater to housing demand and maintain market stability, the Government is sustaining a high level of private housing supply through the Government Land Sales Programme. A total of 4,745 private residential units will be launched under the Confirmed List in the second half of 2026, bringing the full-year Confirmed List supply to 9,320 units, more than 50% above the annual average over the past 10 years. This will bring the total supply of private residential units (including Executive Condominium units) expected to be completed over the next few years to around 60,600.\n- The macroeconomic outlook remains highly uncertain, including for global and domestic interest rates. Households are advised to exercise prudence when purchasing property and taking out mortgage loans.\n\n1. The Urban Redevelopment Authority (URA) released the flash estimate of the private residential property price index for 3rd Quarter 2026 today.\n2. The flash estimate of the private residential property price index increased by 1.4% on a quarter-to-quarter basis in 3rd Quarter 2026, compared to the 0.5% increase in the previous quarter (see Annex A [PDF, 151.05 KB] (opens in new tab) and Annex B [PDF, 196.06 KB] (opens in new tab)). Sale transaction volume decreased by about 30% on a quarter-on-quarter basis in 3rd Quarter 2026 1.\n3. Prices of non-landed private residential properties increased by 0.9%, compared to the 0.1% decrease in the previous quarter. Prices of non-landed private residential properties in the Core Central Region decreased by 0.1%, compared to the 1.8% increase in the previous quarter. Prices in the Rest of Central Region increased by 0.2%, compared to the 1.2% decrease in the previous quarter. Prices in the Outside Central Region increased by 2.2%, compared to the 0.1% decrease in the previous quarter. For landed properties, prices increased by 2.8% in 3rd Quarter 2026, compared to the 2.5% increase in the previous quarter (see Annex C [PDF, 140.56 KB] (opens in new tab)).\n4. The flash estimates are compiled based on transaction prices submitted for stamp duty payment and data on units sold by developers up till mid-September. The statistics will be updated on 23 October 2026 when URA releases its full set of real estate statistics for 3rd Quarter 2026. Past data have shown that the flash estimates may differ from actual changes. The public is advised to interpret the flash estimates with caution.\n\n 1 Sale transaction volume (up to mid-September) totalled 4,296 in 3rd Quarter 2026, compared to 6,148 in 2nd Quarter 2026. On a year-to-date basis, sale transaction volume totalled 15,857, compared to 19,793 for the corresponding period in 2025.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.era.com.sg/press-release/commentary-on-uras-quarterly-report-3q2026",
+                    "title": "3Q 2026 URA Real Estate Statistics: Prices Continue to Climb Despite Lower Transactions in Quarter; Fuelled by Landed and OCR (Non-Landed) Market Segments | ERA Singapore Press Release",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "# 3Q 2026 URA Real Estate Statistics: Prices Continue to Climb Despite Lower Transactions in Quarter; Fuelled by Landed and OCR (Non-Landed) Market Segments\n\n- ERA Singapore\n- 10 min read\n- PressRelease\n- 23 Oct 2026\n\nAccording to the Urban Redevelopment Authority (URA), private home prices rose 1.4% quarter-on-quarter (q-o-q) in 3Q 2026, continuing the steady growth seen in the previous quarter\u2019s 0.5% increase. The Private Property Price Index (PPI) now stands at 222.5. \n\nAverage quarterly PPI growth now stands at 0.9%, in line with the corresponding period in 2025.\n\nMeanwhile, total private home transactions fell to 5,146 units, down 16.3% q-o-q. This marks the lowest number of transactions in a quarter for 2026, and the lowest observed since 2Q 2025. \n\nPrice index growth in the quarter could be attributed to the launch of highly anticipated projects such as Amberwood at Holland, Dunearn House, and Lentor Gardens Residences. The latter two projects received a positive reception, selling over two-thirds of their available stock and helping drive price growth.\n\n...\n\nIn September, new sales shifted toward higher price brackets: homes priced below $2.5 million made up 38.8% of new non-landed private home sales, excluding ECs, down from 60.3% in August.\n\n...\n\n\u201cDespite a more modest increase in prices observed in 2Q 2026 and 1H 2026 overall, resulting in lower launch volume and homebuyer activity due to seasonal factors such as the Chinese New Year holidays, as well as the June school holidays, we have witnessed an uptick in prices in the latest quarter (3Q 2026). \n\nIn 3Q 2026, the URA price index rose 1.4% even as sales volume fell quarter-on-quarter. \n\n\u201cPrice gains in landed homes and non-landed properties in the Outside Central Region supported the increase, with prices rising 2.9% and 2.3%, respectively. This suggests that demand remained firm for certain segments and locations, even as fewer homes changed hands overall,\u201d said Marcus Chu, Chief Executive Officer, ERA Singapore.\n\n...\n\nLanded home prices also rose 2.9% q-o-q in 3Q 2026, continuing the 2.5% growth seen in the previous quarter.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://thefinance.sg/2026/12/02/private-home-prices-since-1990-222-before-inflation-158-after/",
+                    "title": "Private Home Prices Since 1990: 222 Before Inflation, 158 After",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "Private Home Prices Since 1990: 222 Before Inflation, 158 After\n\n Private Home Prices Since 1990: 222 Before Inflation, 158 After\n\n By Singapore Property Blog \u2022 December 2, 2026\n\nURA's private home price index has risen to 222.5 since 1990, but after consumer prices the rise is smaller. Both lines on one chart. URA\u2019s private home price index reads 222.5 for Q3 2026 (final), with Q1 2009 set at 100. Divide it by consumer prices and the reading falls to 157.8. The gap between the two numbers is what inflation took. Chart: Propwise.sg ...",
+                    "uncited": true
+                  }
+                }
+              ],
+              "refusal": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "response": {
+    "outcome": "evidence_shortfall",
+    "message": "Search returned no qualifying Source passages for a complete Quiz. Current markets require verified Publication dates within 90 days. Refine the Topic, geography or period before trying again.",
+    "validation_check": null,
+    "metadata": {
+      "generated_at": "2026-12-04T01:51:14.883784Z",
+      "elapsed_ms": 7528,
+      "deadline_seconds": 90.0,
+      "search_engine": "exa",
+      "calls": [
+        {
+          "stage": "scope",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 700,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 3046,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 273,
+            "completion_tokens": 151,
+            "total_tokens": 424,
+            "cost": 0.00088425
+          }
+        },
+        {
+          "stage": "research",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 1500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 4481,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 3267,
+            "completion_tokens": 560,
+            "total_tokens": 3827,
+            "cost": 0.01197025
+          }
+        }
+      ],
+      "review_notice": "Model review is fallible and does not guarantee correctness."
+    }
+  }
+}

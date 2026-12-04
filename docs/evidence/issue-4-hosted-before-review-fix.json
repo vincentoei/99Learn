@@ -1,0 +1,699 @@
+{
+  "kind": "real_hosted_preview_browser_with_live_provider",
+  "head": "96088586628316cb673a791e492a6f69d2bf9b8b",
+  "checked_at": "2026-12-04T02:46:43.781Z",
+  "frontend": "https://99learn-6gz97sv5l-vincent-oeis-projects.vercel.app",
+  "backend": "https://99learn-8epxl363w-vincent-oeis-projects.vercel.app",
+  "deployments": {
+    "api": "dpl_7PAsPM5tFZMcSG7NUhtG31hMc21Q",
+    "web": "dpl_35A4Pfor2ZNkz5qoZNWMjZaRJbuW"
+  },
+  "preflight": [
+    "api health 200 JSON",
+    "rewrite health 200 JSON",
+    "Missing/invalid demo codes denied through hosted rewrite; unsupported count rejected with valid code"
+  ],
+  "scenarios": [
+    {
+      "name": "ten",
+      "request": {
+        "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+        "count": 10,
+        "difficulty": "medium"
+      },
+      "attempts": [
+        {
+          "label": "generation",
+          "status": 200,
+          "elapsed_ms": 22885,
+          "response": {
+            "outcome": "success",
+            "quiz": {
+              "questions": [
+                {
+                  "id": "q1",
+                  "text": "Which valuation approach views property value as the land value plus the cost to reconstruct the building new, minus accrued depreciation?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "Sales comparison approach"
+                    },
+                    {
+                      "id": "B",
+                      "text": "Income approach"
+                    },
+                    {
+                      "id": "C",
+                      "text": "Cost approach"
+                    },
+                    {
+                      "id": "D",
+                      "text": "Gross rent multiplier approach"
+                    }
+                  ],
+                  "correct_choice_id": "C",
+                  "explanation": "The cost approach is defined as the value of land as if vacant plus the cost to reconstruct the building new, less accrued depreciation.",
+                  "citations": [
+                    {
+                      "source_id": "s-ae4afe211f0a1938",
+                      "passage_id": "p-b4f9873fa6be195d",
+                      "quote": "The Cost Approach views value as the combination of: \nthe value of the land as if vacant; and \nthe cost to reconstruct the appraised building as new on the date of value, less the accrued depreciation the \nbuilding suffers in comparison with a new"
+                    }
+                  ]
+                },
+                {
+                  "id": "q2",
+                  "text": "A buyer is comparing a subject property with similar recent sales and makes dollar adjustments for differences in features. Which principle best supports this method?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "Principle of conformity only"
+                    },
+                    {
+                      "id": "B",
+                      "text": "Principle of substitution"
+                    },
+                    {
+                      "id": "C",
+                      "text": "Principle of highest and best use only"
+                    },
+                    {
+                      "id": "D",
+                      "text": "Principle of supply and demand only"
+                    }
+                  ],
+                  "correct_choice_id": "B",
+                  "explanation": "The sales comparison approach is based on the principle of substitution, meaning a buyer will not pay more for the subject than for a comparable property.",
+                  "citations": [
+                    {
+                      "source_id": "s-f0203930fab04661",
+                      "passage_id": "p-9080f87dd915be26",
+                      "quote": "The sales comparison approach, also known as the market data approach, is used for almost all properties. It also serves as the basis for a broker's opinion of value. It is based on the principle of substitution-- that a buyer will pay no more for the subject property than would be sufficient to purchase a comparable property-and contribution-- that specific characteristics add value to a property.\n\nThe sales comparison approach is widely used because it takes into account the subject property's specific amenities in relation to competing properties. In addition, because of the currency of its data, the approach incorporates present market realities.\n\nThe sales comparison approach is limited in that every property is unique. As a result, it is difficult to find good comparables, especially for special-purpose properties. In addition, the market must be active; otherwise, sale prices lack currency and reliability.\n\nSteps in \nthe approach The sales comparison approach consists of comparing sale prices of recently sold \nproperties that are comparable with the subject, and making dollar adjustments to \nthe price of each comparable to account for competitive differences with the \nsubject. After identifying the adjusted value of each comparable, the appraiser \nweights the reliability of each comparable and the factors underlying how the \nadjustments were made. The weighting yields a final value range based on the \nmost reliable factors in the analysis. \n\n### Exhibit 16.4 Steps in the Sales Comparison Approach\n\n1. Identify comparable sales. \n2. Compare comparables to the subject a"
+                    }
+                  ]
+                },
+                {
+                  "id": "q3",
+                  "text": "Why is the sales comparison approach widely used in property valuation?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "It ignores property-specific features and focuses only on replacement cost"
+                    },
+                    {
+                      "id": "B",
+                      "text": "It is designed only for special-purpose buildings"
+                    },
+                    {
+                      "id": "C",
+                      "text": "It requires no market data or recent sales"
+                    },
+                    {
+                      "id": "D",
+                      "text": "It accounts for the subject property's specific amenities relative to competing properties and uses current market data"
+                    }
+                  ],
+                  "correct_choice_id": "D",
+                  "explanation": "The passage states that the sales comparison approach is widely used because it considers the subject property's specific amenities relative to competing properties and incorporates present market realities through current data.",
+                  "citations": [
+                    {
+                      "source_id": "s-f0203930fab04661",
+                      "passage_id": "p-9080f87dd915be26",
+                      "quote": "The sales comparison approach, also known as the market data approach, is used for almost all properties. It also serves as the basis for a broker's opinion of value. It is based on the principle of substitution-- that a buyer will pay no more for the subject property than would be sufficient to purchase a comparable property-and contribution-- that specific characteristics add value to a property.\n\nThe sales comparison approach is widely used because it takes into account the subject property's specific amenities in relation to competing properties. In addition, because of the currency of its data, the approach incorporates present market realities.\n\nThe sales comparison approach is limited in that every property is unique. As a result, it is difficult to find good comparables, especially for special-purpose properties. In addition, the market must be active; otherwise, sale prices lack currency and reliability.\n\nSteps in \nthe approach The sales comparison approach consists of comparing sale prices of recently sold \nproperties that are comparable with the subject, and making dollar adjustments to \nthe price of each comparable to account for competitive differences with the \nsubject. After identifying the adjusted value of each comparable, the appraiser \nweights the reliability of each comparable and the factors underlying how the \nadjustments were made. The weighting yields a final value range based on the \nmost reliable factors in the analysis. \n\n### Exhibit 16.4 Steps in the Sales Comparison Approach\n\n1. Identify comparable sales. \n2. Compare comparables to the subject a"
+                    }
+                  ]
+                },
+                {
+                  "id": "q4",
+                  "text": "When developing a value indication using the sales comparison approach, which factor is explicitly listed as important?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "The building's age alone"
+                    },
+                    {
+                      "id": "B",
+                      "text": "The availability and reliability of sales data and transaction reporting"
+                    },
+                    {
+                      "id": "C",
+                      "text": "The owner's financing terms only"
+                    },
+                    {
+                      "id": "D",
+                      "text": "The original purchase price of the subject property"
+                    }
+                  ],
+                  "correct_choice_id": "B",
+                  "explanation": "The HUD passage states that the sales comparison approach relies on the availability of sales data, the volume of transactions, and the reliability of reporting transaction data.",
+                  "citations": [
+                    {
+                      "source_id": "s-2d27ecc6a2d589b0",
+                      "passage_id": "p-34396080a8088876",
+                      "quote": "This approach relies on: o the availability of sales data o the volume of transactions o the reliability of reporting the transaction data confirmed and developed under this approach When developing a value indication by the sales comparison"
+                    }
+                  ]
+                },
+                {
+                  "id": "q5",
+                  "text": "Which statement best describes a key strength of the cost approach?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "It is most accurate for properties with new improvements and known development costs"
+                    },
+                    {
+                      "id": "B",
+                      "text": "It works best only when there are many recent sales of identical homes"
+                    },
+                    {
+                      "id": "C",
+                      "text": "It eliminates the need to measure depreciation"
+                    },
+                    {
+                      "id": "D",
+                      "text": "It is based solely on rental income expectations"
+                    }
+                  ],
+                  "correct_choice_id": "A",
+                  "explanation": "The cost approach is most often used for recently built properties where actual development and construction costs are known, and it is accurate for properties with new improvements.",
+                  "citations": [
+                    {
+                      "source_id": "s-f0203930fab04661",
+                      "passage_id": "p-99be2de65ab38d96",
+                      "quote": "The cost approach is most often used for recently built properties where the actual costs of development and construction are known. It is also used for special-purpose buildings which cannot be valued by the other methods because of lack of comparable sales or income data.\n\nThe strengths of the cost approach are that it:\n\n provides an upper limit for the subject's value based on the undepreciated cost of reproducing the improvements  is very accurate for a property with new improvements which are the"
+                    }
+                  ]
+                },
+                {
+                  "id": "q6",
+                  "text": "What is one limitation of the cost approach?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "It cannot be used for any property with improvements"
+                    },
+                    {
+                      "id": "B",
+                      "text": "It always understates market value"
+                    },
+                    {
+                      "id": "C",
+                      "text": "The cost to create improvements is not necessarily the same as market value, and depreciation is difficult to measure"
+                    },
+                    {
+                      "id": "D",
+                      "text": "It depends entirely on buyer preferences rather than physical characteristics"
+                    }
+                  ],
+                  "correct_choice_id": "C",
+                  "explanation": "The passage says a limitation is that the cost to create improvements is not necessarily market value, and depreciation is difficult to measure, especially for older buildings.",
+                  "citations": [
+                    {
+                      "source_id": "s-f0203930fab04661",
+                      "passage_id": "p-55b22764b811ad42",
+                      "quote": "The limitations of the cost approach are that:\n\n the cost to create improvements is not necessarily the same as market value  depreciation is difficult to measure, especially for older buildings"
+                    }
+                  ]
+                },
+                {
+                  "id": "q7",
+                  "text": "In sales comparison analysis, what is the usual adjustment method for relevant physical characteristics?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "Only percentage adjustments are used and never converted"
+                    },
+                    {
+                      "id": "B",
+                      "text": "Only verbal adjustments are used"
+                    },
+                    {
+                      "id": "C",
+                      "text": "Adjustments are made only after the final value is determined"
+                    },
+                    {
+                      "id": "D",
+                      "text": "Dollar adjustments are commonly made, and percentage adjustments are frequently converted to a dollar amount"
+                    }
+                  ],
+                  "correct_choice_id": "D",
+                  "explanation": "The passage states that dollar adjustments are commonly made for relevant physical characteristics, and percentage adjustments are frequently converted to a dollar amount.",
+                  "citations": [
+                    {
+                      "source_id": "s-fe250c3159a2184a",
+                      "passage_id": "p-a9f8b138357775bb",
+                      "quote": "Dollar adjustments. Adjustments for relevant physical characteristics are commonly made in terms of dollars. Percentage adjustments are frequently converted to a dollar amount."
+                    },
+                    {
+                      "source_id": "s-fe250c3159a2184a",
+                      "passage_id": "p-337e3e39cc16f95d",
+                      "quote": "A. Percentage adjustments. These are often used to reflect changes in"
+                    }
+                  ]
+                },
+                {
+                  "id": "q8",
+                  "text": "Which combination best reflects how agents determine an asking price for a property?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "Recent sales of similar properties, property condition, and local market trends"
+                    },
+                    {
+                      "id": "B",
+                      "text": "Only the seller's original purchase price and tax records"
+                    },
+                    {
+                      "id": "C",
+                      "text": "Only the square footage and color of the exterior"
+                    },
+                    {
+                      "id": "D",
+                      "text": "Only the opinion of the nearest neighbor"
+                    }
+                  ],
+                  "correct_choice_id": "A",
+                  "explanation": "The passage says agents use comparable sales data, property condition assessment, and local market trends to determine asking price.",
+                  "citations": [
+                    {
+                      "source_id": "s-a0c96a2262dd523d",
+                      "passage_id": "p-86621e144815d9b0",
+                      "quote": "Real estate agents use a combination of market analysis, comparable sales data, property condition assessment, and local market trends to determine the asking price for a property. They begin by assessing the current real estate market conditions, including supply and demand dynamics, interest rates, and economic factors that can impact property values. They research recent sales of similar properties (comps) in the area to gauge the market value of the property. This involves looking at factors such as size, location, amenities, and condition.\n\nAgents evaluate the condition of the property, including any upgrades or renovations that may increase its value. They also consider any issues or repairs that may need to be addressed before listing. They stay updated on local market trends, such as buyer preferences, neighborhood developments, and pricing trends. This information helps them fine-tune their pricing strategy.\n\nAgents also take into account the seller's goals and timeline. For example, a seller who wants to sell quickly may price the property more competitively, while someone who can afford to wait may set a higher asking price.\n\nBased on all the data gathered, agents may make adjustments to the initial price recommendation. This could involve adjusting for market conditions, property uniqueness, or other factors that may impact the property's value.\n\nBy combining these factors, real estate agents aim to set an asking price that attracts potential buyers, maximizes the seller's profit, and reflects the true market value of the property."
+                    }
+                  ]
+                },
+                {
+                  "id": "q9",
+                  "text": "According to the asking-price guidance, how can a seller's timeline affect pricing strategy?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "A seller who wants to sell quickly may price the property more competitively"
+                    },
+                    {
+                      "id": "B",
+                      "text": "A seller who wants to sell quickly must always raise the asking price"
+                    },
+                    {
+                      "id": "C",
+                      "text": "A seller's timeline has no effect on pricing"
+                    },
+                    {
+                      "id": "D",
+                      "text": "A seller who can wait must always accept the lowest bid immediately"
+                    }
+                  ],
+                  "correct_choice_id": "A",
+                  "explanation": "The passage states that a seller who wants to sell quickly may price the property more competitively, while a seller who can afford to wait may set a higher asking price.",
+                  "citations": [
+                    {
+                      "source_id": "s-a0c96a2262dd523d",
+                      "passage_id": "p-86621e144815d9b0",
+                      "quote": "Real estate agents use a combination of market analysis, comparable sales data, property condition assessment, and local market trends to determine the asking price for a property. They begin by assessing the current real estate market conditions, including supply and demand dynamics, interest rates, and economic factors that can impact property values. They research recent sales of similar properties (comps) in the area to gauge the market value of the property. This involves looking at factors such as size, location, amenities, and condition.\n\nAgents evaluate the condition of the property, including any upgrades or renovations that may increase its value. They also consider any issues or repairs that may need to be addressed before listing. They stay updated on local market trends, such as buyer preferences, neighborhood developments, and pricing trends. This information helps them fine-tune their pricing strategy.\n\nAgents also take into account the seller's goals and timeline. For example, a seller who wants to sell quickly may price the property more competitively, while someone who can afford to wait may set a higher asking price.\n\nBased on all the data gathered, agents may make adjustments to the initial price recommendation. This could involve adjusting for market conditions, property uniqueness, or other factors that may impact the property's value.\n\nBy combining these factors, real estate agents aim to set an asking price that attracts potential buyers, maximizes the seller's profit, and reflects the true market value of the property."
+                    }
+                  ]
+                },
+                {
+                  "id": "q10",
+                  "text": "A property has unique features, but the local market is inactive and sales data are stale. Based on the sales comparison guidance, what is the main concern?",
+                  "choices": [
+                    {
+                      "id": "A",
+                      "text": "The approach becomes more reliable because uniqueness replaces market data"
+                    },
+                    {
+                      "id": "B",
+                      "text": "The market must be active; otherwise, sale prices lack currency and reliability"
+                    },
+                    {
+                      "id": "C",
+                      "text": "The approach should be used only if the income approach is unavailable"
+                    },
+                    {
+                      "id": "D",
+                      "text": "The value will always equal replacement cost"
+                    }
+                  ],
+                  "correct_choice_id": "B",
+                  "explanation": "The passage explains that the sales comparison approach is limited when the market is inactive because sale prices then lack currency and reliability.",
+                  "citations": [
+                    {
+                      "source_id": "s-f0203930fab04661",
+                      "passage_id": "p-9080f87dd915be26",
+                      "quote": "The sales comparison approach, also known as the market data approach, is used for almost all properties. It also serves as the basis for a broker's opinion of value. It is based on the principle of substitution-- that a buyer will pay no more for the subject property than would be sufficient to purchase a comparable property-and contribution-- that specific characteristics add value to a property.\n\nThe sales comparison approach is widely used because it takes into account the subject property's specific amenities in relation to competing properties. In addition, because of the currency of its data, the approach incorporates present market realities.\n\nThe sales comparison approach is limited in that every property is unique. As a result, it is difficult to find good comparables, especially for special-purpose properties. In addition, the market must be active; otherwise, sale prices lack currency and reliability.\n\nSteps in \nthe approach The sales comparison approach consists of comparing sale prices of recently sold \nproperties that are comparable with the subject, and making dollar adjustments to \nthe price of each comparable to account for competitive differences with the \nsubject. After identifying the adjusted value of each comparable, the appraiser \nweights the reliability of each comparable and the factors underlying how the \nadjustments were made. The weighting yields a final value range based on the \nmost reliable factors in the analysis. \n\n### Exhibit 16.4 Steps in the Sales Comparison Approach\n\n1. Identify comparable sales. \n2. Compare comparables to the subject a"
+                    }
+                  ]
+                }
+              ],
+              "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+              "count": 10,
+              "requested_count": 10,
+              "context": {
+                "in_domain": true,
+                "location_dependent": false,
+                "geography": null,
+                "temporal_scope": "timeless",
+                "requested_period": null,
+                "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+                "refinement": ""
+              },
+              "difficulty": "medium",
+              "sources": [
+                {
+                  "id": "s-ae4afe211f0a1938",
+                  "url": "https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf",
+                  "title": "15. Appraisal and Valuation",
+                  "retrieved_at": "2026-12-04T02:46:58.425093Z",
+                  "publication_date": null,
+                  "passages": [
+                    {
+                      "id": "p-b4f9873fa6be195d",
+                      "text": "The Cost Approach views value as the combination of: \nthe value of the land as if vacant; and \nthe cost to reconstruct the appraised building as new on the date of value, less the accrued depreciation the \nbuilding suffers in comparison with a new"
+                    }
+                  ],
+                  "context": {
+                    "source_id": "s-ae4afe211f0a1938",
+                    "publisher": "California Department of Real Estate",
+                    "authority": "government",
+                    "suitability_note": "Government appraisal reference; suitable for the cost approach definition used in the question.",
+                    "geography": "California",
+                    "segment": null,
+                    "metric": "cost approach definition",
+                    "reporting_period": null
+                  }
+                },
+                {
+                  "id": "s-2d27ecc6a2d589b0",
+                  "url": "https://www.hud.gov/sites/documents/41502c4hsgh.pdf",
+                  "title": "4150.2 4 THE VALUATION PROCESS 4-0 INTRODUCTION This Chapter addresses the development of the three approaches to",
+                  "retrieved_at": "2026-12-04T02:46:58.425093Z",
+                  "publication_date": null,
+                  "passages": [
+                    {
+                      "id": "p-34396080a8088876",
+                      "text": "This approach relies on: o the availability of sales data o the volume of transactions o the reliability of reporting the transaction data confirmed and developed under this approach When developing a value indication by the sales comparison"
+                    }
+                  ],
+                  "context": {
+                    "source_id": "s-2d27ecc6a2d589b0",
+                    "publisher": "U.S. Department of Housing and Urban Development",
+                    "authority": "government",
+                    "suitability_note": "Government housing guidance; suitable for the sales comparison approach factors cited in the question.",
+                    "geography": "United States",
+                    "segment": null,
+                    "metric": "sales comparison approach considerations",
+                    "reporting_period": null
+                  }
+                },
+                {
+                  "id": "s-f0203930fab04661",
+                  "url": "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf",
+                  "title": "Appraising and Estimating",
+                  "retrieved_at": "2026-12-04T02:46:58.425093Z",
+                  "publication_date": null,
+                  "passages": [
+                    {
+                      "id": "p-9080f87dd915be26",
+                      "text": "The sales comparison approach, also known as the market data approach, is used for almost all properties. It also serves as the basis for a broker's opinion of value. It is based on the principle of substitution-- that a buyer will pay no more for the subject property than would be sufficient to purchase a comparable property-and contribution-- that specific characteristics add value to a property.\n\nThe sales comparison approach is widely used because it takes into account the subject property's specific amenities in relation to competing properties. In addition, because of the currency of its data, the approach incorporates present market realities.\n\nThe sales comparison approach is limited in that every property is unique. As a result, it is difficult to find good comparables, especially for special-purpose properties. In addition, the market must be active; otherwise, sale prices lack currency and reliability.\n\nSteps in \nthe approach The sales comparison approach consists of comparing sale prices of recently sold \nproperties that are comparable with the subject, and making dollar adjustments to \nthe price of each comparable to account for competitive differences with the \nsubject. After identifying the adjusted value of each comparable, the appraiser \nweights the reliability of each comparable and the factors underlying how the \nadjustments were made. The weighting yields a final value range based on the \nmost reliable factors in the analysis. \n\n### Exhibit 16.4 Steps in the Sales Comparison Approach\n\n1. Identify comparable sales. \n2. Compare comparables to the subject a"
+                    },
+                    {
+                      "id": "p-99be2de65ab38d96",
+                      "text": "The cost approach is most often used for recently built properties where the actual costs of development and construction are known. It is also used for special-purpose buildings which cannot be valued by the other methods because of lack of comparable sales or income data.\n\nThe strengths of the cost approach are that it:\n\n provides an upper limit for the subject's value based on the undepreciated cost of reproducing the improvements  is very accurate for a property with new improvements which are the"
+                    },
+                    {
+                      "id": "p-55b22764b811ad42",
+                      "text": "The limitations of the cost approach are that:\n\n the cost to create improvements is not necessarily the same as market value  depreciation is difficult to measure, especially for older buildings"
+                    }
+                  ],
+                  "context": {
+                    "source_id": "s-f0203930fab04661",
+                    "publisher": "McKissock",
+                    "authority": "industry",
+                    "suitability_note": "Industry education material; suitable for standard appraisal concepts including the sales comparison, cost approach, and their strengths and limitations.",
+                    "geography": null,
+                    "segment": null,
+                    "metric": "sales comparison and cost approach principles",
+                    "reporting_period": null
+                  }
+                },
+                {
+                  "id": "s-fe250c3159a2184a",
+                  "url": "https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf",
+                  "title": "Basic Appraisal Procedures",
+                  "retrieved_at": "2026-12-04T02:46:58.425093Z",
+                  "publication_date": null,
+                  "passages": [
+                    {
+                      "id": "p-337e3e39cc16f95d",
+                      "text": "A. Percentage adjustments. These are often used to reflect changes in"
+                    },
+                    {
+                      "id": "p-a9f8b138357775bb",
+                      "text": "Dollar adjustments. Adjustments for relevant physical characteristics are commonly made in terms of dollars. Percentage adjustments are frequently converted to a dollar amount."
+                    }
+                  ],
+                  "context": {
+                    "source_id": "s-fe250c3159a2184a",
+                    "publisher": "Appraisal Institute",
+                    "authority": "industry",
+                    "suitability_note": "Established appraisal education source; suitable for adjustment conventions in sales comparison analysis.",
+                    "geography": null,
+                    "segment": null,
+                    "metric": "adjustments in sales comparison analysis",
+                    "reporting_period": null
+                  }
+                },
+                {
+                  "id": "s-a0c96a2262dd523d",
+                  "url": "https://www.nar.realtor/determining-asking-price",
+                  "title": "Determining Asking Price",
+                  "retrieved_at": "2026-12-04T02:46:58.425093Z",
+                  "publication_date": null,
+                  "passages": [
+                    {
+                      "id": "p-86621e144815d9b0",
+                      "text": "Real estate agents use a combination of market analysis, comparable sales data, property condition assessment, and local market trends to determine the asking price for a property. They begin by assessing the current real estate market conditions, including supply and demand dynamics, interest rates, and economic factors that can impact property values. They research recent sales of similar properties (comps) in the area to gauge the market value of the property. This involves looking at factors such as size, location, amenities, and condition.\n\nAgents evaluate the condition of the property, including any upgrades or renovations that may increase its value. They also consider any issues or repairs that may need to be addressed before listing. They stay updated on local market trends, such as buyer preferences, neighborhood developments, and pricing trends. This information helps them fine-tune their pricing strategy.\n\nAgents also take into account the seller's goals and timeline. For example, a seller who wants to sell quickly may price the property more competitively, while someone who can afford to wait may set a higher asking price.\n\nBased on all the data gathered, agents may make adjustments to the initial price recommendation. This could involve adjusting for market conditions, property uniqueness, or other factors that may impact the property's value.\n\nBy combining these factors, real estate agents aim to set an asking price that attracts potential buyers, maximizes the seller's profit, and reflects the true market value of the property."
+                    }
+                  ],
+                  "context": {
+                    "source_id": "s-a0c96a2262dd523d",
+                    "publisher": "National Association of REALTORS",
+                    "authority": "industry",
+                    "suitability_note": "Industry guidance; suitable for how agents determine asking price using comparable sales, condition, and local market trends.",
+                    "geography": null,
+                    "segment": null,
+                    "metric": "asking price guidance",
+                    "reporting_period": null
+                  }
+                }
+              ],
+              "metadata": {
+                "generated_at": "2026-12-04T02:47:11.053369Z",
+                "elapsed_ms": 22505,
+                "deadline_seconds": 90,
+                "search_engine": "exa",
+                "calls": [
+                  {
+                    "stage": "scope",
+                    "requested_model": "openai/gpt-5.4-mini",
+                    "actual_model": "openai/gpt-5.4-mini",
+                    "provider": "OpenAI",
+                    "max_tokens": 700,
+                    "temperature": null,
+                    "reasoning_effort": "low",
+                    "elapsed_ms": 2057,
+                    "status": "complete",
+                    "usage": {
+                      "prompt_tokens": 288,
+                      "completion_tokens": 79,
+                      "total_tokens": 367,
+                      "cost": 0.0005715
+                    }
+                  },
+                  {
+                    "stage": "research",
+                    "requested_model": "openai/gpt-5.4-mini",
+                    "actual_model": "openai/gpt-5.4-mini",
+                    "provider": "OpenAI",
+                    "max_tokens": 1500,
+                    "temperature": null,
+                    "reasoning_effort": "low",
+                    "elapsed_ms": 7755,
+                    "status": "complete",
+                    "usage": {
+                      "prompt_tokens": 2390,
+                      "completion_tokens": 1299,
+                      "total_tokens": 3689,
+                      "cost": 0.014638
+                    }
+                  },
+                  {
+                    "stage": "generation",
+                    "requested_model": "openai/gpt-5.4-mini",
+                    "actual_model": "openai/gpt-5.4-mini",
+                    "provider": "OpenAI",
+                    "max_tokens": 6500,
+                    "temperature": null,
+                    "reasoning_effort": "low",
+                    "elapsed_ms": 8141,
+                    "status": "complete",
+                    "usage": {
+                      "prompt_tokens": 2240,
+                      "completion_tokens": 1634,
+                      "total_tokens": 3874,
+                      "cost": 0.009033
+                    }
+                  },
+                  {
+                    "stage": "review",
+                    "requested_model": "openai/gpt-5.4-mini",
+                    "actual_model": "openai/gpt-5.4-mini",
+                    "provider": "OpenAI",
+                    "max_tokens": 4000,
+                    "temperature": null,
+                    "reasoning_effort": "low",
+                    "elapsed_ms": 4482,
+                    "status": "complete",
+                    "usage": {
+                      "prompt_tokens": 6157,
+                      "completion_tokens": 958,
+                      "total_tokens": 7115,
+                      "cost": 0.00892875
+                    }
+                  }
+                ],
+                "review_notice": "Model review is fallible and does not guarantee correctness."
+              }
+            }
+          }
+        }
+      ],
+      "checks": [
+        "Live Quiz/Result: requested count and Difficulty retained; incomplete submit blocked; correctness hidden until submit; selection and Result reload persistence; exact expected score; Source/Publication/Reporting/retrieval metadata visible; no code stored in session"
+      ],
+      "score": "3 / 10 correct (30%)",
+      "outcome": "quiz_result_passed",
+      "context": {
+        "in_domain": true,
+        "location_dependent": false,
+        "geography": null,
+        "temporal_scope": "timeless",
+        "requested_period": null,
+        "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+        "refinement": ""
+      },
+      "horizontal_overflow": false,
+      "requests": 1
+    },
+    {
+      "name": "historical",
+      "request": {
+        "topic": "Singapore private residential property price index in Q1 2020",
+        "count": 5,
+        "difficulty": "easy",
+        "geography": "Singapore",
+        "period": "Q1 2020"
+      },
+      "attempts": [
+        {
+          "label": "generation",
+          "status": 422,
+          "elapsed_ms": 13540,
+          "response": {
+            "outcome": "evidence_shortfall",
+            "message": "The evidence could not support a complete Quiz within this attempt. Narrow the Topic or period before trying again.",
+            "validation_check": null,
+            "clarification_field": null,
+            "metadata": {
+              "generated_at": "2026-12-04T02:47:26.447569Z",
+              "elapsed_ms": 13178,
+              "deadline_seconds": 90,
+              "search_engine": "exa",
+              "calls": [
+                {
+                  "stage": "scope",
+                  "requested_model": "openai/gpt-5.4-mini",
+                  "actual_model": "openai/gpt-5.4-mini",
+                  "provider": "OpenAI",
+                  "max_tokens": 700,
+                  "temperature": null,
+                  "reasoning_effort": "low",
+                  "elapsed_ms": 2247,
+                  "status": "complete",
+                  "usage": {
+                    "prompt_tokens": 284,
+                    "completion_tokens": 94,
+                    "total_tokens": 378,
+                    "cost": 0.000636
+                  }
+                },
+                {
+                  "stage": "research",
+                  "requested_model": "openai/gpt-5.4-mini",
+                  "actual_model": "openai/gpt-5.4-mini",
+                  "provider": "OpenAI",
+                  "max_tokens": 1500,
+                  "temperature": null,
+                  "reasoning_effort": "low",
+                  "elapsed_ms": 4088,
+                  "status": "complete",
+                  "usage": {
+                    "prompt_tokens": 2467,
+                    "completion_tokens": 647,
+                    "total_tokens": 3114,
+                    "cost": 0.01176175
+                  }
+                },
+                {
+                  "stage": "generation",
+                  "requested_model": "openai/gpt-5.4-mini",
+                  "actual_model": "openai/gpt-5.4-mini",
+                  "provider": "OpenAI",
+                  "max_tokens": 6500,
+                  "temperature": null,
+                  "reasoning_effort": "low",
+                  "elapsed_ms": 4392,
+                  "status": "complete",
+                  "usage": {
+                    "prompt_tokens": 3359,
+                    "completion_tokens": 820,
+                    "total_tokens": 4179,
+                    "cost": 0.00620925
+                  }
+                },
+                {
+                  "stage": "review",
+                  "requested_model": "openai/gpt-5.4-mini",
+                  "actual_model": "openai/gpt-5.4-mini",
+                  "provider": "OpenAI",
+                  "max_tokens": 4000,
+                  "temperature": null,
+                  "reasoning_effort": "low",
+                  "elapsed_ms": 2442,
+                  "status": "complete",
+                  "usage": {
+                    "prompt_tokens": 6785,
+                    "completion_tokens": 419,
+                    "total_tokens": 7204,
+                    "cost": 0.00697425
+                  }
+                }
+              ],
+              "review_notice": "Model review is fallible and does not guarantee correctness."
+            }
+          }
+        }
+      ],
+      "checks": [
+        "Actionable outcome displayed; no partial Quiz; selected Topic/count/period retained"
+      ],
+      "outcome": "honest_shortfall_passed",
+      "horizontal_overflow": false,
+      "requests": 1
+    }
+  ],
+  "page_errors": [],
+  "client_bundles_checked": 7,
+  "completed": true
+}

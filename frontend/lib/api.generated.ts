@@ -101,7 +101,10 @@ export interface components {
         | "credits_exhausted"
         | "refused"
         | "incomplete_output"
-        | "call_limit";
+        | "call_limit"
+        | "clarification"
+        | "out_of_domain"
+        | "offer_five";
       /** Message */
       message: string;
       metadata?: components["schemas"]["Metadata"] | null;
@@ -117,32 +120,50 @@ export interface components {
             | "review_rejected"
           )
         | null;
+      /** Offer Token */
+      offer_token?: string | null;
+      /** Clarification Field */
+      clarification_field?: ("geography" | "period") | null;
     };
     /** GenerationRequest */
     GenerationRequest: {
       /**
        * Topic
        * @default Property valuation fundamentals: comparable sales, location and condition
-       * @constant
        */
-      topic: "Property valuation fundamentals: comparable sales, location and condition";
+      topic: string;
       /**
        * Difficulty
        * @default easy
-       * @constant
+       * @enum {string}
        */
-      difficulty: "easy";
+      difficulty: "easy" | "medium" | "hard";
       /**
        * Count
        * @default 5
-       * @constant
+       * @enum {integer}
        */
-      count: 5;
+      count: 5 | 10;
       /**
        * Refinement
        * @default
        */
       refinement: string;
+      /**
+       * Geography
+       * @default
+       */
+      geography: string;
+      /**
+       * Period
+       * @default
+       */
+      period: string;
+      /**
+       * Accept Five Token
+       * @default
+       */
+      accept_five_token: string;
     };
     /** GenerationSuccess */
     GenerationSuccess: {
@@ -211,11 +232,22 @@ export interface components {
       /** Topic */
       topic: string;
       /**
+       * Count
+       * @enum {integer}
+       */
+      count: 5 | 10;
+      /**
+       * Requested Count
+       * @enum {integer}
+       */
+      requested_count: 5 | 10;
+      context: components["schemas"]["TopicContext"];
+      /**
        * Difficulty
        * @default easy
-       * @constant
+       * @enum {string}
        */
-      difficulty: "easy";
+      difficulty: "easy" | "medium" | "hard";
       /** Sources */
       sources: components["schemas"]["Source"][];
       metadata: components["schemas"]["Metadata"];
@@ -240,6 +272,54 @@ export interface components {
       publication_date: string | null;
       /** Passages */
       passages: components["schemas"]["Passage"][];
+      context?: components["schemas"]["SourceContext"] | null;
+    };
+    /** SourceContext */
+    SourceContext: {
+      /** Source Id */
+      source_id: string;
+      /** Publisher */
+      publisher: string;
+      /**
+       * Authority
+       * @enum {string}
+       */
+      authority:
+        | "government"
+        | "statistics"
+        | "research"
+        | "industry"
+        | "other";
+      /** Suitability Note */
+      suitability_note: string;
+      /** Geography */
+      geography: string | null;
+      /** Segment */
+      segment: string | null;
+      /** Metric */
+      metric: string | null;
+      /** Reporting Period */
+      reporting_period: string | null;
+    };
+    /** TopicContext */
+    TopicContext: {
+      /** In Domain */
+      in_domain: boolean;
+      /** Location Dependent */
+      location_dependent: boolean;
+      /** Geography */
+      geography: string | null;
+      /**
+       * Temporal Scope
+       * @enum {string}
+       */
+      temporal_scope: "timeless" | "current" | "historical";
+      /** Requested Period */
+      requested_period: string | null;
+      /** Topic */
+      topic: string;
+      /** Refinement */
+      refinement: string;
     };
   };
   responses: never;

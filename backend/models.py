@@ -17,6 +17,9 @@ FailureOutcome = Literal[
     "refused",
     "incomplete_output",
     "call_limit",
+    "clarification",
+    "out_of_domain",
+    "offer_five",
 ]
 ValidationCheck = Literal[
     "question_schema",
@@ -33,18 +36,47 @@ class Contract(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
 
 
+Difficulty = Literal["easy", "medium", "hard"]
+ClarificationField = Literal["geography", "period"]
+
+
 class GenerationRequest(Contract):
-    topic: Literal[
-        "Property valuation fundamentals: comparable sales, location and condition"
-    ] = DEFAULT_TOPIC
-    difficulty: Literal["easy"] = "easy"
-    count: Literal[5] = 5
+    topic: Annotated[str, Field(min_length=3, max_length=300)] = DEFAULT_TOPIC
+    difficulty: Difficulty = "easy"
+    count: Literal[5, 10] = 5
     refinement: Annotated[str, Field(max_length=300)] = ""
+    geography: Annotated[str, Field(max_length=120)] = ""
+    period: Annotated[str, Field(max_length=120)] = ""
+    accept_five_token: Annotated[str, Field(max_length=120000)] = ""
+
+
+class TopicScope(Contract):
+    in_domain: bool
+    location_dependent: bool
+    geography: str | None
+    temporal_scope: Literal["timeless", "current", "historical"]
+    requested_period: str | None
+
+
+class TopicContext(TopicScope):
+    topic: str
+    refinement: str
 
 
 class Passage(Contract):
     id: str
     text: Text
+
+
+class SourceContext(Contract):
+    source_id: str
+    publisher: Text
+    authority: Literal["government", "statistics", "research", "industry", "other"]
+    suitability_note: Text
+    geography: str | None
+    segment: str | None
+    metric: str | None
+    reporting_period: str | None
 
 
 class Source(Contract):
@@ -54,6 +86,7 @@ class Source(Contract):
     retrieved_at: datetime
     publication_date: date | None
     passages: list[Passage]
+    context: SourceContext | None = None
 
 
 class Choice(Contract):
@@ -99,11 +132,11 @@ class GeneratedQuestion(QuestionContent):
 
 
 class GeneratedCandidate(Contract):
-    questions: Annotated[list[GeneratedQuestion], Field(min_length=5, max_length=5)]
+    questions: Annotated[list[GeneratedQuestion], Field(min_length=5, max_length=10)]
 
 
 class Candidate(Contract):
-    questions: Annotated[list[Question], Field(min_length=5, max_length=5)]
+    questions: Annotated[list[Question], Field(min_length=5, max_length=10)]
 
 
 class QuestionReview(Contract):
@@ -113,11 +146,17 @@ class QuestionReview(Contract):
     distinct_learning_point: bool
     easy_english: bool
     suitable_source: bool
+    reasoning_type: Literal["identify", "interpret", "apply"]
+    reasoning_requirement: Annotated[str, Field(min_length=12, max_length=400)]
+    matches_difficulty: bool
+    matches_context: bool
+    scope_consistent: bool
 
 
 class Review(Contract):
     approved: bool
-    questions: Annotated[list[QuestionReview], Field(min_length=5, max_length=5)]
+    sources: list[SourceContext]
+    questions: Annotated[list[QuestionReview], Field(min_length=5, max_length=10)]
 
 
 class CallRecord(Contract):
@@ -144,7 +183,10 @@ class Metadata(Contract):
 
 class Quiz(Candidate):
     topic: str
-    difficulty: Literal["easy"] = "easy"
+    count: Literal[5, 10]
+    requested_count: Literal[5, 10]
+    context: TopicContext
+    difficulty: Difficulty = "easy"
     sources: list[Source]
     metadata: Metadata
 
@@ -159,3 +201,5 @@ class GenerationFailure(Contract):
     message: str
     metadata: Metadata | None = None
     validation_check: ValidationCheck | None = None
+    offer_token: str | None = None
+    clarification_field: ClarificationField | None = None

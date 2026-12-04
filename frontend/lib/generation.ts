@@ -9,5 +9,8 @@ export const failureTitles: Record<GenerationFailure["outcome"], string> = {
   refused: "Request refused",
   incomplete_output: "Incomplete provider response",
   call_limit: "Generation call allowance reached",
+  clarification: "Clarify your Topic",
+  out_of_domain: "Choose a property Topic",
+  offer_five: "Five supported Questions available",
   timeout: "Generation timed out",
 };

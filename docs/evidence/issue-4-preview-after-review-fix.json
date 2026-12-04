@@ -1,0 +1,75 @@
+{
+  "kind": "coordinated_preview_verification_after_difficulty_fix",
+  "application_commit": "df3d773",
+  "deployments": {
+    "api": {
+      "id": "dpl_7DShu4wtQxq6Y3ZdXXTFUF4A88V5",
+      "url": "99learn-ovl56864m-vincent-oeis-projects.vercel.app",
+      "readyState": "READY",
+      "target": null,
+      "createdAt": 1796353028573,
+      "buildingAt": 1796353029625,
+      "ready": 1796353039018,
+      "alias": [],
+      "commit": "df3d773",
+      "branch": "feat/issue-4-scoped-topics",
+      "function_config": [
+        {
+          "name": null,
+          "runtime": null,
+          "maxDuration": null
+        }
+      ]
+    },
+    "web": {
+      "id": "dpl_8MdSsAWs9x8f85UMPWBxvxu74fek",
+      "url": "99learn-b45s9p3t8-vincent-oeis-projects.vercel.app",
+      "readyState": "READY",
+      "target": null,
+      "createdAt": 1796353160943,
+      "buildingAt": 1796353161954,
+      "ready": 1796353181066,
+      "alias": [],
+      "commit": "df3d773",
+      "branch": "feat/issue-4-scoped-topics",
+      "function_config": [
+        {
+          "name": null,
+          "runtime": null,
+          "maxDuration": null
+        }
+      ]
+    }
+  },
+  "cleanup": {
+    "revoked_access_links": [
+      "web"
+    ],
+    "protected_previews": {
+      "api": {
+        "unauthenticated_status": 302,
+        "restored": true
+      },
+      "web": {
+        "unauthenticated_status": 302,
+        "restored": true
+      }
+    },
+    "production_checks": {
+      "api": {
+        "alias": "99learn-api.vercel.app",
+        "deployment_id": "dpl_4BK96hWGPhXtBaj2qbY7vXVmKBqa",
+        "not_pointing_to_test_preview": true
+      },
+      "web": {
+        "alias": "99learn-web.vercel.app",
+        "deployment_id": "dpl_2fqzKr7roe2Vuar9ntFbLzptsruQ",
+        "not_pointing_to_test_preview": true
+      }
+    }
+  },
+  "production_promoted": false,
+  "pull_request_merged": false,
+  "temporary_access": "Only frontend Preview share link and API Preview URL exception; revoked after checks. Both URLs require Vercel authentication again.",
+  "configuration": "Deployment-only server secrets and frontend BACKEND_URL; no project-wide Preview variables, production variables, Git integration, or production alias changes."
+}

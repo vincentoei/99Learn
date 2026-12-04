@@ -40,7 +40,7 @@ def completion(content, annotations=None):
     }
 
 
-def research():
+def research(facts=FACTS):
     return completion(
         "This prose is NOT evidence.",
         [
@@ -52,18 +52,28 @@ def research():
                     "content": text,
                 },
             }
-            for i, (title, text) in enumerate(FACTS)
+            for i, (title, text) in enumerate(facts)
         ],
     )
 
 
-def candidate(evidence):
+def candidate(evidence, facts=FACTS):
     sources = evidence["sources"]
     return {
         "questions": [
             {
                 "id": f"q{i + 1}",
-                "text": f"According to the Source, what is true about {title.lower()}?",
+                "text": (
+                    [
+                        "A valuer must choose evidence for a home. Which principle should guide the use of comparable sales?",
+                        "Two homes are otherwise similar, but one has better transport access. Which principle should guide the valuation?",
+                        "A buyer finds that a home needs repairs. Which principle should guide their view of its value?",
+                        "A comparable sale differs from the subject home. Which principle should guide the valuation?",
+                        "A seller lists a home above an estimated market value. Which principle should guide a buyer's interpretation?",
+                    ][i]
+                    if evidence.get("difficulty") == "hard" and i < 5
+                    else f"According to the Source, what is true about {title.lower()}?"
+                ),
                 "choices": [
                     {"id": "A", "text": text},
                     {"id": "B", "text": "It always sets the final sale price."},
@@ -78,14 +88,27 @@ def candidate(evidence):
                     }
                 ],
             }
-            for i, (title, text) in enumerate(FACTS)
+            for i, (title, text) in enumerate(facts)
         ]
     }
 
 
-def review():
+def review(evidence=None):
     return {
         "approved": True,
+        "sources": [
+            {
+                "source_id": source["id"],
+                "publisher": "Synthetic industry publisher",
+                "authority": "industry",
+                "suitability_note": "Synthetic fixture, not authority evidence.",
+                "geography": None,
+                "segment": None,
+                "metric": None,
+                "reporting_period": None,
+            }
+            for source in (evidence or {}).get("sources", [])
+        ],
         "questions": [
             {
                 "question_id": f"q{i + 1}",
@@ -94,8 +117,17 @@ def review():
                 "distinct_learning_point": True,
                 "easy_english": True,
                 "suitable_source": True,
+                "reasoning_type": {
+                    "easy": "identify",
+                    "medium": "interpret",
+                    "hard": "apply",
+                }[(evidence or {}).get("difficulty", "easy")],
+                "reasoning_requirement": "Controlled review fixture for the requested reasoning operation.",
+                "matches_difficulty": True,
+                "matches_context": True,
+                "scope_consistent": True,
             }
-            for i in range(5)
+            for i in range(len((evidence or {}).get("questions", [None] * 5)))
         ],
     }
 
@@ -107,8 +139,22 @@ def fixture_provider(request, mutate=None):
     elif body["response_format"]["json_schema"]["name"] == "candidate":
         evidence = json.loads(body["messages"][1]["content"])
         result = completion(json.dumps(candidate(evidence)))
+    elif body["response_format"]["json_schema"]["name"] == "scope":
+        result = completion(
+            json.dumps(
+                {
+                    "in_domain": True,
+                    "location_dependent": False,
+                    "geography": None,
+                    "temporal_scope": "timeless",
+                    "requested_period": None,
+                }
+            )
+        )
     else:
-        result = completion(json.dumps(review()))
+        result = completion(
+            json.dumps(review(json.loads(body["messages"][1]["content"])))
+        )
     if mutate:
         mutate(body, result)
     return result

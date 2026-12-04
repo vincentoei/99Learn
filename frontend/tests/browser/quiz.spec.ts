@@ -71,7 +71,7 @@ test("evidence shortfall preserves settings and requires explicit Topic refineme
   await expect(page.getByLabel("Quiz settings")).toContainText("Easy");
   await expect(
     page.getByRole("heading", {
-      name: "Property valuation fundamentals",
+      name: "Choose your property Topic",
       exact: true,
     }),
   ).toBeVisible();
@@ -250,5 +250,86 @@ test("loading truthfully reports elapsed wait and a provider failure can be retr
   );
   await expect(page.getByLabel("Demo access code")).toHaveValue(
     "browser-test-code",
+  );
+});
+
+test("scoped controls survive clarification and an explicit five-Question offer through Result", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByLabel("Question count")).toHaveValue("5");
+  await page
+    .getByLabel("Property Topic", { exact: true })
+    .fill("Local property valuation principles");
+  await page.getByLabel("Question count").selectOption("10");
+  await page.getByLabel("Difficulty", { exact: true }).selectOption("hard");
+  await page.getByLabel("Demo access code").fill("browser-test-code");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Which geography",
+  );
+  await expect(page.getByLabel("Property Topic", { exact: true })).toHaveValue(
+    "Local property valuation principles",
+  );
+  await expect(page.getByLabel("Question count")).toHaveValue("10");
+  await expect(page.getByLabel("Difficulty", { exact: true })).toHaveValue(
+    "hard",
+  );
+  await expect(page.getByLabel("Geography or jurisdiction")).toBeFocused();
+  await page.getByLabel("Geography or jurisdiction").fill("Singapore");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Only five Questions passed",
+  );
+  await expect(page.getByRole("radio")).toHaveCount(0);
+  await page.screenshot({
+    path: "test-results/scoped-offer-mobile.png",
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Accept five Questions" }).click();
+  await expect(
+    page.getByText("Question 1 of 5", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Topic context")).toContainText("Singapore");
+  await expect(page.getByLabel("Topic context")).toContainText("Hard");
+  await expect(page.getByLabel("Topic context")).toContainText("requested 10");
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole("radio").first().check();
+    if (i < 4)
+      await page.getByRole("button", { name: "Next Question" }).click();
+  }
+  await page.getByRole("button", { name: "Submit Quiz" }).click();
+  await expect(page.getByText("5 / 5", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Topic context")).toContainText("Singapore");
+  await page.reload();
+  await expect(page.getByLabel("Topic context")).toContainText("Hard");
+  await page.screenshot({
+    path: "test-results/scoped-result-mobile.png",
+    fullPage: true,
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("historical clarification focuses the period field after controls are enabled", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByLabel("Property Topic", { exact: true })
+    .fill("Historical property valuation");
+  await page.getByLabel("Geography or jurisdiction").fill("Singapore");
+  await page.getByLabel("Demo access code").fill("browser-test-code");
+  await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Specify the historical Reporting period",
+  );
+  await expect(page.getByLabel("Reporting period (optional)")).toBeFocused();
+  await expect(page.getByLabel("Geography or jurisdiction")).toHaveValue(
+    "Singapore",
   );
 });

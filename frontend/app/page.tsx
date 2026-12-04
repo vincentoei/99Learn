@@ -8,15 +8,20 @@ import type {
   GenerationSuccess,
   GenerationRequest,
   Quiz,
+  QuizOrigin,
+  SavedExample,
 } from "@/lib/quiz";
 import { calculateScore } from "@/lib/score";
 import { failureTitles } from "@/lib/generation";
+import { downloadQuiz } from "@/lib/exports";
 
 type Session = {
   quiz: Quiz;
   answers: Answers;
   index: number;
   submitted: boolean;
+  submittedAt?: string;
+  origin?: QuizOrigin;
 };
 const STORAGE_KEY = "99learn-session-v1";
 
@@ -32,6 +37,8 @@ export default function Page() {
   const [ready, setReady] = useState(false);
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const [exampleLoading, setExampleLoading] = useState(false);
+  const [exampleError, setExampleError] = useState("");
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState("");
   const [failureOutcome, setFailureOutcome] = useState<
@@ -127,6 +134,7 @@ export default function Page() {
   }, [loading, failureOutcome, clarificationField]);
 
   async function generate(acceptFiveToken = "") {
+    if (loading || exampleLoading) return;
     setError("");
     setFailureOutcome(null);
     setElapsed(0);
@@ -162,7 +170,13 @@ export default function Page() {
         );
         return;
       }
-      setSession({ quiz: data.quiz, answers: {}, index: 0, submitted: false });
+      setSession({
+        quiz: data.quiz,
+        answers: {},
+        index: 0,
+        submitted: false,
+        origin: { kind: "generated" },
+      });
       setCode("");
     } catch (cause) {
       const timedOut =
@@ -176,6 +190,37 @@ export default function Page() {
       );
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function playExample() {
+    if (loading || exampleLoading) return;
+    setExampleError("");
+    setExampleLoading(true);
+    try {
+      const response = await fetch("/api/examples/valuation-fundamentals", {
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!response.ok) throw new Error("Example unavailable");
+      const example = (await response.json()) as SavedExample;
+      setSession({
+        quiz: example.quiz,
+        answers: {},
+        index: 0,
+        submitted: false,
+        origin: {
+          kind: "saved_example",
+          id: example.id,
+          record_url: example.record_url,
+        },
+      });
+      setCode("");
+    } catch {
+      setExampleError(
+        "The saved example could not be loaded or failed validation. Please try again; ask the demo owner if it continues.",
+      );
+    } finally {
+      setExampleLoading(false);
     }
   }
 
@@ -199,6 +244,7 @@ export default function Page() {
         </span>
       </header>
       <main id="main-content" className="main-content">
+        {session && <SessionTools session={session} />}
         {!ready ? (
           <p role="status">Opening your learning session…</p>
         ) : !session ? (
@@ -208,6 +254,29 @@ export default function Page() {
               A short Quiz. A clearer understanding. Learn the fundamentals,
               then explore the evidence behind every answer.
             </p>
+            <section className="saved-entry" aria-labelledby="saved-heading">
+              <h2 id="saved-heading">Try a saved example</h2>
+              <p className="topic-description">
+                Take a real generated Quiz on property valuation fundamentals.
+                No access code or generation credits needed. Original evidence
+                and dates are retained; content is not refreshed.
+              </p>
+              <button
+                className="secondary-button"
+                disabled={loading || exampleLoading}
+                onClick={() => void playExample()}
+              >
+                {exampleLoading
+                  ? "Opening saved example…"
+                  : "Play saved example"}
+              </button>
+              {exampleLoading && <p role="status">Loading the saved Quiz…</p>}
+              {exampleError && (
+                <p role="alert" className="error-message">
+                  {exampleError}
+                </p>
+              )}
+            </section>
             <section
               className="working-surface"
               aria-labelledby="topic-heading"
@@ -410,7 +479,7 @@ export default function Page() {
                 )}
                 <button
                   className="primary-button"
-                  disabled={loading || !code.trim()}
+                  disabled={loading || exampleLoading || !code.trim()}
                   type="submit"
                 >
                   {loading ? "Generating your Quiz…" : "Generate a Quiz"}
@@ -432,7 +501,11 @@ export default function Page() {
             <h1 ref={heading} tabIndex={-1}>
               Your Result
             </h1>
-            <Result quiz={session.quiz} answers={session.answers} />
+            <Result
+              quiz={session.quiz}
+              answers={session.answers}
+              saved={session.origin?.kind === "saved_example"}
+            />
             <button
               className="primary-button"
               onClick={() => {
@@ -446,7 +519,10 @@ export default function Page() {
         ) : question ? (
           <>
             <div className="quiz-topline flex items-center justify-between gap-4">
-              <ContextSummary quiz={session.quiz} />
+              <ContextSummary
+                quiz={session.quiz}
+                saved={session.origin?.kind === "saved_example"}
+              />
             </div>
             <div className="progress-row flex items-center justify-between gap-4">
               <p>
@@ -548,7 +624,11 @@ export default function Page() {
                 aria-describedby="submit-help"
                 onClick={() => {
                   if (answered === total)
-                    setSession({ ...session, submitted: true });
+                    setSession({
+                      ...session,
+                      submitted: true,
+                      submittedAt: new Date().toISOString(),
+                    });
                 }}
               >
                 Submit Quiz
@@ -570,11 +650,74 @@ export default function Page() {
   );
 }
 
-function Result({ quiz, answers }: { quiz: Quiz; answers: Answers }) {
+function SessionTools({ session }: { session: Session }) {
+  const origin = session.origin ?? { kind: "generated" as const };
+  return (
+    <div className="session-tools">
+      {origin.kind === "saved_example" && (
+        <div aria-label="Saved example context" className="saved-context">
+          <p>
+            <strong>Saved example</strong> · Generated{" "}
+            <time dateTime={session.quiz.metadata.generated_at}>
+              {new Date(session.quiz.metadata.generated_at).toLocaleString(
+                "en-GB",
+                { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" },
+              )}{" "}
+              UTC
+            </time>
+          </p>
+          <p>
+            Original evidence and dates; not refreshed or presented as current.{" "}
+            <a href={origin.record_url} target="_blank" rel="noreferrer">
+              Inspect generation record
+            </a>
+            .
+          </p>
+        </div>
+      )}
+      <div className="download-actions flex flex-wrap gap-3">
+        <button
+          className="secondary-button"
+          onClick={() => downloadQuiz(session.quiz, origin)}
+        >
+          Download Quiz JSON
+        </button>
+        {session.submitted && (
+          <button
+            className="secondary-button"
+            onClick={() =>
+              downloadQuiz(session.quiz, origin, {
+                selections: session.answers,
+                submitted_at: session.submittedAt ?? null,
+              })
+            }
+          >
+            Download Result JSON
+          </button>
+        )}
+      </div>
+      <p className="field-help">
+        Downloads keep a local copy, including the answer key, explanations and
+        evidence. Your session stays in this tab; no accounts, shared Quiz
+        links, server history or cross-device continuation.
+      </p>
+    </div>
+  );
+}
+
+function Result({
+  quiz,
+  answers,
+  saved,
+}: {
+  quiz: Quiz;
+  answers: Answers;
+  saved: boolean;
+}) {
   const score = calculateScore(quiz.questions, answers);
   return (
     <>
-      <ContextSummary quiz={quiz} />
+      <ContextSummary quiz={quiz} saved={saved} />
       <div className="result-summary">
         <p className="score">
           <strong>
@@ -685,7 +828,13 @@ function Result({ quiz, answers }: { quiz: Quiz; answers: Answers }) {
   );
 }
 
-function ContextSummary({ quiz }: { quiz: Quiz }) {
+function ContextSummary({
+  quiz,
+  saved = false,
+}: {
+  quiz: Quiz;
+  saved?: boolean;
+}) {
   return (
     <div aria-label="Topic context" className="topic-context">
       <p>{quiz.topic}</p>
@@ -702,7 +851,9 @@ function ContextSummary({ quiz }: { quiz: Quiz }) {
         {quiz.context.temporal_scope === "historical"
           ? `Historical: ${quiz.context.requested_period}`
           : quiz.context.temporal_scope === "current"
-            ? "Current market evidence (90-day publication window)"
+            ? saved
+              ? "Market evidence at generation (90-day publication window then)"
+              : "Current market evidence (90-day publication window)"
             : "Timeless skills"}
       </p>
       {quiz.context.refinement && (

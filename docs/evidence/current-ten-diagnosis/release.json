@@ -1,0 +1,37 @@
+{
+  "runtime_commit": "3fd582d",
+  "deployment_id": "dpl_3iGagF2dWC7oPYeK1RCvyVuem6oW",
+  "production_url": "https://99learn-api.vercel.app",
+  "ready_state": "READY",
+  "checked_at": "2026-12-04T13:21:50.213806+00:00",
+  "pipeline_sha256": "6acc0779fc679fcb8548d87bfd304376686639e6f1f97fc96bd236f32d8f2834",
+  "checks": [
+    {
+      "origin": "https://99learn-api.vercel.app",
+      "health": 200,
+      "unauthorized_generation": 403
+    },
+    {
+      "origin": "https://99learn-web.vercel.app",
+      "health": 200,
+      "unauthorized_generation": 403
+    }
+  ],
+  "paid_attempts": 1,
+  "exact_ten_question_outcome": "call_limit / review_rejected / insufficient_questions; no Quiz or fallback published",
+  "local_checks": {
+    "backend_tests": 212,
+    "ruff": "passed",
+    "mypy": "passed"
+  },
+  "budget": {
+    "limit": 2.5,
+    "usage": 1.99354383,
+    "limit_remaining": 0.5064561700000001,
+    "limit_reset": null
+  },
+  "hosted_browser_checks": "hosted-public.json",
+  "browser_checks_initial_attempt": "Missing pinned browser; installed into /tmp and rerun passed",
+  "live_check": "live-current-ten.json",
+  "status": "deployed_policy_alignment_live_generation_still_unsuccessful"
+}

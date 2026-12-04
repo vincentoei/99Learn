@@ -82,3 +82,11 @@ After explicit user approval, both temporary fixture projects
 named-confirmation command. A subsequent project listing confirmed their absence
 and retained `99learn-api` and `99learn-web`. Fixture evidence demonstrates the
 background workflow beyond 90 seconds; it does not establish live Question quality.
+
+## Subsequent diagnosis
+
+The [checkpoint diagnosis and authorized follow-up](../current-ten-diagnosis/README.md)
+proved that the original model review approved the draft but deterministic
+Source-context checks rejected it. A prompt-policy correction is deployed. The
+new live attempt still failed quality review; ten-Question success remains
+unverified. See that record for the current reconciled budget and deployment.

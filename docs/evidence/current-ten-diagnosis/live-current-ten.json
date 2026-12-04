@@ -1,0 +1,150 @@
+{
+  "kind": "authorized_hosted_durable_check",
+  "started_at": "2026-12-04T13:23:16.174922+00:00",
+  "runtime_commit": "3fd582d",
+  "request": {
+    "topic": "Current Singapore private residential prices",
+    "count": 10,
+    "difficulty": "easy",
+    "geography": "Singapore",
+    "temporal_scope": "current"
+  },
+  "maximum_attempts": 1,
+  "maximum_paid_calls": 5,
+  "automatic_paid_retries": 0,
+  "authorized_maximum_spend_usd": 0.57837167,
+  "budget_before": {
+    "limit": 2.5,
+    "usage": 1.92162833,
+    "limit_remaining": 0.5783716699999999,
+    "limit_reset": null
+  },
+  "stages": [
+    {
+      "stage": "preparing",
+      "completed_calls": 0
+    },
+    {
+      "stage": "research",
+      "completed_calls": 1
+    },
+    {
+      "stage": "generation",
+      "completed_calls": 2
+    },
+    {
+      "stage": "review",
+      "completed_calls": 3
+    }
+  ],
+  "admission_status": 202,
+  "job_id": "wrun_41M90KJDCJ0GGR7HECX51YAJPN",
+  "response": {
+    "outcome": "call_limit",
+    "message": "The Quiz failed quality or Source-context checks (matches difficulty, plausible distractors, suitable source). The remaining call allowance cannot fit repair and independent review. Try five Questions or refine the Topic.",
+    "validation_check": "review_rejected",
+    "clarification_field": null,
+    "evidence_reason": "insufficient_questions",
+    "metadata": {
+      "generated_at": "2026-12-04T13:24:40.784735Z",
+      "elapsed_ms": 82782,
+      "deadline_seconds": 180,
+      "search_engine": "exa",
+      "calls": [
+        {
+          "stage": "scope",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 700,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 2536,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 313,
+            "completion_tokens": 78,
+            "total_tokens": 391,
+            "cost": 0.00058575,
+            "reasoning_tokens": 41
+          }
+        },
+        {
+          "stage": "research",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 1500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 8439,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 3476,
+            "completion_tokens": 515,
+            "total_tokens": 3991,
+            "cost": 0.0119245,
+            "reasoning_tokens": 322
+          }
+        },
+        {
+          "stage": "generation",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 10000,
+          "temperature": null,
+          "reasoning_effort": "medium",
+          "elapsed_ms": 34286,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 4328,
+            "completion_tokens": 6234,
+            "total_tokens": 10562,
+            "cost": 0.031299,
+            "reasoning_tokens": 4575
+          }
+        },
+        {
+          "stage": "review",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 9000,
+          "temperature": null,
+          "reasoning_effort": "medium",
+          "elapsed_ms": 34530,
+          "status": "complete",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 8441,
+            "completion_tokens": 4839,
+            "total_tokens": 13280,
+            "cost": 0.02810625,
+            "reasoning_tokens": 3624
+          }
+        }
+      ],
+      "review_notice": "Model review is fallible and does not guarantee correctness."
+    }
+  },
+  "elapsed_ms": 84944,
+  "budget_after": {
+    "limit": 2.5,
+    "usage": 1.99354383,
+    "limit_remaining": 0.5064561700000001,
+    "limit_reset": null
+  },
+  "observed_spend_usd": 0.0719154999999998,
+  "budget_after_immediate": {
+    "limit": 2.5,
+    "usage": 1.96543758,
+    "limit_remaining": 0.5345624200000001,
+    "limit_reset": null
+  },
+  "reported_call_cost_usd": 0.0719155,
+  "accounting_note": "The immediate usage lookup omitted review cost; later lookup reconciles against per-call metadata."
+}

@@ -18,7 +18,18 @@ TRACE = json.loads(
 
 
 @pytest.mark.asyncio
-async def test_recorded_current_ten_remains_withheld(monkeypatch):
+@pytest.mark.parametrize(
+    "fixture,outcome,reason",
+    [
+        ("current-ten-rejected.json", "evidence_shortfall", "source_context"),
+        ("current-ten-follow-up-rejected.json", "call_limit", "insufficient_questions"),
+    ],
+)
+async def test_recorded_current_ten_remains_withheld(
+    monkeypatch, fixture, outcome, reason
+):
+    trace = json.loads((Path(__file__).parent / "data" / fixture).read_text())
+
     class FixedClock(datetime):
         @classmethod
         def now(cls, tz=None):
@@ -37,14 +48,14 @@ async def test_recorded_current_ten_remains_withheld(monkeypatch):
             json={
                 "choices": [
                     {
-                        "message": TRACE["responses"][len(calls) - 1]["message"],
+                        "message": trace["responses"][len(calls) - 1]["message"],
                         "finish_reason": "stop",
                     }
                 ],
             },
         )
 
-    sources = [Source.model_validate_json(json.dumps(s)) for s in TRACE["sources"]]
+    sources = [Source.model_validate_json(json.dumps(s)) for s in trace["sources"]]
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
         provider = OpenRouter(client, "fixture-only", "fixture-model")
         with pytest.raises(PipelineFailure) as failure:
@@ -52,12 +63,12 @@ async def test_recorded_current_ten_remains_withheld(monkeypatch):
                 provider,
                 time.monotonic(),
                 180,
-                GenerationRequest(**TRACE["request"]),
+                GenerationRequest(**trace["request"]),
                 sources,
                 date(2026, 12, 4),
             )
-    assert failure.value.outcome == "evidence_shortfall"
-    assert failure.value.evidence_reason == "source_context"
+    assert failure.value.outcome == outcome
+    assert failure.value.evidence_reason == reason
     assert len(calls) == 4
     # The policy must reach retrieval, generation and independent review alike.
     for call in calls[1:]:

@@ -55,12 +55,47 @@ receive those requirements. Separate assertions isolate authority/missing fields
 missing URA geography, and the valid Reporting period. This is policy-delivery
 and fail-closed coverage, not proof that a model follows the new instructions.
 
-Local checks: 211 backend tests passed; Ruff passed; Python type checks passed.
+Local checks: 212 backend tests passed; Ruff passed; Python type checks passed.
 The provider's read-only usage endpoint reported US$1.92162833 used and
 US$0.57837167 remaining under the unchanged US$2.50 lifetime cap.
 No paid generation was performed during diagnosis or local verification.
 
-**Exact ten-Question outcome:** the recorded production request remains rejected;
-no Quiz was published. A new live attempt requires separate user approval.
-The prompt-policy mismatch is corrected, but improved live retrieval/generation
-and a successful ten-Question Quiz are not yet verified.
+## Authorized follow-up outcome
+
+After explicit approval for one bounded production attempt, the exact request
+was submitted once through the hosted durable endpoint. See
+[live result](live-current-ten.json), [deployment](release.json), and
+[unpaid production browser checks](hosted-public.json). Runtime commit `3fd582d`
+was pushed and deployed to the existing API project; the frontend runtime did
+not change. All three saved examples passed at both viewport sizes.
+
+The live run made four paid calls and finished in 82.782 pipeline seconds
+(84.944 seconds observed by the HTTP probe). Outcome:
+`call_limit / review_rejected / insufficient_questions`. It did not time out.
+The remaining fifth call could not cover both repair and independent review.
+No Quiz or five-Question offer was published, and no retry was made.
+
+The recovered follow-up [fixture](../../../backend/tests/data/current-ten-follow-up-rejected.json)
+shows that generation still selected eight Questions from Numbers.sg despite
+the explicit authority restriction. Review now marked those Sources unsuitable,
+but also rejected three Questions as interpretation rather than Easy recall and
+one distractor (`1,540%`) as implausible. Only q4 passed all model checks. This
+establishes that prompt alignment alone did not correct generation's selection.
+The model also assessed an uncited news Source; its inclusion is not evidence of
+support for any Question. Model assertions about URA geography are not a
+substitute for the deterministic passage check.
+
+The follow-up fixture is also replayed through the real pipeline with mocked
+transport. It remains withheld after exactly four calls. No validation gates,
+paid-call limits, automatic retry policy or fallback acceptance were relaxed.
+
+Settled usage increased by US$0.07191550, matching the sum of all four call
+records. The immediate key lookup lagged and omitted the final review charge;
+both immediate and reconciled values are retained. The unchanged US$2.50 cap
+now has US$0.50645617 remaining. This authorization is consumed.
+
+**Exact ten-Question outcome: still unsuccessful.** The deployed policy-delivery
+correction is verified, but the user's generation failure is not fully fixed.
+The live result demonstrates that instruction alignment alone is insufficient;
+claiming success or relaxing the evidence gate would be unsupported. No further
+paid attempt is authorized.

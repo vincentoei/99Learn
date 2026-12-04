@@ -320,7 +320,16 @@ async def normalize_context(
     if request.geography:
         scope.geography = request.geography
     if request.period:
-        if request.period.casefold() in {"current", "latest", "now", "recent"}:
+        has_fixed_year = re.search(r"(?<!\d)\d{4}(?!\d)", request.period) is not None
+        asks_current = (
+            re.search(
+                r"\b(current|latest|now|recent|present|today)\b",
+                request.period,
+                re.IGNORECASE,
+            )
+            is not None
+        )
+        if not has_fixed_year and (asks_current or scope.temporal_scope == "current"):
             scope.temporal_scope = "current"
             scope.requested_period = None
         else:

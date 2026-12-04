@@ -609,3 +609,42 @@ async def test_missing_historical_period_identifies_the_clarification_field(
     assert response.json()["outcome"] == "clarification"
     assert response.json()["clarification_field"] == "period"
     assert len(calls) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "period", ["latest available", "current period", "last 90 days"]
+)
+async def test_current_period_phrases_keep_the_publication_date_gate(
+    monkeypatch, period
+):
+    def mutate(body, result):
+        scoped_fixture(body, result)
+        if (
+            body.get("response_format", {}).get("json_schema", {}).get("name")
+            == "scope"
+        ):
+            result["choices"][0]["message"]["content"] = json.dumps(
+                {
+                    "in_domain": True,
+                    "location_dependent": True,
+                    "geography": "Singapore",
+                    "temporal_scope": "current",
+                    "requested_period": None,
+                }
+            )
+
+    # Undated fixture Sources must be rejected immediately after research.
+    response, calls = await generate_with_fixture(
+        monkeypatch,
+        mutate,
+        payload={
+            "topic": "Singapore property prices",
+            "geography": "Singapore",
+            "period": period,
+        },
+    )
+    assert response.json()["outcome"] == "evidence_shortfall"
+    research_context = json.loads(calls[1]["messages"][1]["content"])["context"]
+    assert research_context["temporal_scope"] == "current"
+    assert len(calls) == 2

@@ -23,14 +23,14 @@ OpenRouter responses, not actual retrieval or a factual-quality benchmark.
 | 8 | Explicit historical period retained/displayed; retrieval, publication and reporting dates distinct; undated timeless skills allowed. | `test_historical_request_uses_requested_period_with_honest_unknown_publication` retains Q1 2020 and unknown Publication date. The default undated-skills fixture succeeds. Existing `test_generation.py::test_publication_metadata_is_not_retrieval_time` covers dated/unknown/future dates. Quiz and Result share context labels, including `Historical: <requested period>`; Source details separately display Publication date, Reporting period and UTC retrieval timestamp. A live historical success was not attempted. |
 | 9 | Clear market geography/segment/metric/period, no unresolved conflicts, no false freshness. | `test_conflicting_metric_scopes_are_withheld` uses median price versus price index fixtures and a rejected independent scope review. The date matrix rejects fresh publications about old periods. `test_a_recent_period_elsewhere_in_source_cannot_freshen_an_old_citation` checks the selected passages rather than unrelated text from the same Source. Market scope fields must occur in each selected passage and match requested geography/period. Semantic conflicts still require model judgment; this does not prove universal conflict detection. |
 | 10 | Quiz and Result retain normalized context, Difficulty/count, historical labels and honest dates; scoring/key model unchanged. | API tests assert context/Difficulty/actual and requested counts; the scoped browser journey verifies retained Topic/geography/hard/requested ten/accepted five through Result and reload. Dynamic navigation, progress and submit gates use actual length. Existing full Quiz/Result browser flow and all four independent Score tests pass. `frontend/lib/score.ts` is unchanged. Answer keys remain browser-inspectable self-study data; offer tokens have the same trade-off. |
-| 11 | API coverage for counts, clarification, domain, Difficulty, historical/current/undated Sources, metric conflicts, future dates and fixed cutoff. | 42 new public-API cases cover the listed behaviors. Existing structural, citation, replay, recovery, authorization, call-bound and deadline tests also pass. Total API suite: 119 passing tests. Historical replay preserves actual old passage/Question content but uses a synthetic new review; it is not a new live success. |
+| 11 | API coverage for counts, clarification, domain, Difficulty, historical/current/undated Sources, metric conflicts, future dates and fixed cutoff. | 45 new public-API cases cover the listed behaviors. Existing structural, citation, replay, recovery, authorization, call-bound and deadline tests also pass. Total API suite: 122 passing tests. Historical replay preserves actual old passage/Question content but uses a synthetic new review; it is not a new live success. |
 | 12 | Browser controls plus geography clarification or period outcome to Quiz/Result or honest shortfall; fixtures distinguished from live. | `scoped controls survive clarification and an explicit five-Question offer through Result` runs real Next.js → FastAPI orchestration, replacing only OpenRouter. It reaches a five-Question Result, retains context on reload and checks mobile overflow. Historical clarification additionally verifies focus moves to the requested period field after controls are re-enabled. Entire Chromium suite: 12 passing. Live retrieval findings are separately recorded below; no fixture is represented as a live result. |
 
 ## Validation
 
 Executed on 2026-12-04:
 
-- API: `uv run --no-env-file --directory backend python -m pytest -q` — **119 passed**.
+- API: `uv run --no-env-file --directory backend python -m pytest -q` — **122 passed**.
 - Strict Python: mypy on `main.py models.py provider.py pipeline.py offers.py` — **passed**; Ruff — **passed**.
 - Frontend: Next.js route generation and TypeScript — **passed**; Vitest — **4 passed**.
 - Chromium: `npm --prefix frontend run test:browser` — **12 passed**.
@@ -116,12 +116,21 @@ focus defect is fixed.
   populated fields and skip temporal gates.
   **Fixed:** explicit geography is retained directly; explicit historical periods
   set historical scope and the requested period independently. Current/latest
-  period keywords select current scope. Two API regressions first failed, then
+  phrases and correctly classified relative current periods retain the current
+  Publication-date gate; explicit fixed-year periods remain historical. Two API regressions first failed, then
   passed with a deliberately omitting classifier.
 
 No other concrete missing requirements, wrong behavior or scope creep identified.
+The Standards reviewer independently confirmed the focus fix in `7a62bba`, with
+no new blockers.
 Conservative historical string matching and current-period parsing can reject
 usable evidence; these are documented honest shortfalls, not guaranteed coverage.
 
-Spec: **1 finding, fixed**. The live and human-quality verification limits above
+The follow-up Spec review caught a regression in that initial fix: multiword
+current-period input such as “latest available” and “current period” had been
+forced into historical scope. **Fixed:** ordinary current phrases and correctly
+classified relative periods preserve current scope. Three public-API regressions
+first failed, then passed, verifying that undated Sources stop after research.
+
+Spec: **2 findings, both fixed**. The live and human-quality verification limits above
 remain explicit.

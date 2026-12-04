@@ -251,6 +251,11 @@ for (const id of ["professional-skills", "buyer-objections"]) {
       if (index < 4)
         await page.getByRole("button", { name: "Next Question" }).click();
     }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
     await page.getByRole("button", { name: "Submit Quiz" }).click();
     await expect(
       page.getByRole("heading", { name: "Your Result", exact: true }),

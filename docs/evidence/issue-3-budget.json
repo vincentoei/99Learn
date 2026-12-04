@@ -1,6 +1,6 @@
 {
   "observed_on_utc": "2026-12-04",
-  "source": "GET https://openrouter.ai/api/v1/key using the key from the repository root .env only; rechecked after the user reported a replacement key",
+  "source": "GET https://openrouter.ai/api/v1/key; separate numeric observations for the local development key and the user-supplied replacement demo key",
   "paid_model_calls_in_this_ticket": 0,
   "provider_key": {
     "limit": 10,
@@ -21,16 +21,32 @@
     "development_evaluation": 5.5,
     "demo": 2.5
   },
-  "observed_usage_allocation": "Historical key usage has no reliable development/demo split. Conservatively count all observed usage against development; this is a planning allocation, not a billing fact.",
+  "observed_usage_allocation": "Historical local-key usage has no reliable development/demo split; conservatively count it against development. Attribute supplied replacement-key usage to the intended demo allocation. These are planning allocations, not verified account-wide billing categories.",
   "conservative_development_remaining_to_target_usd": 5.30587555,
   "conservative_development_remaining_to_stop_usd": 4.80587555,
-  "provider_cap_change": "No cap or production configuration changed. Local .env key metadata reports US$10; the user reports a US$2.50 replacement cap. Vercel protects production Secret values from export, so the active production key identity and provider metadata remain unverified.",
+  "provider_cap_change": "No cap or configuration changed. The supplied replacement key independently reports a US$2.50 cap and provides US$0.50 headroom against the US$3 demo target. The local root .env key is different and reports US$10. Vercel protects its production Secret value from export, so deployed key selection remains unverified.",
   "billing_notice": "Usage is provider-reported, not a complete invoice or an exact billing guarantee. Account credit balance and other keys are not included.",
-  "observed_environment": "Local development key metadata verified; production OPENROUTER_API_KEY setting exists but its protected value cannot be exported by Vercel.",
+  "observed_environment": "The local development key and the supplied replacement key were independently queried. Which key is active in the deployed production function remains unverified.",
   "replacement_key": {
     "cap_usd_reported_by_user": 2.5,
-    "independently_verified": false,
-    "note": "The user reports previously supplying a replacement key capped at US$2.50. An authorized Vercel production environment read confirmed that OPENROUTER_API_KEY exists as a Secret, but export returned only [SENSITIVE]. Its value, identity, usage and cap could not be independently checked. The local US$10 snapshot must not be presented as the replacement or production key cap."
+    "independently_verified": true,
+    "observed_at_utc": "2026-12-04T00:58:45.614412+00:00",
+    "source": "GET https://openrouter.ai/api/v1/key using the replacement key explicitly supplied and authorized by the user",
+    "provider_key": {
+      "limit": 2.5,
+      "limit_remaining": 2.49593634,
+      "limit_reset": null,
+      "usage": 0.00406366,
+      "usage_daily": 0.00165006,
+      "usage_weekly": 0.00406366,
+      "usage_monthly": 0.00406366,
+      "include_byok_in_limit": false
+    },
+    "matches_local_dotenv_key": false,
+    "headroom_against_demo_target_usd": 0.5,
+    "remaining_to_demo_target_usd": 2.99593634,
+    "paid_model_requests_for_verification": 0,
+    "note": "The supplied key has a verified US$2.50 non-resetting cap and differs from local root .env. Its cap, usage and remaining allowance are verified; selection by the deployed production function is not verified."
   },
   "recommended_lifetime_key_cap_usd": 9,
   "recommended_lifetime_key_cap_scope": "Maximum for a shared development/demo key only. Retain the replacement demo key US$2.50 cap; do not raise it to US$9.",
@@ -47,5 +63,6 @@
     "temporary_export_deleted": true,
     "production_configuration_changed": false,
     "paid_model_requests": 0
-  }
+  },
+  "provider_key_scope": "Historical snapshot of the key in local root .env only; do not attribute its US$10 cap to the replacement key or production."
 }

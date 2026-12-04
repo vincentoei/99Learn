@@ -7,21 +7,29 @@ Local untracked glossary/ADRs and `challenge2.md` are excluded from the commits.
 
 ## Budget evidence correction
 
-The user reports previously providing a replacement key capped at **US$2.50**.
-The earlier US$10 observation queried only the key in the repository root
-`.env`; a fresh metadata-only check returned the same US$10 limit and
-US$0.69412445 usage for that local key. It did not establish the replacement
-key's cap or which key is active in production. The earlier conclusion that
-production needed its cap lowered was too broad and is withdrawn. A US$2.50
-demo cap already leaves US$0.50 headroom against the US$3 demo target; keep it.
-Production key selection and replacement-key usage remain unverified.
+The user subsequently supplied the replacement key and authorized its use.
+A fresh read-only OpenRouter metadata request independently verified:
+
+- **Lifetime cap:** US$2.50 (`limit_reset: null`).
+- **Reported usage:** US$0.00406366.
+- **Remaining key allowance:** US$2.49593634.
+- **Headroom against the US$3 demo target:** US$0.50.
+
+This replacement key differs from the one in local root `.env`. The earlier
+US$10 cap and US$0.69412445 usage belong only to that local key. The earlier
+conclusion that production needed its cap lowered was too broad and is
+withdrawn. Retain the replacement key's smaller cap. The new observation made
+no paid model request and exposed no credential in the recorded evidence.
+The supplied replacement key's cap/usage are now verified; selection by the
+currently deployed production function remains unverified.
 
 With the user's explicit permission, an authenticated `vercel env pull` for
 `99learn-api` production was attempted. Vercel reported three Secret values
 could not be pulled and supplied `[SENSITIVE]` placeholders. `vercel env ls`
 confirmed the production `OPENROUTER_API_KEY` setting exists with type Secret.
-Its value was unavailable, so neither a key comparison nor an OpenRouter
-metadata request for that production key was possible. The temporary export
+Its value was unavailable, so comparison with the subsequently supplied
+replacement key was not possible. The replacement key could be queried
+directly after the user supplied it; that does not establish deployed selection. The temporary export
 was deleted. No production setting, deployment or spending cap was changed;
 no paid model request was made. This attempt establishes the presence of a
 protected setting, not which key a deployed function currently uses.
@@ -36,7 +44,7 @@ protected setting, not which key a deployed function currently uses.
 | 4 | Shared 90-second deadline, remaining external timeout, bounded output, controlled failure without partial success. | API tests cover initial timeout, timeout across stages, an already-expired deadline with zero paid requests, shrinking per-request timeouts, provider read timeout, and the 1 MB response bound. Output limits are 1500/6500/2200/6500/2200 tokens. Both an outer cancellation deadline and per-call remaining timeout apply; final approval also checks expiry. Hosted cancellation/billing behavior remains unverified because no deployment or paid probe was requested for this ticket. |
 | 5 | Shortfall preserves the request and offers Topic refinement; never pad/shorten. | No retained passages stops after research. Persistent failed semantic review returns `evidence_shortfall` after the one repair. All candidates still require exactly five Questions. The screen keeps the demo code, refinement, fixed Topic/count/Difficulty. “Refine Topic” focuses an optional narrowing field; it makes no request. Ten Questions and ten-to-five recovery remain outside this ticket. |
 | 6 | Actionable failure states in the generation screen, preserved input, no expensive loops. | API fixtures distinguish access denial, provider credentials/rate limits/unavailability, exhausted credits/key/workspace budgets, refusal, incomplete output, call allowance and timeout. Raw provider errors/credentials never reach the client. Browser tests verify distinct titles/actions and retained input. Browser connection timeout also maps to timeout. The submit button is the only way to start another generation attempt. |
-| 7 | Spending controls with headroom and usage against $6/$3/$1 targets. | **Replacement-key selection/usage unverified.** An authorized Vercel production export returned only `[SENSITIVE]` for the Secret key setting, preventing comparison or a provider metadata request. The temporary export was deleted. The user reports a replacement key capped at $2.50, leaving $0.50 headroom against the $3 demo target. Retain that cap. The independently verified $10 limit, $0.69412445 usage and $9.30587555 remaining belong only to the key currently in local root `.env`, not necessarily the replacement or production key. Sanitized observations and the correction are in [issue-3-budget.json](issue-3-budget.json). Historical local-key usage has no reliable phase split; the conservative development allocation leaves $5.30587555 to its $6 target, or $4.80587555 to the $5.50 stop threshold. The $1 reserve is a planning allocation, not a verified separate balance. No paid model calls were made. These figures are not exact billing guarantees. |
+| 7 | Spending controls with headroom and usage against $6/$3/$1 targets. | **Supplied replacement key cap and usage verified; deployed selection unverified.** OpenRouter reports a non-resetting $2.50 cap, $0.00406366 usage and $2.49593634 remaining. This provides $0.50 headroom against the $3 demo target. The supplied key differs from local root `.env`; its historical $10 cap and $0.69412445 usage remain separate. Conservatively attributing historical local usage to development leaves $5.30587555 to its $6 target, or $4.80587555 to its $5.50 stop threshold. Replacement-key usage leaves $2.99593634 to the $3 demo target; its smaller key cap limits further spending to the reported $2.49593634 allowance. The $1 reserve is a planning allocation, not a verified separate balance. An authorized Vercel production export returned only `[SENSITIVE]`, so active deployed key selection remains unverified. Sanitized observations: [issue-3-budget.json](issue-3-budget.json). No paid model calls were made for verification; figures are not exact billing guarantees. |
 | 8 | Controlled API fixtures cover invalid/ambiguous/fabricated output, review, repair, provider states, limits, early success and deadlines. | All simulated failures use `httpx.MockTransport` at the provider boundary with the real API/pipeline. The complete API suite passes **77 tests**. No simulated failure reaches a paid provider. Existing live-response replay tests also remain passing. |
 | 9 | Browser shortfall/recovery plus the valid Quiz journey, preserving settings. | Chromium's real Next.js → FastAPI → controlled-provider flow proves a shortfall, retained code/refinement/Topic/five/easy, zero requests while editing, and one explicitly submitted successful recovery. Existing complete valid Quiz → Result/evidence/reload coverage remains. Five browser-response fixtures additionally exercise credits/refusal/incomplete/timeout/call-limit display. Mobile screenshot: [issue-3-shortfall-mobile.png](screenshots/issue-3-shortfall-mobile.png). Physical-device and other browser-engine checks were not performed. |
 
@@ -87,7 +95,7 @@ and record available usage against US$6 development/evaluation, US$3 demo,
 US$1 reserve targets.” The recorded key cap remains $10; the proposed $9 cap
 and earlier stop thresholds are recommendations. The current control permits
 spending the reserve. This is disclosed as external work outstanding because
-no management key or authenticated dashboard was available. **Correction after user feedback:** this review used local-key evidence; it did not verify the replacement or production key. The user-reported $2.50 replacement cap already provides demo headroom. The remaining check is active-key selection and its usage, rather than an established need to lower the replacement cap.
+no management key or authenticated dashboard was available. **Correction after user feedback:** this review used local-key evidence; it did not verify the replacement or production key. After the user supplied the replacement key, OpenRouter independently verified its $2.50 cap, $0.00406366 usage and $2.49593634 remaining allowance. This confirms demo headroom. The remaining check is deployed key selection, rather than replacement-key cap or usage.
 
 No scope creep found. Topic refinement supplies the requested shortfall
 recovery; ten-Question recovery remains deferred. No additional concrete
@@ -96,7 +104,7 @@ semantic review, bounded repair/re-review, deadline/call limits, preserved
 input and explicit recovery align with the spec.
 
 Review totals: **Standards: 1 optional low-priority heuristic, 0 violations;
-Spec: 1 partial acceptance item (budget verification; corrected scope above), 0 additional defects.**
+Spec: 1 partial acceptance item (deployed key selection; corrected scope above), 0 additional defects.**
 No implementation fixes were required by review. Live semantic quality,
 hosted runtime behavior and exact phase-level billing are not established
 by the controlled fixtures.

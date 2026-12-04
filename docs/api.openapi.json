@@ -27,6 +27,34 @@
         }
       }
     },
+    "/api/examples/valuation-fundamentals": {
+      "get": {
+        "summary": "Saved Example",
+        "operationId": "saved_example_api_examples_valuation_fundamentals_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedExample"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedExampleFailure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/quizzes": {
       "post": {
         "summary": "Generate",
@@ -622,6 +650,51 @@
           "metadata"
         ],
         "title": "Quiz"
+      },
+      "SavedExample": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "const": "valuation-fundamentals",
+            "title": "Id"
+          },
+          "record_url": {
+            "type": "string",
+            "maxLength": 2083,
+            "minLength": 1,
+            "format": "uri",
+            "title": "Record Url"
+          },
+          "quiz": {
+            "$ref": "#/components/schemas/Quiz"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "record_url",
+          "quiz"
+        ],
+        "title": "SavedExample"
+      },
+      "SavedExampleFailure": {
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "const": "example_unavailable",
+            "title": "Outcome",
+            "default": "example_unavailable"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "This saved example is unavailable or failed validation. No Quiz was loaded."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SavedExampleFailure"
       },
       "Source": {
         "properties": {

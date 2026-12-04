@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 for (const [outcome, title, action] of [
   [
@@ -117,7 +118,11 @@ test("complete generated Quiz preserves answers, hides correctness and reveals e
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByLabel("Demo access code").fill("browser-test-code");
+  const generated = page.waitForResponse((response) =>
+    response.url().endsWith("/api/quizzes"),
+  );
   await page.getByRole("button", { name: "Generate a Quiz" }).click();
+  const originalQuiz = (await (await generated).json()).quiz;
   await expect(
     page.getByText("Question 1 of 5", { exact: true }),
   ).toBeVisible();
@@ -172,6 +177,31 @@ test("complete generated Quiz preserves answers, hides correctness and reveals e
     5,
   );
   await expect(page.getByText("Incorrect", { exact: true })).toHaveCount(2);
+  await expect(page.getByLabel("Saved example context")).toHaveCount(0);
+  const resultDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download Result JSON" }).click();
+  const downloaded = await resultDownload;
+  const exported = JSON.parse(
+    await readFile((await downloaded.path())!, "utf8"),
+  );
+  expect(exported.kind).toBe("result");
+  expect(exported.origin).toEqual({ kind: "generated" });
+  expect(exported.quiz).toEqual(originalQuiz);
+  expect(exported.result.selections).toEqual({
+    q1: "A",
+    q2: "B",
+    q3: "A",
+    q4: "B",
+    q5: "A",
+  });
+  expect(exported.result.score).toEqual({
+    correct: 3,
+    total: 5,
+    percentage: 60,
+  });
+  expect(JSON.stringify(exported)).not.toMatch(
+    /browser-test-code|fixture-key|X-Demo-Code/,
+  );
   await page
     .getByText("Evidence from Comparable sales", { exact: true })
     .click();

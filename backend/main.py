@@ -11,7 +11,13 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from models import GenerationFailure, GenerationRequest, GenerationSuccess
+from models import (
+    GenerationFailure,
+    GenerationRequest,
+    GenerationSuccess,
+    SavedExample,
+    SavedExampleFailure,
+)
 from pipeline import generate_quiz, metadata
 from offers import accept_offer, sign_offer
 from provider import OpenRouter, PipelineFailure
@@ -56,6 +62,24 @@ def create_app(
     @app.get("/api/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.get(
+        "/api/examples/valuation-fundamentals",
+        response_model=SavedExample,
+        responses={503: {"model": SavedExampleFailure}},
+    )
+    async def saved_example() -> SavedExample | JSONResponse:
+        try:
+            return SavedExample.model_validate_json(
+                (
+                    Path(__file__).parent / "examples/valuation-fundamentals.json"
+                ).read_text()
+            )
+        except (OSError, ValueError):
+            return JSONResponse(
+                status_code=503,
+                content=SavedExampleFailure().model_dump(),
+            )
 
     @app.post(
         "/api/quizzes",

@@ -90,7 +90,7 @@ jobs:
       - name: Install Chromium and OS dependencies
         working-directory: frontend
         run: npx playwright install --with-deps chromium
-      - name: Test generated-Quiz browser journey with fixture provider
+      - name: Test generated and saved Quiz browser journeys
         run: npm --prefix frontend run test:browser
       - name: Retain browser screenshots and failure traces
         if: ${{ !cancelled() }}

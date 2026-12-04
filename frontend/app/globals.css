@@ -4,6 +4,32 @@
   margin-block: 1.25rem;
 }
 
+.saved-entry {
+  margin-top: 32px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+}
+
+.saved-entry button {
+  margin-top: 16px;
+}
+
+.session-tools {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.saved-context {
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.saved-context p + p,
+.download-actions + p {
+  margin-top: 8px;
+}
+
 form > .secondary-button {
   margin-bottom: 1.25rem;
 }

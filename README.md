@@ -4,8 +4,8 @@ Generate an English property Quiz from a free-text Topic, with five or ten
 Questions and easy, medium or hard Difficulty. Clarify geography and requested
 market periods, complete the Quiz, and inspect the Result with retained Evidence
 passages and Source metadata. This implements [issue #2](https://github.com/vincentoei/99Learn/issues/2),
-[issue #3](https://github.com/vincentoei/99Learn/issues/3), and [issue #4](https://github.com/vincentoei/99Learn/issues/4).
-Exports and saved-example playback remain later slices.
+[issue #3](https://github.com/vincentoei/99Learn/issues/3), [issue #4](https://github.com/vincentoei/99Learn/issues/4),
+and [issue #5](https://github.com/vincentoei/99Learn/issues/5).
 
 ## Local run
 
@@ -30,7 +30,8 @@ account-wide or concurrent-request spending limit.
 ./scripts/dev.sh
 ```
 
-Open **http://127.0.0.1:3000** and enter your chosen demo code. FastAPI listens
+Open **http://127.0.0.1:3000** and choose **Play saved example**, or enter your
+chosen demo code to generate a new Quiz. FastAPI listens
 on **http://127.0.0.1:8000**; `/api/health` reports readiness, `/docs` shows the API.
 Ctrl+C stops both processes. Alternatively, run these in separate terminals:
 
@@ -47,6 +48,42 @@ No database is required. Quiz, answer key and selections live in browser
 Quiz” or the end of the browser session. The access code is not stored there.
 Browser inspection can reveal the answer key: this is the agreed self-study
 trade-off, not secure examination software.
+
+## Saved example and downloads
+
+**Play saved example** opens a real, previously generated five-Question easy
+valuation Quiz in the same Quiz/Result journey. No demo code, provider key,
+generation credits or paid calls are needed for playback. Both local servers
+must be running; provider configuration is optional for this path.
+The public `GET /api/examples/valuation-fundamentals` endpoint validates the
+retained Quiz schema, counts, identifiers, distinct Questions/choices and
+Citation references/verbatim quotes using the same final Quiz contract as live
+generation. Missing or malformed records return HTTP 503 `example_unavailable`;
+the interface reports failure without starting a Quiz or generating substitutes.
+Loading does not rerun model review or apply today's freshness window to old data.
+
+The [structured record](backend/examples/valuation-fundamentals.json) and
+[readable version](backend/examples/valuation-fundamentals.md) retain the Topic,
+original model/settings, generation timestamp, date/period context, Sources
+and passages from an existing successful hosted generation. Its provenance links
+to that exact earlier record. The interface labels it saved and preserves its
+original context rather than presenting the evidence as refreshed or current.
+Synthetic provider fixtures used by other tests are not presented as real examples.
+
+**Download Quiz JSON** is available during the Quiz and on the Result screen.
+It includes the answer key (also before submission), explanations, Sources and
+evidence. **Download Result JSON** becomes available after submission and adds
+selections, deterministic Score and submission time. Both use a `schema_version: 1`
+envelope with `kind`, `origin` and the complete `quiz`; Result exports also contain
+`result: { selections, score, submitted_at }`. Older pre-export sessions have an
+unknown (`null`) submission time rather than an invented timestamp. Exports
+contain no access-code field, provider credentials, request headers or offer token.
+
+Downloads retain **local copies** independently of the tab. Browser session
+state does not provide accounts, shared Quiz links, persisted server history or
+cross-device continuation. There is no import/resume-from-export feature.
+See [issue #5 acceptance evidence](docs/evidence/issue-5.md) for verification
+and remaining limits.
 
 ## Generation contract
 

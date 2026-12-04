@@ -1,7 +1,15 @@
+import re
 from datetime import date, datetime
 from typing import Annotated, Final, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    field_validator,
+    model_validator,
+)
 
 DEFAULT_TOPIC: Final = (
     "Property valuation fundamentals: comparable sales, location and condition"
@@ -189,6 +197,57 @@ class Quiz(Candidate):
     difficulty: Difficulty = "easy"
     sources: list[Source]
     metadata: Metadata
+
+    @model_validator(mode="after")
+    def complete_evidence_contract(self) -> "Quiz":
+        """Shared final checks for live generation, offers and saved playback."""
+        if len(self.questions) != self.count or self.count > self.requested_count:
+            raise ValueError("Quiz counts must match the retained Questions")
+        if {q.id for q in self.questions} != {f"q{i + 1}" for i in range(self.count)}:
+            raise ValueError("Question identifiers must be unique and complete")
+        if (
+            len({re.sub(r"\W+", "", q.text.casefold()) for q in self.questions})
+            != self.count
+        ):
+            raise ValueError("Question wording must be distinct")
+        sources = {source.id: source for source in self.sources}
+        passages = {
+            passage.id: (source.id, passage.text)
+            for source in self.sources
+            for passage in source.passages
+        }
+        if len(sources) != len(self.sources) or len(passages) != sum(
+            len(source.passages) for source in self.sources
+        ):
+            raise ValueError("Source and passage identifiers must be unique")
+        for source in self.sources:
+            if source.context and source.context.source_id != source.id:
+                raise ValueError("Source context must reference its Source")
+        for question in self.questions:
+            for citation in question.citations:
+                retained = passages.get(citation.passage_id)
+                if (
+                    retained is None
+                    or retained[0] != citation.source_id
+                    or citation.quote not in retained[1]
+                ):
+                    raise ValueError(
+                        "Citations must reference retained evidence verbatim"
+                    )
+        return self
+
+
+class SavedExample(Contract):
+    id: Literal["valuation-fundamentals"]
+    record_url: HttpUrl
+    quiz: Quiz
+
+
+class SavedExampleFailure(Contract):
+    outcome: Literal["example_unavailable"] = "example_unavailable"
+    message: str = (
+        "This saved example is unavailable or failed validation. No Quiz was loaded."
+    )
 
 
 class GenerationSuccess(Contract):

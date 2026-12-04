@@ -21,6 +21,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/examples/valuation-fundamentals": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Saved Example */
+    get: operations["saved_example_api_examples_valuation_fundamentals_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/quizzes": {
     parameters: {
       query?: never;
@@ -252,6 +269,34 @@ export interface components {
       sources: components["schemas"]["Source"][];
       metadata: components["schemas"]["Metadata"];
     };
+    /** SavedExample */
+    SavedExample: {
+      /**
+       * Id
+       * @constant
+       */
+      id: "valuation-fundamentals";
+      /**
+       * Record Url
+       * Format: uri
+       */
+      record_url: string;
+      quiz: components["schemas"]["Quiz"];
+    };
+    /** SavedExampleFailure */
+    SavedExampleFailure: {
+      /**
+       * Outcome
+       * @default example_unavailable
+       * @constant
+       */
+      outcome: "example_unavailable";
+      /**
+       * Message
+       * @default This saved example is unavailable or failed validation. No Quiz was loaded.
+       */
+      message: string;
+    };
     /** Source */
     Source: {
       /** Id */
@@ -348,6 +393,35 @@ export interface operations {
           "application/json": {
             [key: string]: string;
           };
+        };
+      };
+    };
+  };
+  saved_example_api_examples_valuation_fundamentals_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SavedExample"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SavedExampleFailure"];
         };
       };
     };

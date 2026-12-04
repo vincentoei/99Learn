@@ -29,6 +29,7 @@ Run on 2026-12-04, with the pinned local Node 20.20.2 dependencies:
 - Production Next.js build — **passed** (outside sandbox process restrictions).
 - Chromium browser suite — **10 passed**, including the existing valid Quiz/Result journey and explicit shortfall recovery.
 - OpenAPI and frontend types regenerated using the existing contract scripts.
+  Regeneration after commit produced no diff in either contract file.
 
 The sandbox blocks local server binding and writes to the default uv/Playwright
 caches. Browser checks therefore use approved execution outside those restrictions,
@@ -40,11 +41,44 @@ was rerun outside those restrictions. These setup failures are not passing check
 
 ## Review and remaining verification
 
-The required standards/spec review runs against the pinned updated-main commit
-after the implementation commit. Findings and any follow-up fixes are recorded
-here after review. The provider reserve cap is the outstanding acceptance item;
-live semantic quality, hosted runtime behavior and exact phase-level billing
-are not established by the controlled fixtures.
+The code-review skill ran two independent reviewers after implementation commit
+`1d1d281`, against `git diff 0537f0265bf85cb4627287a2ca0e577d1764e1be...HEAD`.
+
+### Standards
+
+No documented standards violations found. The commit follows Conventional
+Commits; the diff respects local-file restrictions, glossary terminology, the
+browser-state ADR, retained-evidence ADR and interface requirements.
+
+One optional baseline smell: **Duplicated Code — heuristic judgment, low
+priority.** `backend/tests/test_recovery.py` repeats provider-stage detection
+(`"plugins" not in body` and the response schema name) and message JSON
+decode/edit/encode operations. A small fixture helper could centralize those
+operations while keeping each fault mutation explicit. This is a maintainability
+suggestion, not a documented rule violation or release blocker. No refactor was
+made: explicit boundary mutations keep each regression's fault visible, and the
+same fixture convention already exists in the preceding ticket's tests.
+
+### Spec
+
+One partial requirement: “Configure provider spending controls with headroom
+and record available usage against US$6 development/evaluation, US$3 demo,
+US$1 reserve targets.” The recorded key cap remains $10; the proposed $9 cap
+and earlier stop thresholds are recommendations. The current control permits
+spending the reserve. This is disclosed as external work outstanding because
+no management key or authenticated dashboard was available.
+
+No scope creep found. Topic refinement supplies the requested shortfall
+recovery; ten-Question recovery remains deferred. No additional concrete
+failures found: structural validation, retained-passage citations, separate
+semantic review, bounded repair/re-review, deadline/call limits, preserved
+input and explicit recovery align with the spec.
+
+Review totals: **Standards: 1 optional low-priority heuristic, 0 violations;
+Spec: 1 partial acceptance item (provider reserve cap), 0 additional defects.**
+No implementation fixes were required by review. Live semantic quality,
+hosted runtime behavior and exact phase-level billing are not established
+by the controlled fixtures.
 
 Provider references: [limits and budget error metadata](https://openrouter.ai/docs/api/reference/limits)
 and [management API keys](https://openrouter.ai/docs/guides/overview/auth/management-api-keys).

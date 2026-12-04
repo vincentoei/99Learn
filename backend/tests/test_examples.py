@@ -53,6 +53,7 @@ async def test_public_example_preserves_real_quiz_without_provider_work(
     "fault",
     [
         "missing_field",
+        "missing_difficulty",
         "wrong_count",
         "wrong_requested_count",
         "duplicate_question",
@@ -78,6 +79,8 @@ async def test_malformed_saved_examples_fail_visibly_without_provider_work(
     question = quiz["questions"][0]
     if fault == "missing_field":
         del quiz["metadata"]
+    elif fault == "missing_difficulty":
+        del quiz["difficulty"]
     elif fault == "wrong_count":
         quiz["count"] = 10
     elif fault == "wrong_requested_count":

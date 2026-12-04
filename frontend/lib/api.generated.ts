@@ -261,7 +261,6 @@ export interface components {
       context: components["schemas"]["TopicContext"];
       /**
        * Difficulty
-       * @default easy
        * @enum {string}
        */
       difficulty: "easy" | "medium" | "hard";

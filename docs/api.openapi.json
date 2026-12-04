@@ -624,8 +624,7 @@
               "medium",
               "hard"
             ],
-            "title": "Difficulty",
-            "default": "easy"
+            "title": "Difficulty"
           },
           "sources": {
             "items": {
@@ -646,6 +645,7 @@
           "count",
           "requested_count",
           "context",
+          "difficulty",
           "sources",
           "metadata"
         ],

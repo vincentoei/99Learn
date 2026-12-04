@@ -192,6 +192,7 @@ Citations: s-42029cacb75b4764 / p-363e5c20abb16014
 - reporting period: unknown
 
 Only retrieved passages were inspected; the full Source was not inspected.
+Trailing spaces are trimmed in this readable copy; JSON retains exact passages.
 
 ### Passage p-363e5c20abb16014
 
@@ -220,26 +221,27 @@ Comparable sales from within the same market area (including subdivision or proj
 - reporting period: unknown
 
 Only retrieved passages were inspected; the full Source was not inspected.
+Trailing spaces are trimmed in this readable copy; JSON retains exact passages.
 
 ### Passage p-38fc740a614851ea
 
 ```text
-A comparable can be defined as an item of information used during the valuation process as 
-evidence to support the valuation of another, similar item. Comparable evidence comprises a 
-range of relevant data used by the valuer to support a valuation. 
-Valuation of any asset relies on the well-established economic principle of substitution. 
-This states that the buyer of an item would not pay more for it than the cost of acquiring a 
-satisfactory substitute. Therefore, a person assessing the price to pay for a particular item 
-will normally look to the price achieved for similar items in the market (the comparable 
-evidence) and make a bid accordingly. 
-Ideally, comparable evidence should be: 
-• comprehensive – there should be several comparables rather than a single transaction or event 
-• very similar or, if possible, identical to the item being valued 
-• recent, i.e. representative of the market on the date of valuation 
-• the result of an arm’s-length transaction in the market 
-• verifiable 
-• consistent with local market practice and 
-• the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. 
+A comparable can be defined as an item of information used during the valuation process as
+evidence to support the valuation of another, similar item. Comparable evidence comprises a
+range of relevant data used by the valuer to support a valuation.
+Valuation of any asset relies on the well-established economic principle of substitution.
+This states that the buyer of an item would not pay more for it than the cost of acquiring a
+satisfactory substitute. Therefore, a person assessing the price to pay for a particular item
+will normally look to the price achieved for similar items in the market (the comparable
+evidence) and make a bid accordingly.
+Ideally, comparable evidence should be:
+• comprehensive – there should be several comparables rather than a single transaction or event
+• very similar or, if possible, identical to the item being valued
+• recent, i.e. representative of the market on the date of valuation
+• the result of an arm’s-length transaction in the market
+• verifiable
+• consistent with local market practice and
+• the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market.
 
 Comparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being valued. In such circumstances the evidence avail
 ```
@@ -249,16 +251,16 @@ Comparable evidence underpins the valuation of almost all traded assets. Provide
 ```text
 There are several reasons for this.
 
-• A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. 
-• A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. 
+• A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares.
+• A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date.
 • Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not
 ```
 
 ### Passage p-2b063767d529f51d
 
 ```text
-• A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. 
-• Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. 
+• A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued.
+• Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets.
 
 For all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore, need to analyse and interpret the available evidence and use it as guidance rather than as direct evidence of value.
 ```
@@ -277,6 +279,7 @@ It is relatively rare to find comparable evidence that exactly matches the prope
 - Source assessment/reporting period: not retained for this uncited Source
 
 Only retrieved passages were inspected; the full Source was not inspected.
+Trailing spaces are trimmed in this readable copy; JSON retains exact passages.
 
 ### Passage p-6bbd2bca44640ca4
 
@@ -292,6 +295,7 @@ The appraiser’s analysis of a property must take into consideration all factor
 - Source assessment/reporting period: not retained for this uncited Source
 
 Only retrieved passages were inspected; the full Source was not inspected.
+Trailing spaces are trimmed in this readable copy; JSON retains exact passages.
 
 ### Passage p-6faa33f9a3d9c1ab
 
@@ -336,6 +340,7 @@ The common adjustments are square footage, bedrooms and bathrooms, garage and pa
 - Source assessment/reporting period: not retained for this uncited Source
 
 Only retrieved passages were inspected; the full Source was not inspected.
+Trailing spaces are trimmed in this readable copy; JSON retains exact passages.
 
 ### Passage p-470833d1ac519081
 

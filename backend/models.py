@@ -194,7 +194,7 @@ class Quiz(Candidate):
     count: Literal[5, 10]
     requested_count: Literal[5, 10]
     context: TopicContext
-    difficulty: Difficulty = "easy"
+    difficulty: Difficulty
     sources: list[Source]
     metadata: Metadata
 

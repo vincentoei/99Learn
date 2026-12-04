@@ -1,0 +1,173 @@
+{
+  "provenance": {
+    "run_id": "wrun_41M90F5ZTH0GZC6FWWCB1042CZ",
+    "retrieved_from": "decrypted final production workflow step; content only, no capabilities or credentials",
+    "as_of": "2026-12-04",
+    "kind": "recorded_real_provider_outputs"
+  },
+  "request": {
+    "topic": "Current Singapore private residential prices",
+    "difficulty": "easy",
+    "count": 10,
+    "refinement": "",
+    "geography": "Singapore",
+    "period": "",
+    "temporal_scope": "current",
+    "accept_five_token": ""
+  },
+  "sources": [
+    {
+      "id": "s-81b548113b2cef41",
+      "url": "https://numbers.sg/property/private-home-prices/",
+      "title": "Private property prices (Nov 2026): any condo, street or district",
+      "retrieved_at": "2026-12-04T12:06:46.116861Z",
+      "publication_date": "2026-11-10",
+      "publication_date_evidence": {
+        "kind": "page_metadata",
+        "value": "datePublished: 2026-11-10T19:56:23+08:00",
+        "source_url": "https://numbers.sg/property/private-home-prices/"
+      },
+      "passages": [
+        {
+          "id": "p-e02c52b9f9f89c37",
+          "text": "# Private home prices: five years of condo and landed sales, by project\n\nEvery private home sale URA has recorded in the last five years, 130,663 of them, and every rental contract, read every morning. Look up a condo, a street or a district; see what a unit like yours would sell for and rent for, and what freehold, the lease left and a higher floor do to the price.\n\nBy Jeremiah Say Updated 27 Nov 2026 Checked 4:10 am, 3 Dec SGT against URA\n\n## Non-landed prices, like for like\n\n+1.6%\n\n12 months to Nov 2026\n\nCondos, apartments and executive condos, the same kind of unit in the same project, a year apart: our index from URA\u2019s records. How we work it out\n\n## Condo median, 12 months to Nov 2026\n\nS$2,128 psf\n\n\u22121.0% on the 12 months before\n\n19,475 sales; median price S$1.96m. A median moves with which projects sell. By district\n\n## Private homes sold, Nov 2026\n\n1,180\n\n360 new from developers\n\n1,726 sold, 344 new, in Nov 2025. Month by month\n\nURA\u2019s private residential transactions, read 4:10 am, 3 Dec; 130,663 sales from Nov 2021. Condo figures include apartments, not executive condos. Look up any project, street or district\n\nUse this chart\n\nCondo and apartment prices per sq ft, project by project, the 12 months to Nov 2026: median S$2,588 in the core central region, S$2,365 in the rest of central, S$1,858 outside. Full-size picture"
+        },
+        {
+          "id": "p-1a1c86130c5659c0",
+          "text": "### Private home sales lookup\n\n1,540 sales of condos and apartments in district 19, Dec 2025 to Nov 2026. Median S$1,560,000, middle half S$1.18m to S$2.1m; S$1,722 per sq ft (middle half S$1,520 to S$1,929). 8% of them new sales from developers."
+        },
+        {
+          "id": "p-73283563126e47f3",
+          "text": "## Private home prices, like for like\n\nLike for like, non-landed homes\n\n5 years\n\nTap or hover on the chart to read a value.\n\n95 100 105 110 115 120 125 2022 2023 2024 2025 2026\n\nOur like-for-like index of condo, apartment and executive condo prices, Nov 2021 = 100, monthly.\n\nBy this measure, prices in Nov 2026 were +21.8% on Nov 2021, and +1.6% on a year earlier. Over the same 12 months the plain median per sq ft of condos and apartments moved \u22121.0%: a median follows which projects happen to sell, so it can move the other way from what like units cost.\n\nOur own sum, not URA\u2019s Property Price Index: log price on size, floor band, sale type and month, within each project, from every single-unit condo, apartment and executive condo sale with a floor band. URA publishes its own index each quarter: its latest, for Q3 2026, rose 1.4% on the quarter before, after 0.5% in Q2 (URA, 23 Oct 2026)."
+        },
+        {
+          "id": "p-14ffa82ea96772ad",
+          "text": "## Private homes sold each month\n\nPrivate homes sold each month, single units\n\n| Month | Sold | New | Resale and sub-sale |\n| --- | --- | --- | --- |\n| Nov 2026 | 1,180 | 360 | 820 |\n| Oct 2026 | 3,071 | 1,742 | 1,329 |\n| Sep 2026 | 1,780 | 322 | 1,458 |"
+        },
+        {
+          "id": "p-15720c34d5707528",
+          "text": "URA gives a band of five floors, never the unit number, and its map point is the project\u2019s, not the unit\u2019s. That is also why no one can reliably pair a resale with the same unit\u2019s earlier purchase from this data alone."
+        },
+        {
+          "id": "p-a69d24d8b1a4273d",
+          "text": "- Older sales. URA\u2019s service holds the last five years. URA warns that records older than that could be modified or aborted, so we keep only the latest five years and refresh them daily, as it advises."
+        },
+        {
+          "id": "p-41214f226a4c61e9",
+          "text": "What is the median condo price in Singapore?\n\nIn the 12 months to Nov 2026, the median condo or apartment sold for S$1,963,000, or S$2,128 per sq ft: S$2,588 in the Core Central Region, S$2,365 in the Rest of Central Region and S$1,858 Outside Central Region. Executive condos: S$1,663 per sq ft. Landed homes: a median S$5.28m. Prices differ a lot by project; the lookup above shows any of them."
+        }
+      ],
+      "context": null
+    },
+    {
+      "id": "s-6e9e067cb6029e82",
+      "url": "https://www.ura.gov.sg/news/media/pr26-69/",
+      "title": "Release of flash estimate for 3rd Quarter 2026 private residential property price index | Urban Redevelopment Authority (URA)",
+      "retrieved_at": "2026-12-04T12:06:46.116861Z",
+      "publication_date": "2026-10-01",
+      "publication_date_evidence": {
+        "kind": "page_header",
+        "value": "Release of flash estimate for 3rd Quarter 2026 private residential property price index\n1 October 2026",
+        "source_url": "https://www.ura.gov.sg/news/media/pr26-69/"
+      },
+      "passages": [
+        {
+          "id": "p-308cea30359b1009",
+          "text": "# Release of flash estimate for 3rd Quarter 2026 private residential property price index\n\n1 October 2026\n\n- The overall private residential property price index increased by 1.4% in 3rd Quarter 2026, compared to an increase of 0.5% in 2nd Quarter 2026. For the first three quarters of 2026, the property price index increased by an average of 0.9% per quarter, unchanged from the average quarterly increase over the same period in 2025.\n- To cater to housing demand and maintain market stability, the Government is sustaining a high level of private housing supply through the Government Land Sales Programme. A total of 4,745 private residential units will be launched under the Confirmed List in the second half of 2026, bringing the full-year Confirmed List supply to 9,320 units, more than 50% above the annual average over the past 10 years. This will bring the total supply of private residential units (including Executive Condominium units) expected to be completed over the next few years to around 60,600."
+        },
+        {
+          "id": "p-e844977fe3a12699",
+          "text": "1. The Urban Redevelopment Authority (URA) released the flash estimate of the private residential property price index for 3rd Quarter 2026 today.\n2. The flash estimate of the private residential property price index increased by 1.4% on a quarter-to-quarter basis in 3rd Quarter 2026, compared to the 0.5% increase in the previous quarter (see Annex A [PDF, 151.05 KB] (opens in new tab) and Annex B [PDF, 196.06 KB] (opens in new tab)). Sale transaction volume decreased by about 30% on a quarter-on-quarter basis in 3rd Quarter 2026 1.\n3. Prices of non-landed private residential properties increased by 0.9%, compared to the 0.1% decrease in the previous quarter. Prices of non-landed private residential properties in the Core Central Region decreased by 0.1%, compared to the 1.8% increase in the previous quarter. Prices in the Rest of Central Region increased by 0.2%, compared to the 1.2% decrease in the previous quarter. Prices in the Outside Central Region increased by 2.2%, compared to the 0.1% decrease in the previous quarter. For landed properties, prices increased by 2.8% in 3rd Quarter 2026, compared to the 2.5% increase in the previous quarter (see Annex C [PDF, 140.56 KB] (opens in new tab)).\n4. The flash estimates are compiled based on transaction prices submitted for stamp duty payment and data on units sold by developers up till mid-September. The statistics will be updated on 23 October 2026 when URA releases its full set of real estate statistics for 3rd Quarter 2026. Past data have shown that the flash estimates may differ from actual changes. The public is advis"
+        }
+      ],
+      "context": null
+    }
+  ],
+  "responses": [
+    {
+      "stage": "scope",
+      "message": {
+        "content": "{\"in_domain\":true,\"location_dependent\":true,\"geography\":\"Singapore\",\"temporal_scope\":\"current\",\"requested_period\":null}",
+        "refusal": null
+      }
+    },
+    {
+      "stage": "research",
+      "message": {
+        "content": "Here\u2019s a current snapshot of **Singapore private residential prices** as of **4 Dec 2026**:\n\n- **URA private residential price index (Q3 2026, final): 222.5**, up **1.4% q-o-q** and **3.4% y-o-y**. URA says the flash estimate was released on **1 Oct 2026** and the full Q3 2026 statistics were updated on **23 Oct 2026**. [ura.gov.sg](https://www.ura.gov.sg/news/media/pr26-69/)  \n- **Non-landed private homes:** prices rose **1.6% over the 12 months to Nov 2026** in like-for-like terms. [numbers.sg](https://numbers.sg/property/private-home-prices/)  \n- **Median condo/apartment price (12 months to Nov 2026): S$1.963 million**, or **S$2,128 psf**. [numbers.sg](https://numbers.sg/property/private-home-prices/)  \n- By region, the same 12-month median psf was:\n  - **Core Central Region:** **S$2,588 psf**\n  - **Rest of Central Region:** **S$2,365 psf**\n  - **Outside Central Region:** **S$1,858 psf**  \n  [numbers.sg](https://numbers.sg/property/private-home-prices/)\n- **November 2026 private home sales:** **1,180 units sold**, including **360 new units** from developers. [numbers.sg](https://numbers.sg/property/private-home-prices/)\n- For the **12 months to Nov 2026**, the median condo/apartment price in **District 19** was **S$1.56 million** and **S$1,722 psf**. [numbers.sg](https://numbers.sg/property/private-home-prices/)\n\nIf you want, I can also give you a **district-by-district current price table** or a **new-sale vs resale breakdown**.",
+        "annotations": [
+          {
+            "type": "url_citation",
+            "url_citation": {
+              "url": "https://numbers.sg/property/private-home-prices/",
+              "title": "Private property prices (Nov 2026): any condo, street or district",
+              "start_index": 0,
+              "end_index": 0,
+              "content": "# Private home prices: five years of condo and landed sales, by project\n\nEvery private home sale URA has recorded in the last five years, 130,663 of them, and every rental contract, read every morning. Look up a condo, a street or a district; see what a unit like yours would sell for and rent for, and what freehold, the lease left and a higher floor do to the price.\n\nBy Jeremiah Say Updated 27 Nov 2026 Checked 4:10 am, 3 Dec SGT against URA\n\n## Non-landed prices, like for like\n\n+1.6%\n\n12 months to Nov 2026\n\nCondos, apartments and executive condos, the same kind of unit in the same project, a year apart: our index from URA\u2019s records. How we work it out\n\n## Condo median, 12 months to Nov 2026\n\nS$2,128 psf\n\n\u22121.0% on the 12 months before\n\n19,475 sales; median price S$1.96m. A median moves with which projects sell. By district\n\n## Private homes sold, Nov 2026\n\n1,180\n\n360 new from developers\n\n1,726 sold, 344 new, in Nov 2025. Month by month\n\nURA\u2019s private residential transactions, read 4:10 am, 3 Dec; 130,663 sales from Nov 2021. Condo figures include apartments, not executive condos. Look up any project, street or district\n\nUse this chart\n\nCondo and apartment prices per sq ft, project by project, the 12 months to Nov 2026: median S$2,588 in the core central region, S$2,365 in the rest of central, S$1,858 outside. Full-size picture\n\n...\n\n### Private home sales lookup\n\n1,540 sales of condos and apartments in district 19, Dec 2025 to Nov 2026. Median S$1,560,000, middle half S$1.18m to S$2.1m; S$1,722 per sq ft (middle half S$1,520 to S$1,929). 8% of them new sales from developers.\n\n...\n\n## Private home prices, like for like\n\nLike for like, non-landed homes\n\n5 years\n\nTap or hover on the chart to read a value.\n\n95 100 105 110 115 120 125 2022 2023 2024 2025 2026\n\nOur like-for-like index of condo, apartment and executive condo prices, Nov 2021 = 100, monthly.\n\nBy this measure, prices in Nov 2026 were +21.8% on Nov 2021, and +1.6% on a year earlier. Over the same 12 months the plain median per sq ft of condos and apartments moved \u22121.0%: a median follows which projects happen to sell, so it can move the other way from what like units cost.\n\nOur own sum, not URA\u2019s Property Price Index: log price on size, floor band, sale type and month, within each project, from every single-unit condo, apartment and executive condo sale with a floor band. URA publishes its own index each quarter: its latest, for Q3 2026, rose 1.4% on the quarter before, after 0.5% in Q2 (URA, 23 Oct 2026).\n\n...\n\n## Private homes sold each month\n\nPrivate homes sold each month, single units\n\n| Month | Sold | New | Resale and sub-sale |\n| --- | --- | --- | --- |\n| Nov 2026 | 1,180 | 360 | 820 |\n| Oct 2026 | 3,071 | 1,742 | 1,329 |\n| Sep 2026 | 1,780 | 322 | 1,458 |\n\n...\n\nURA gives a band of five floors, never the unit number, and its map point is the project\u2019s, not the unit\u2019s. That is also why no one can reliably pair a resale with the same unit\u2019s earlier purchase from this data alone.\n\n...\n\n- Older sales. URA\u2019s service holds the last five years. URA warns that records older than that could be modified or aborted, so we keep only the latest five years and refresh them daily, as it advises.\n\n...\n\nWhat is the median condo price in Singapore?\n\nIn the 12 months to Nov 2026, the median condo or apartment sold for S$1,963,000, or S$2,128 per sq ft: S$2,588 in the Core Central Region, S$2,365 in the Rest of Central Region and S$1,858 Outside Central Region. Executive condos: S$1,663 per sq ft. Landed homes: a median S$5.28m. Prices differ a lot by project; the lookup above shows any of them.",
+              "uncited": true
+            }
+          },
+          {
+            "type": "url_citation",
+            "url_citation": {
+              "url": "https://www.ura.gov.sg/property-data/private-residential-properties/",
+              "title": "Private Residential Properties | Urban Redevelopment Authority (URA)",
+              "start_index": 0,
+              "end_index": 0,
+              "content": "Find data on property prices, rentals and pipeline supply of private residential properties and executive condominiums.\n\nLast updated on 17 June 2026\n\n## Data available:\n\n- Private residential property transactions\n\n...\n\n- Developers\u2019 sales information",
+              "uncited": true
+            }
+          },
+          {
+            "type": "url_citation",
+            "url_citation": {
+              "url": "https://www.propwise.sg/data/private-property-price-index/",
+              "title": "Private property price index Q3 2026: latest | Propwise.sg",
+              "start_index": 0,
+              "end_index": 0,
+              "content": "# Private property price index Q3 2026: latest\n\nURA's private residential price index for Q3 2026 is 222.5 (final), up 1.4% on Q2 2026 and up 3.4% on Q3 2025.\n\nAs at Q3 2026, released 23 Oct 2026. Next release expected 4 Jan 2027.\n\nPrivate home prices since 1990 URA price index for all private homes, Q1 2009 = 100. Quarterly.\n\n...\n\nLatest: Private 222.5 (Q3 2026), up 3.4% on Q3 2025.\n\nThe index is a market average, not the price of any single home. Marked policy measures are shown for context only.\n\n...\n\nURA private residential price index, all private homes, last 12 quarters, newest first.\n\n| Quarter | Index | Change on the quarter | Change on a year earlier | Status |\n| --- | --- | --- | --- | --- |\n| Q3 2026 | 222.5 | +1.4% | +3.4% | Final |\n\n...\n\n## What it measures\n\nThe URA private residential price index tracks how the prices of private homes, landed and non-landed, move across Singapore, quarter by quarter. URA adjusts it for the mix of homes sold, so a quarter with many city-centre deals does not by itself push the index up.\n\nThe index is set to 100 in its base quarter, the first quarter of 2009. A level on its own is not a price: it only means something next to another level.\n\n## How to read it\n\nRead the change, not the level. The change on the quarter shows the latest move; the change on a year earlier smooths out one-off quarters.\n\nURA publishes a flash estimate on the first working day after each quarter, from deals up to about the middle of the quarter\u2019s last month. It gives the change only. The final index follows a few weeks later and can differ from the flash.\n\nThe index covers the whole private market. Landed homes and the three regions (core central, rest of central and outside central) each have their own index, on the charts page.",
+              "uncited": true
+            }
+          },
+          {
+            "type": "url_citation",
+            "url_citation": {
+              "url": "https://sgproptrace.com/market/index.html",
+              "title": "Singapore Property Market Data & Price Reports 2026 | PropTrace SG",
+              "start_index": 0,
+              "end_index": 0,
+              "content": "# Market Data\n\nLast updated 2026-12-02 \u00b7 PropTrace SG analysis of URA caveat data\n\nFree, data-driven Singapore property market reports - nationwide trends, district-by-district median PSF, new-launch prices and project trackers - all computed directly from public URA caveat data and refreshed as new transactions are published. By PropTrace SG.\n\n## Singapore\n\nSingapore Property Market 2026\n\n17,260 non-landed sales at median S$2,113 psf (resale +1.7% YoY).\n\nView report \u2192\n\nNew Launch Condo Prices 2026\n\n6,254 new-sale units at median S$2,661 psf; ranked best-sellers.\n\n## Districts\n\nDistrict 9 (Orchard / River Valley) Condo Prices 2026\n\nMedian S$2,911 psf across 1,049 transactions; resale freehold 1% above leasehold.\n\nDistrict 10 (Bukit Timah / Holland) Condo Prices 2026\n\nMedian S$2,334 psf across 832 transactions; resale freehold 12% above leasehold.\n\nDistrict 15 (Katong / Tanjong Katong) Condo Prices 2026\n\nMedian S$2,192 psf across 1,354 transactions; resale freehold 12% above leasehold.\n\n...\n\nMethod & source\n\nFigures are computed by PropTrace SG directly from public URA private-residential caveat data (the same records shown on our transaction map). PSF = transaction price \u00f7 strata/land area. \"Median\" is the middle value, which is more robust to outliers than the average. Data refreshes as URA publishes new caveats (typically Tuesdays and Fridays); the most recent months are still filling in. All figures are indicative only.",
+              "uncited": true
+            }
+          },
+          {
+            "type": "url_citation",
+            "url_citation": {
+              "url": "https://www.ura.gov.sg/news/media/pr26-69/",
+              "title": "Release of flash estimate for 3rd Quarter 2026 private residential property price index | Urban Redevelopment Authority (URA)",
+              "start_index": 0,
+              "end_index": 0,
+              "content": "# Release of flash estimate for 3rd Quarter 2026 private residential property price index\n\n1 October 2026\n\n- The overall private residential property price index increased by 1.4% in 3rd Quarter 2026, compared to an increase of 0.5% in 2nd Quarter 2026. For the first three quarters of 2026, the property price index increased by an average of 0.9% per quarter, unchanged from the average quarterly increase over the same period in 2025.\n- To cater to housing demand and maintain market stability, the Government is sustaining a high level of private housing supply through the Government Land Sales Programme. A total of 4,745 private residential units will be launched under the Confirmed List in the second half of 2026, bringing the full-year Confirmed List supply to 9,320 units, more than 50% above the annual average over the past 10 years. This will bring the total supply of private residential units (including Executive Condominium units) expected to be completed over the next few years to around 60,600.\n\n...\n\n1. The Urban Redevelopment Authority (URA) released the flash estimate of the private residential property price index for 3rd Quarter 2026 today.\n2. The flash estimate of the private residential property price index increased by 1.4% on a quarter-to-quarter basis in 3rd Quarter 2026, compared to the 0.5% increase in the previous quarter (see Annex A [PDF, 151.05 KB] (opens in new tab) and Annex B [PDF, 196.06 KB] (opens in new tab)). Sale transaction volume decreased by about 30% on a quarter-on-quarter basis in 3rd Quarter 2026 1.\n3. Prices of non-landed private residential properties increased by 0.9%, compared to the 0.1% decrease in the previous quarter. Prices of non-landed private residential properties in the Core Central Region decreased by 0.1%, compared to the 1.8% increase in the previous quarter. Prices in the Rest of Central Region increased by 0.2%, compared to the 1.2% decrease in the previous quarter. Prices in the Outside Central Region increased by 2.2%, compared to the 0.1% decrease in the previous quarter. For landed properties, prices increased by 2.8% in 3rd Quarter 2026, compared to the 2.5% increase in the previous quarter (see Annex C [PDF, 140.56 KB] (opens in new tab)).\n4. The flash estimates are compiled based on transaction prices submitted for stamp duty payment and data on units sold by developers up till mid-September. The statistics will be updated on 23 October 2026 when URA releases its full set of real estate statistics for 3rd Quarter 2026. Past data have shown that the flash estimates may differ from actual changes. The public is advised to interpret the flash estimates with caution.\n\n 1 Sale transaction volume (up to mid-September) totalled 4,296 in 3rd Quarter 2026, compared to 6,148 in 2nd Quarter 2026. On a year-to-date basis, sale transaction volume totalled 15,857, compared to 19,793 for the corresponding period in 2025.",
+              "uncited": true
+            }
+          }
+        ],
+        "refusal": null
+      }
+    },
+    {
+      "stage": "generation",
+      "message": {
+        "content": "{\"questions\":[{\"id\":\"q1\",\"text\":\"According to Numbers.sg\u2019s \\\"Private property prices (Nov 2026): any condo, street or district,\\\" what was the median price of condos and apartments sold in Singapore in the 12 months to Nov 2026?\",\"choices\":[{\"id\":\"A\",\"text\":\"S$1,963,000\"},{\"id\":\"B\",\"text\":\"S$2,128,000\"},{\"id\":\"C\",\"text\":\"S$1,560,000\"},{\"id\":\"D\",\"text\":\"S$5,280,000\"}],\"correct_choice_id\":\"A\",\"explanation\":\"The passage states that the median condo or apartment sold for S$1,963,000 in the 12 months to Nov 2026. This is a direct factual lookup.\",\"citations\":[{\"passage_id\":\"p-41214f226a4c61e9\"}]},{\"id\":\"q2\",\"text\":\"In Numbers.sg\u2019s November 2026 private home prices summary, what was the median condo or apartment price per square foot in the Core Central Region?\",\"choices\":[{\"id\":\"A\",\"text\":\"S$1,858 per sq ft\"},{\"id\":\"B\",\"text\":\"S$2,588 per sq ft\"},{\"id\":\"C\",\"text\":\"S$2,365 per sq ft\"},{\"id\":\"D\",\"text\":\"S$1,663 per sq ft\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The passage lists the Core Central Region figure as S$2,588 per sq ft. The other numbers belong to other segments or home types.\",\"citations\":[{\"passage_id\":\"p-41214f226a4c61e9\"}]},{\"id\":\"q3\",\"text\":\"According to Numbers.sg\u2019s private home sales lookup, what was the median sale price for condos and apartments in district 19 from Dec 2025 to Nov 2026?\",\"choices\":[{\"id\":\"A\",\"text\":\"S$1,722,000\"},{\"id\":\"B\",\"text\":\"S$1,963,000\"},{\"id\":\"C\",\"text\":\"S$1,560,000\"},{\"id\":\"D\",\"text\":\"S$2,128,000\"}],\"correct_choice_id\":\"C\",\"explanation\":\"The district 19 lookup states a median price of S$1,560,000. That is the figure requested in the question.\",\"citations\":[{\"passage_id\":\"p-1a1c86130c5659c0\"}]},{\"id\":\"q4\",\"text\":\"In Numbers.sg\u2019s \\\"Private homes sold each month\\\" table, how many private homes were sold in Singapore in Nov 2026?\",\"choices\":[{\"id\":\"A\",\"text\":\"1,180\"},{\"id\":\"B\",\"text\":\"1,726\"},{\"id\":\"C\",\"text\":\"820\"},{\"id\":\"D\",\"text\":\"360\"}],\"correct_choice_id\":\"A\",\"explanation\":\"The table shows 1,180 private homes sold in Nov 2026. The other numbers are either from Nov 2025 or the breakdown of the Nov 2026 total.\",\"citations\":[{\"passage_id\":\"p-14ffa82ea96772ad\"}]},{\"id\":\"q5\",\"text\":\"In the same Numbers.sg monthly sales table, how many of the Nov 2026 private home sales were new sales from developers?\",\"choices\":[{\"id\":\"A\",\"text\":\"360\"},{\"id\":\"B\",\"text\":\"820\"},{\"id\":\"C\",\"text\":\"1,180\"},{\"id\":\"D\",\"text\":\"1,742\"}],\"correct_choice_id\":\"A\",\"explanation\":\"The passage says Nov 2026 sales included 360 new sales from developers. This is a direct value from the table.\",\"citations\":[{\"passage_id\":\"p-14ffa82ea96772ad\"}]},{\"id\":\"q6\",\"text\":\"According to Numbers.sg\u2019s like-for-like non-landed home index, by how much were prices up in Nov 2026 versus Nov 2021?\",\"choices\":[{\"id\":\"A\",\"text\":\"+1.6%\"},{\"id\":\"B\",\"text\":\"+21.8%\"},{\"id\":\"C\",\"text\":\"-1.0%\"},{\"id\":\"D\",\"text\":\"+0.5%\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The passage states that prices in Nov 2026 were 21.8% above Nov 2021 on the like-for-like index. That is the requested comparison period.\",\"citations\":[{\"passage_id\":\"p-73283563126e47f3\"}]},{\"id\":\"q7\",\"text\":\"According to Numbers.sg\u2019s November 2026 private home price summary, what was the median condo and apartment price per square foot in the Rest of Central Region?\",\"choices\":[{\"id\":\"A\",\"text\":\"S$2,588 per sq ft\"},{\"id\":\"B\",\"text\":\"S$1,858 per sq ft\"},{\"id\":\"C\",\"text\":\"S$1,663 per sq ft\"},{\"id\":\"D\",\"text\":\"S$2,365 per sq ft\"}],\"correct_choice_id\":\"D\",\"explanation\":\"The passage gives the Rest of Central Region figure as S$2,365 per sq ft. The other values belong to different regions or dwelling types.\",\"citations\":[{\"passage_id\":\"p-41214f226a4c61e9\"}]},{\"id\":\"q8\",\"text\":\"In Numbers.sg\u2019s November 2026 summary, what was the median price per square foot for executive condos?\",\"choices\":[{\"id\":\"A\",\"text\":\"S$2,128 per sq ft\"},{\"id\":\"B\",\"text\":\"S$2,588 per sq ft\"},{\"id\":\"C\",\"text\":\"S$1,858 per sq ft\"},{\"id\":\"D\",\"text\":\"S$1,663 per sq ft\"}],\"correct_choice_id\":\"D\",\"explanation\":\"The passage directly states that executive condos were S$1,663 per sq ft. This is a straightforward retrieval question.\",\"citations\":[{\"passage_id\":\"p-41214f226a4c61e9\"}]},{\"id\":\"q9\",\"text\":\"According to URA\u2019s \\\"Release of flash estimate for 3rd Quarter 2026 private residential property price index,\\\" by how much did the overall private residential property price index increase in 3Q2026?\",\"choices\":[{\"id\":\"A\",\"text\":\"1.4%\"},{\"id\":\"B\",\"text\":\"0.5%\"},{\"id\":\"C\",\"text\":\"0.9%\"},{\"id\":\"D\",\"text\":\"2.8%\"}],\"correct_choice_id\":\"A\",\"explanation\":\"URA states that the overall private residential property price index increased by 1.4% in 3Q2026. The other figures refer to earlier quarter growth or different series.\",\"citations\":[{\"passage_id\":\"p-308cea30359b1009\"}]},{\"id\":\"q10\",\"text\":\"In URA\u2019s 3Q2026 flash estimate, by how much did non-landed private residential property prices in the Outside Central Region increase?\",\"choices\":[{\"id\":\"A\",\"text\":\"-0.1%\"},{\"id\":\"B\",\"text\":\"2.2%\"},{\"id\":\"C\",\"text\":\"0.2%\"},{\"id\":\"D\",\"text\":\"0.9%\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The URA passage says Outside Central Region non-landed prices increased by 2.2% in 3Q2026. This is a direct figure from the bulletin.\",\"citations\":[{\"passage_id\":\"p-e844977fe3a12699\"}]}]}",
+        "refusal": null
+      }
+    },
+    {
+      "stage": "review",
+      "message": {
+        "content": "{\"approved\":true,\"sources\":[{\"source_id\":\"s-81b548113b2cef41\",\"publisher\":\"numbers.sg\",\"authority\":\"industry\",\"suitability_note\":\"Secondary industry source, but the questions explicitly attribute values to Numbers.sg and the cited passages contain the exact figures requested.\",\"geography\":\"Singapore\",\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-6e9e067cb6029e82\",\"publisher\":\"Urban Redevelopment Authority\",\"authority\":\"government\",\"suitability_note\":\"Official government release with the exact private residential property price index figures needed for the questions.\",\"geography\":\"Singapore\",\"segment\":\"private residential property price index\",\"metric\":\"private residential property price index\",\"reporting_period\":\"3rd Quarter 2026\"}],\"questions\":[{\"question_id\":\"q1\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the stated median condo or apartment sale price in the cited Numbers.sg passage.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q2\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the Core Central Region median condo or apartment price per square foot in the cited passage.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q3\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the district 19 median sale price from the private home sales lookup passage.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q4\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the Nov 2026 total private homes sold in the monthly sales table.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q5\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the Nov 2026 count of new sales from developers in the monthly sales table.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q6\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the like-for-like index change from Nov 2021 to Nov 2026 stated in the passage.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q7\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the Rest of Central Region median condo and apartment price per square foot in the summary passage.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q8\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the executive condo median price per square foot in the summary passage.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q9\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the overall private residential property price index increase stated in URA\u2019s 3Q2026 flash estimate.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q10\",\"supported\":true,\"single_answer\":true,\"plausible_distractors\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Direct lookup of the Outside Central Region increase for non-landed private residential property prices in URA\u2019s 3Q2026 flash estimate.\",\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true}]}",
+        "refusal": null
+      }
+    }
+  ]
+}

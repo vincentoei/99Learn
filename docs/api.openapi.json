@@ -279,7 +279,10 @@
               "credits_exhausted",
               "refused",
               "incomplete_output",
-              "call_limit"
+              "call_limit",
+              "clarification",
+              "out_of_domain",
+              "offer_five"
             ],
             "title": "Outcome"
           },
@@ -316,6 +319,17 @@
               }
             ],
             "title": "Validation Check"
+          },
+          "offer_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offer Token"
           }
         },
         "additionalProperties": false,
@@ -330,19 +344,27 @@
         "properties": {
           "topic": {
             "type": "string",
-            "const": "Property valuation fundamentals: comparable sales, location and condition",
+            "maxLength": 300,
+            "minLength": 3,
             "title": "Topic",
             "default": "Property valuation fundamentals: comparable sales, location and condition"
           },
           "difficulty": {
             "type": "string",
-            "const": "easy",
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ],
             "title": "Difficulty",
             "default": "easy"
           },
           "count": {
             "type": "integer",
-            "const": 5,
+            "enum": [
+              5,
+              10
+            ],
             "title": "Count",
             "default": 5
           },
@@ -350,6 +372,24 @@
             "type": "string",
             "maxLength": 300,
             "title": "Refinement",
+            "default": ""
+          },
+          "geography": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Geography",
+            "default": ""
+          },
+          "period": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Period",
+            "default": ""
+          },
+          "accept_five_token": {
+            "type": "string",
+            "maxLength": 120000,
+            "title": "Accept Five Token",
             "default": ""
           }
         },
@@ -507,7 +547,7 @@
               "$ref": "#/components/schemas/Question"
             },
             "type": "array",
-            "maxItems": 5,
+            "maxItems": 10,
             "minItems": 5,
             "title": "Questions"
           },
@@ -515,9 +555,32 @@
             "type": "string",
             "title": "Topic"
           },
+          "count": {
+            "type": "integer",
+            "enum": [
+              5,
+              10
+            ],
+            "title": "Count"
+          },
+          "requested_count": {
+            "type": "integer",
+            "enum": [
+              5,
+              10
+            ],
+            "title": "Requested Count"
+          },
+          "context": {
+            "$ref": "#/components/schemas/TopicContext"
+          },
           "difficulty": {
             "type": "string",
-            "const": "easy",
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ],
             "title": "Difficulty",
             "default": "easy"
           },
@@ -537,6 +600,9 @@
         "required": [
           "questions",
           "topic",
+          "count",
+          "requested_count",
+          "context",
           "sources",
           "metadata"
         ],
@@ -584,6 +650,16 @@
             },
             "type": "array",
             "title": "Passages"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -597,6 +673,157 @@
           "passages"
         ],
         "title": "Source"
+      },
+      "SourceContext": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 1600,
+            "minLength": 1,
+            "title": "Publisher"
+          },
+          "authority": {
+            "type": "string",
+            "enum": [
+              "government",
+              "statistics",
+              "research",
+              "industry",
+              "other"
+            ],
+            "title": "Authority"
+          },
+          "suitability_note": {
+            "type": "string",
+            "maxLength": 1600,
+            "minLength": 1,
+            "title": "Suitability Note"
+          },
+          "geography": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geography"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric"
+          },
+          "reporting_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reporting Period"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "publisher",
+          "authority",
+          "suitability_note",
+          "geography",
+          "segment",
+          "metric",
+          "reporting_period"
+        ],
+        "title": "SourceContext"
+      },
+      "TopicContext": {
+        "properties": {
+          "in_domain": {
+            "type": "boolean",
+            "title": "In Domain"
+          },
+          "location_dependent": {
+            "type": "boolean",
+            "title": "Location Dependent"
+          },
+          "geography": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geography"
+          },
+          "temporal_scope": {
+            "type": "string",
+            "enum": [
+              "timeless",
+              "current",
+              "historical"
+            ],
+            "title": "Temporal Scope"
+          },
+          "requested_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Period"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "refinement": {
+            "type": "string",
+            "title": "Refinement"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "in_domain",
+          "location_dependent",
+          "geography",
+          "temporal_scope",
+          "requested_period",
+          "topic",
+          "refinement"
+        ],
+        "title": "TopicContext"
       }
     }
   }

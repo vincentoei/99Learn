@@ -1,11 +1,11 @@
 # 99Learn
 
-Generate and complete a five-Question easy English Quiz about property valuation
-fundamentals. Inspect the Result, explanations, retained Evidence passages and
-Source metadata after submitting. This implements [issue #2](https://github.com/vincentoei/99Learn/issues/2)
-and the recovery controls in [issue #3](https://github.com/vincentoei/99Learn/issues/3),
-not the full parent MVP: free-text Topics, ten Questions, other Difficulties,
-exports, and public saved-example playback belong to later slices.
+Generate an English property Quiz from a free-text Topic, with five or ten
+Questions and easy, medium or hard Difficulty. Clarify geography and requested
+market periods, complete the Quiz, and inspect the Result with retained Evidence
+passages and Source metadata. This implements [issue #2](https://github.com/vincentoei/99Learn/issues/2),
+[issue #3](https://github.com/vincentoei/99Learn/issues/3), and [issue #4](https://github.com/vincentoei/99Learn/issues/4).
+Exports and saved-example playback remain later slices.
 
 ## Local run
 
@@ -50,61 +50,82 @@ trade-off, not secure examination software.
 
 ## Generation contract
 
-`POST /api/quizzes`, body `{}`, header `X-Demo-Code: <your code>` requests the
-fixed Topic, five Questions and easy Difficulty. Missing or invalid codes are
-rejected in FastAPI before any provider request. Other Topic/count/Difficulty
-values are rejected in this slice. An optional `refinement` string (up to 300
-characters) narrows the existing Topic. It is passed to research, generation,
-repair and review; it does not enable other Topics, counts or Difficulties.
-Responses distinguish `success`, `access_denied`, `evidence_shortfall`,
-`invalid_candidate`, `provider_failure`, `credits_exhausted`, `refused`,
-`incomplete_output`, `call_limit` and `timeout`; failures never include a candidate Quiz. Validation rejections
-include a safe `validation_check` code without quotes, Questions or credentials.
+`POST /api/quizzes`, header `X-Demo-Code: <your code>`, accepts:
 
-1. One research call uses the OpenRouter web plugin with **explicit Exa** and
-   at most five results. Only returned `url_citation.content` is evidence;
-   assistant-written research prose is discarded.
-2. Retain Source URL/title, retrieval time, stable content-derived Source and
-   passage IDs, and provider `published_date` when it is a valid nonfuture ISO
-   date; otherwise Publication date is `null`/“unknown”. Split `[...]`, standalone
-   `...` and `…` gap markers. Retain at most 1,600 characters of each continuous
-   span and 16,000 characters total, preserving the exact retained substring.
-   This does not imply the complete Source was inspected.
-3. A separate schema-constrained generation call creates five Questions. Pydantic
-   validates exact count, four distinct choices A–D, a valid correct-answer ID,
-   explanations and unique Question wording/IDs. Each Citation selects a passage ID
-   from an enum of the retained evidence. The server independently rejects unknown
-   IDs and attaches the corresponding Source and full passage verbatim; the model
-   cannot supply a quote or Source ID. Each passage remains continuous and bounded.
-4. A separate schema-constrained model review checks support, ambiguity,
-   distinct learning points, easy English and Source suitability for all five
-   Questions. Every check must pass. Model review remains fallible; deterministic
-   attaching a genuine passage alone does not establish factual support.
+```json
+{
+  "topic": "Singapore housing prices",
+  "count": 5,
+  "difficulty": "medium",
+  "geography": "Singapore",
+  "period": "Q1 2020",
+  "refinement": "Private residential price index"
+}
+```
 
-5. A structural failure or negative semantic review can trigger **one repair**
-   using the same retained evidence and failed checks. A repaired candidate must
-   pass structural validation and a separate re-review. Invalid review output,
-   refusals, incomplete output and provider failures stop immediately. If repair
-   still cannot produce five supported, unambiguous Questions, withhold the Quiz.
-   No Questions are padded, silently dropped or returned as partial success.
+An empty body still requests the default valuation Topic, five Questions and
+easy Difficulty. Only integer counts 5/10 and easy/medium/hard are supported.
+Missing/invalid access codes are rejected before provider work.
 
-At most **five paid attempts**, including failed requests, no transport retries
-or model fallback, a **90-second shared application deadline**, **1 MB** response
-limit per call, and output-token limits of **1,500 / 6,500 / 2,200 / 6,500 / 2,200**
-for research/generation/review/repair/re-review. Early success takes three calls;
-a structural repair may take four. Each external request receives only the
-remaining deadline, with cancellation across the whole attempt. Low reasoning effort,
-required parameter support and no provider fallback are explicit. Temperature
-is omitted because the selected model does not advertise support. Timings,
-actual model/provider, settings and available numeric usage/cost are returned
-without prompts, credentials or arbitrary provider error bodies.
+1. A schema-constrained scope check extracts geography and historical periods
+   only from explicit input. Missing geography for local Topics returns
+   `clarification`; fill in geography on the same screen and explicitly submit
+   again with retained settings. Out-of-domain requests return `out_of_domain`
+   with property examples and stop before research. The exact unrefined default
+   Topic uses its known timeless scope without a classification call.
+2. Research uses OpenRouter's web plugin, explicit Exa and at most five results.
+   Only returned `url_citation.content` is evidence; assistant prose is discarded.
+   Prefer government/statistical or established research material for markets
+   and attributable industry material for skills. Search rank is not authority.
+3. Retain URLs, titles, retrieval timestamps, stable Source/passage IDs and
+   provider Publication dates only when they are valid, nonfuture ISO dates;
+   otherwise label them unknown. Keep disjoint excerpts separate, with at most
+   1,600 characters per passage and 16,000 in total. Full Sources are not inspected.
+4. Unspecified/current markets require Publication dates in the inclusive
+   preceding 90 days. The independent review extracts Reporting periods from
+   selected passages; their ends must also fall within that window and cannot be
+   future. Supported current-period formats are full English month/year, `Qn YYYY`,
+   four-digit year, or ISO date; other formats fail closed. Historical periods
+   must match explicit input and appear in the selected evidence. Timeless skills
+   may use undated Sources. Retrieval time never substitutes for either date.
+5. Generation selects passage IDs; the server attaches passages verbatim and
+   validates count, four distinct A–D choices, answer IDs and unique Questions.
+   Independent model review gates support, ambiguity, distinct learning points,
+   English, Source suitability, Difficulty, Topic context and consistent scopes.
+   Market passages must include geography, segment, metric and Reporting period.
+   Publisher, authority and suitability assessments remain visible in the Result.
+6. At most one repair/re-review uses the same evidence, and only if both calls
+   fit the hard five-call allowance. Scoped requests normally take four calls;
+   a semantic failure after scope checking stops rather than exceeding the cap.
+   Structural failures can still fit a repair/re-review in five calls. The
+   unrefined default normally takes three calls and can fit a semantic repair.
+7. Ten-Question requests may produce exactly five independently validated and
+   reviewed Questions. The API returns `offer_five`, a message and a signed,
+   request-bound offer token valid for ten minutes, without starting a Quiz.
+   Explicit acceptance sends the original request with `accept_five_token` and
+   publishes those five without another provider call. A changed/expired offer
+   is rejected. Requested count 10 and accepted count 5 stay visible in Quiz/Result.
+   Fewer than five never produces an offer or a partial Quiz. Tokens carry the
+   answer key under the same browser-inspectable self-study trade-off as a Quiz.
 
-The generation screen keeps the demo code, Topic refinement and fixed settings
-after failures. “Refine Topic” edits the focus without making a provider request;
-“Generate a Quiz” explicitly starts another attempt. Credits/permissions errors
-direct the Learner to the demo owner; rate limits suggest waiting. No recovery
-action automatically starts another expensive attempt. Ten-to-five recovery
-remains in the Topic/count slice because ten-Question requests are still rejected.
+Easy identifies explicit facts/principles; medium interprets/compares supported
+information; hard applies a supported principle in a short scenario. Review
+remains fallible and cannot guarantee factual correctness, Source authority,
+classification accuracy or Difficulty quality. Missing metadata is withheld
+rather than guessed; conservative gates can reject otherwise suitable material.
+
+Responses distinguish `success`, `clarification`, `out_of_domain`, `offer_five`,
+`access_denied`, `evidence_shortfall`, `invalid_candidate`, `provider_failure`,
+`credits_exhausted`, `refused`, `incomplete_output`, `call_limit` and `timeout`.
+Failures never include a candidate Quiz. The screen retains input; editing makes
+no provider request, and recovery always needs explicit submission.
+
+At most **five paid attempts**, including failures, with no transport retry or
+model fallback, a **90-second shared deadline**, and **1 MB** per provider response.
+Output limits: scope 700, research 1,500, generation/repair 6,500, review/re-review
+4,000 tokens. Requests receive only the remaining deadline. Low reasoning effort,
+required parameter support and no fallback are explicit. Temperature is omitted.
+Sanitized timing, model/provider and numeric usage/cost metadata are returned.
 
 Spending targets are **US$6 development/evaluation, US$3 demo, US$1 reserve**.
 Leave headroom: stop development around US$5.50 and demo around US$2.50; use a
@@ -136,7 +157,7 @@ npm --prefix frontend run contract
 
 ```bash
 uv run --no-env-file --directory backend python -m pytest
-uv run --no-env-file --directory backend mypy main.py models.py provider.py pipeline.py
+uv run --no-env-file --directory backend mypy main.py models.py provider.py pipeline.py offers.py
 uv run --no-env-file --directory backend ruff check .
 npm --prefix frontend run typecheck
 npm --prefix frontend test
@@ -157,6 +178,11 @@ To make **one paid live attempt** and overwrite `docs/evidence/live-probe.json`:
 ```bash
 uv run --no-env-file --directory backend python ../scripts/live_probe.py
 ```
+
+To probe scoped input, add `--request-json /path/to/request.json --output
+/path/to/evidence.json`. Keep credentials out of the request file. Issue #4's
+[acceptance evidence](docs/evidence/issue-4.md) separates fixture results from
+actual live outcomes and records remaining verification limits.
 
 The probe records only sanitized response/evidence/usage, never request headers.
 To make one paid browser smoke request through the hosted frontend and retain

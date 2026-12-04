@@ -110,7 +110,13 @@ class RecordingTransport(httpx.AsyncBaseTransport):
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--request-json",
+        type=Path,
+        help="Optional GenerationRequest JSON file; no credentials",
+    )
     args = parser.parse_args()
+    payload = json.loads(args.request_json.read_text()) if args.request_json else {}
     transport = RecordingTransport()
     app = create_app(transport=transport)
     started = time.monotonic()
@@ -119,12 +125,13 @@ async def main():
     ) as client:
         response = await client.post(
             "/api/quizzes",
-            json={},
+            json=payload,
             headers={"X-Demo-Code": os.environ.get("DEMO_ACCESS_CODE", "")},
             timeout=95,
         )
     result = {
         "kind": "real_openrouter_attempt",
+        "request": payload,
         "attempted_at": datetime.now(timezone.utc).isoformat(),
         "elapsed_ms": round((time.monotonic() - started) * 1000),
         "http_status": response.status_code,

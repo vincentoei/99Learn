@@ -33,6 +33,11 @@ async def test_real_returned_passages_and_questions_produce_a_complete_quiz(
 
     async def provider(request):
         calls.append(json.loads(request.content))
+        if len(calls) == 3:
+            evidence = json.loads(request.content)["messages"][1]["content"]
+            return httpx.Response(
+                200, json=completion(json.dumps(review(json.loads(evidence))))
+            )
         return httpx.Response(200, json=responses[len(calls) - 1])
 
     app = create_app(transport=httpx.MockTransport(provider))

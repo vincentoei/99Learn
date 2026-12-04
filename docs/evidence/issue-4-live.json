@@ -1,0 +1,47 @@
+{
+  "kind": "real_openrouter_attempt",
+  "request": {
+    "topic": "Current Singapore private residential property price index",
+    "count": 5,
+    "difficulty": "medium"
+  },
+  "attempted_at": "2026-12-04T01:49:27.352787+00:00",
+  "elapsed_ms": 90091,
+  "http_status": 504,
+  "provider_records": [
+    {
+      "http_status": null,
+      "elapsed_ms": 90086,
+      "model": null,
+      "usage": {},
+      "sources": [],
+      "provider_error": null
+    }
+  ],
+  "response": {
+    "outcome": "timeout",
+    "message": "Generation reached its 90-second deadline. No Quiz was published. Retry generation.",
+    "validation_check": null,
+    "metadata": {
+      "generated_at": "2026-12-04T01:49:27.352074Z",
+      "elapsed_ms": 90087,
+      "deadline_seconds": 90.0,
+      "search_engine": "exa",
+      "calls": [
+        {
+          "stage": "scope",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": null,
+          "provider": null,
+          "max_tokens": 700,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 90086,
+          "status": "failed",
+          "usage": {}
+        }
+      ],
+      "review_notice": "Model review is fallible and does not guarantee correctness."
+    }
+  }
+}

@@ -37,6 +37,17 @@ export default function Page() {
   const [failureOutcome, setFailureOutcome] = useState<
     GenerationFailure["outcome"] | null
   >(null);
+  const [topic, setTopic] = useState(
+    "Property valuation fundamentals: comparable sales, location and condition",
+  );
+  const [count, setCount] = useState<5 | 10>(5);
+  const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard">(
+    "easy",
+  );
+  const [geography, setGeography] = useState("");
+  const [period, setPeriod] = useState("");
+  const [offerToken, setOfferToken] = useState("");
+  const geographyInput = useRef<HTMLInputElement>(null);
   const [refinementOpen, setRefinementOpen] = useState(false);
   const [refinement, setRefinement] = useState("");
   const refinementInput = useRef<HTMLInputElement>(null);
@@ -50,12 +61,13 @@ export default function Page() {
       if (raw) {
         const saved = JSON.parse(raw) as Session;
         if (
-          saved.quiz?.questions?.length === 5 &&
+          [5, 10].includes(saved.quiz?.questions?.length) &&
+          saved.quiz.context &&
           Array.isArray(saved.quiz.sources) &&
           saved.answers &&
           Number.isInteger(saved.index) &&
           saved.index >= 0 &&
-          saved.index < 5 &&
+          saved.index < saved.quiz.questions.length &&
           typeof saved.submitted === "boolean" &&
           (!saved.submitted ||
             saved.quiz.questions.every((q) =>
@@ -97,8 +109,11 @@ export default function Page() {
     return () => clearInterval(interval);
   }, [loading]);
 
-  async function generate(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  useEffect(() => {
+    setOfferToken("");
+  }, [topic, count, difficulty, geography, period, refinement]);
+
+  async function generate(acceptFiveToken = "") {
     setError("");
     setFailureOutcome(null);
     setElapsed(0);
@@ -108,11 +123,13 @@ export default function Page() {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Demo-Code": code },
         body: JSON.stringify({
-          topic:
-            "Property valuation fundamentals: comparable sales, location and condition",
-          count: 5,
-          difficulty: "easy",
+          topic,
+          count,
+          difficulty,
           refinement,
+          geography,
+          period,
+          accept_five_token: acceptFiveToken,
         } satisfies GenerationRequest),
         signal: AbortSignal.timeout(95_000),
       });
@@ -120,7 +137,11 @@ export default function Page() {
         | GenerationSuccess
         | GenerationFailure;
       if (!response.ok || data.outcome !== "success") {
-        if (data.outcome !== "success") setFailureOutcome(data.outcome);
+        if (data.outcome !== "success") {
+          setFailureOutcome(data.outcome);
+          setOfferToken(data.offer_token ?? "");
+          if (data.outcome === "clarification") geographyInput.current?.focus();
+        }
         setError(
           data.outcome !== "success"
             ? data.message
@@ -151,6 +172,7 @@ export default function Page() {
       ).length
     : 0;
   const question = session?.quiz.questions[session.index];
+  const total = session?.quiz.questions.length ?? 0;
 
   return (
     <div className="app-shell">
@@ -177,19 +199,110 @@ export default function Page() {
               className="working-surface"
               aria-labelledby="topic-heading"
             >
-              <h2 id="topic-heading">Property valuation fundamentals</h2>
+              <h2 id="topic-heading">Choose your property Topic</h2>
               <p className="topic-description">
-                Comparable sales, location and condition
+                Explore property skills, market facts or local rules.
               </p>
               <ul
                 className="quiz-facts flex flex-wrap gap-3"
                 aria-label="Quiz settings"
               >
-                <li>5 Questions</li>
-                <li>Easy</li>
+                <li>{count} Questions</li>
+                <li>{difficulty[0].toUpperCase() + difficulty.slice(1)}</li>
                 <li>English</li>
               </ul>
-              <form onSubmit={generate} aria-busy={loading}>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void generate();
+                }}
+                aria-busy={loading}
+              >
+                <label className="field-label" htmlFor="property-topic">
+                  Property Topic
+                </label>
+                <input
+                  id="property-topic"
+                  type="text"
+                  value={topic}
+                  required
+                  minLength={3}
+                  maxLength={300}
+                  disabled={loading}
+                  onChange={(event) => setTopic(event.target.value)}
+                />
+                <div className="settings-row">
+                  <div>
+                    <label className="field-label" htmlFor="question-count">
+                      Question count
+                    </label>
+                    <select
+                      id="question-count"
+                      value={count}
+                      disabled={loading}
+                      onChange={(event) =>
+                        setCount(event.target.value === "10" ? 10 : 5)
+                      }
+                    >
+                      <option value="5">5 Questions</option>
+                      <option value="10">10 Questions</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="field-label" htmlFor="difficulty">
+                      Difficulty
+                    </label>
+                    <select
+                      id="difficulty"
+                      value={difficulty}
+                      disabled={loading}
+                      onChange={(event) =>
+                        setDifficulty(event.target.value as typeof difficulty)
+                      }
+                    >
+                      <option value="easy">Easy</option>
+                      <option value="medium">Medium</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                  </div>
+                </div>
+                <p className="field-help">
+                  Easy: identify facts. Medium: interpret or compare. Hard:
+                  apply a principle in a short scenario.
+                </p>
+                <label className="field-label" htmlFor="geography">
+                  Geography or jurisdiction
+                </label>
+                <p id="geography-help" className="field-help">
+                  Required for markets and local rules. Include a country, city
+                  or jurisdiction in your Topic or here.
+                </p>
+                <input
+                  id="geography"
+                  ref={geographyInput}
+                  type="text"
+                  value={geography}
+                  maxLength={120}
+                  disabled={loading}
+                  aria-describedby="geography-help"
+                  onChange={(event) => setGeography(event.target.value)}
+                />
+                <label className="field-label spaced-label" htmlFor="period">
+                  Reporting period (optional)
+                </label>
+                <p id="period-help" className="field-help">
+                  For historical markets, specify a period such as Q1 2020.
+                  Unspecified market requests need current evidence.
+                </p>
+                <input
+                  id="period"
+                  type="text"
+                  value={period}
+                  maxLength={120}
+                  disabled={loading}
+                  aria-describedby="period-help"
+                  onChange={(event) => setPeriod(event.target.value)}
+                />
                 <button
                   className="secondary-button"
                   type="button"
@@ -214,9 +327,8 @@ export default function Page() {
                     Topic refinement
                   </label>
                   <p id="refinement-help" className="field-help">
-                    Narrow this Topic to a learning focus within property
-                    valuation fundamentals. Keep enough scope for five
-                    Questions.
+                    Narrow your Topic to a learning focus. Keep enough scope for
+                    at least five distinct Questions.
                   </p>
                   <input
                     id="topic-refinement"
@@ -259,10 +371,20 @@ export default function Page() {
                     </p>
                     <p>{error}</p>
                     <p>
-                      Your Topic, five Questions and easy Difficulty are
-                      preserved. Generation starts only when you submit.
+                      Your Topic and settings are preserved. Generation starts
+                      only when you submit.
                     </p>
                   </div>
+                )}
+                {offerToken && (
+                  <button
+                    type="button"
+                    className="primary-button"
+                    disabled={loading}
+                    onClick={() => void generate(offerToken)}
+                  >
+                    Accept five Questions
+                  </button>
                 )}
                 {loading && (
                   <div role="status" className="loading-state">
@@ -310,16 +432,19 @@ export default function Page() {
         ) : question ? (
           <>
             <div className="quiz-topline flex items-center justify-between gap-4">
-              <p>Property valuation fundamentals</p>
-              <p className="muted">Easy · 5 Questions</p>
+              <ContextSummary quiz={session.quiz} />
             </div>
             <div className="progress-row flex items-center justify-between gap-4">
-              <p>Question {session.index + 1} of 5</p>
-              <p>{answered} of 5 answered</p>
+              <p>
+                Question {session.index + 1} of {total}
+              </p>
+              <p>
+                {answered} of {total} answered
+              </p>
             </div>
             <progress
               value={answered}
-              max={5}
+              max={total}
               aria-label="Questions answered"
             />
             <section
@@ -367,7 +492,7 @@ export default function Page() {
                 >
                   Previous
                 </button>
-                {session.index < 4 && (
+                {session.index < total - 1 && (
                   <button
                     className="secondary-button"
                     onClick={() =>
@@ -399,16 +524,16 @@ export default function Page() {
             </nav>
             <div className="submit-row flex items-center justify-between gap-4">
               <p id="submit-help" className="muted">
-                {answered < 5
-                  ? `Answer all 5 Questions to submit (${5 - answered} remaining).`
+                {answered < total
+                  ? `Answer all ${total} Questions to submit (${total - answered} remaining).`
                   : "All Questions answered. Ready when you are."}
               </p>
               <button
                 className="primary-button"
-                disabled={answered !== 5}
+                disabled={answered !== total}
                 aria-describedby="submit-help"
                 onClick={() => {
-                  if (answered === 5)
+                  if (answered === total)
                     setSession({ ...session, submitted: true });
                 }}
               >
@@ -435,6 +560,7 @@ function Result({ quiz, answers }: { quiz: Quiz; answers: Answers }) {
   const score = calculateScore(quiz.questions, answers);
   return (
     <>
+      <ContextSummary quiz={quiz} />
       <div className="result-summary">
         <p className="score">
           <strong>
@@ -500,6 +626,9 @@ function Result({ quiz, answers }: { quiz: Quiz; answers: Answers }) {
                     <p className="date-metadata">
                       Publication date: {source.publication_date ?? "unknown"}
                       <br />
+                      Reporting period:{" "}
+                      {source.context?.reporting_period ?? "unknown"}
+                      <br />
                       Retrieved:{" "}
                       <time dateTime={source.retrieved_at}>
                         {new Date(source.retrieved_at).toLocaleString("en-GB", {
@@ -510,6 +639,23 @@ function Result({ quiz, answers }: { quiz: Quiz; answers: Answers }) {
                         UTC
                       </time>
                     </p>
+                    {source.context && (
+                      <p className="date-metadata">
+                        Publisher: {source.context.publisher} (
+                        {source.context.authority})<br />
+                        Scope:{" "}
+                        {[
+                          source.context.geography,
+                          source.context.segment,
+                          source.context.metric,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ") || "Timeless skills"}
+                        <br />
+                        Suitability assessment:{" "}
+                        {source.context.suitability_note}
+                      </p>
+                    )}
                     <p className="muted excerpt-note">
                       This is a retrieved excerpt; the full Source was not
                       inspected.
@@ -522,5 +668,32 @@ function Result({ quiz, answers }: { quiz: Quiz; answers: Answers }) {
         })}
       </ol>
     </>
+  );
+}
+
+function ContextSummary({ quiz }: { quiz: Quiz }) {
+  return (
+    <div aria-label="Topic context" className="topic-context">
+      <p>{quiz.topic}</p>
+      <p className="muted">
+        {quiz.difficulty[0].toUpperCase() + quiz.difficulty.slice(1)} ·{" "}
+        {quiz.count} Questions
+        {quiz.requested_count !== quiz.count
+          ? ` (requested ${quiz.requested_count}; accepted ${quiz.count})`
+          : ""}{" "}
+        · English
+      </p>
+      <p className="muted">
+        {quiz.context.geography ?? "General property principles"} ·{" "}
+        {quiz.context.temporal_scope === "historical"
+          ? `Historical: ${quiz.context.requested_period}`
+          : quiz.context.temporal_scope === "current"
+            ? "Current market evidence (90-day publication window)"
+            : "Timeless skills"}
+      </p>
+      {quiz.context.refinement && (
+        <p className="muted">Focus: {quiz.context.refinement}</p>
+      )}
+    </div>
   );
 }

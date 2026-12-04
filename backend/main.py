@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 
 from models import GenerationFailure, GenerationRequest, GenerationSuccess
 from pipeline import generate_quiz, metadata
+from offers import accept_offer, sign_offer
 from provider import OpenRouter, PipelineFailure
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -48,7 +49,7 @@ def create_app(
             status_code=422,
             content={
                 "outcome": "invalid_candidate",
-                "message": "This slice supports the default property valuation Topic, five Questions and easy Difficulty. Use the default request.",
+                "message": "Enter a property Topic, five or ten Questions, and easy, medium or hard Difficulty. Check the input lengths and supported values.",
             },
         )
 
@@ -90,9 +91,21 @@ def create_app(
                 expires_at=started + min(deadline_seconds, 90),
             )
             try:
+                if request.accept_five_token:
+                    return GenerationSuccess(quiz=accept_offer(request, key))
                 async with asyncio.timeout(min(deadline_seconds, 90)):
                     quiz = await generate_quiz(
-                        provider, started, min(deadline_seconds, 90), request.refinement
+                        provider, started, min(deadline_seconds, 90), request
+                    )
+                if len(quiz.questions) == 5 and request.count == 10:
+                    return JSONResponse(
+                        status_code=422,
+                        content={
+                            "outcome": "offer_five",
+                            "message": "Only five Questions passed evidence and validation checks. Accept these five, or narrow your Topic and try for ten. No Quiz has started.",
+                            "offer_token": sign_offer(quiz, request, key),
+                            "metadata": quiz.metadata.model_dump(mode="json"),
+                        },
                     )
                 return GenerationSuccess(quiz=quiz)
             except TimeoutError:

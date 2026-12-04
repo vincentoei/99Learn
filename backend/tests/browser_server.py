@@ -6,7 +6,7 @@ import os
 import httpx
 
 from main import create_app
-from tests.fixtures import fixture_provider
+from tests.fixtures import fixture_provider, completion
 
 os.environ["DEMO_ACCESS_CODE"] = "browser-test-code"
 os.environ["OPENROUTER_API_KEY"] = "fixture-key"
@@ -15,6 +15,20 @@ os.environ["OPENROUTER_API_KEY"] = "fixture-key"
 async def provider(request: httpx.Request) -> httpx.Response:
     body = json.loads(request.content)
     result = fixture_provider(request)
+    if body.get("response_format", {}).get("json_schema", {}).get("name") == "scope":
+        settings = json.loads(body["messages"][1]["content"])
+        result = completion(
+            json.dumps(
+                {
+                    "in_domain": True,
+                    "location_dependent": settings["topic"]
+                    == "Local property valuation principles",
+                    "geography": settings["geography"] or None,
+                    "temporal_scope": "timeless",
+                    "requested_period": None,
+                }
+            )
+        )
     if (
         "plugins" in body
         and json.loads(body["messages"][1]["content"])["refinement"]

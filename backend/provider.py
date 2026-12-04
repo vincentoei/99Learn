@@ -77,9 +77,13 @@ class OpenRouter:
             payload["response_format"] = {
                 "type": "json_schema",
                 "json_schema": {
-                    "name": "candidate"
-                    if stage in ("generation", "repair")
-                    else "review",
+                    "name": (
+                        "candidate"
+                        if stage in ("generation", "repair")
+                        else "scope"
+                        if stage == "scope"
+                        else "review"
+                    ),
                     "strict": True,
                     "schema": schema
                     if isinstance(schema, dict)
@@ -206,7 +210,7 @@ class OpenRouter:
             ):
                 raise PipelineFailure(
                     "refused",
-                    "The provider refused this request. Refine the Topic within property valuation fundamentals before trying again.",
+                    "The provider refused this request. Refine the Topic within the property industry before trying again.",
                 )
             if choice.get("finish_reason") != "stop":
                 raise PipelineFailure(

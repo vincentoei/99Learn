@@ -50,6 +50,10 @@ and hard applies a supported principle to a short scenario.
 A **Learner**'s selected answers to a **Quiz**.
 _Avoid_: Quiz when referring to the learner's answers
 
+**Generation request**:
+A **Learner**'s instructions for preparing a **Quiz**, tracked until they produce
+a validated **Quiz**, a five-**Question** offer, a clarification or a failure.
+
 **Result**:
 The outcome of a submitted **Quiz attempt**, including the score, correct
 answers, explanations, and supporting **Citations**.

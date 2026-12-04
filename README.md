@@ -18,7 +18,7 @@ editorial revisions on 2026-12-04, and all three hosted examples are verified; t
 
 ## Local run
 
-Tested with Node **20.20.2**, npm **10.8.2**, Python **3.12.13**, and uv **0.11.14**.
+Tested with Node **22.23.5**, npm **10.8.2**, Python **3.12.13**, and uv **0.11.14**.
 Direct dependency versions are pinned; commit lockfiles make installs repeatable.
 
 ```bash
@@ -440,3 +440,40 @@ navigation, period guidance, all three saved Quiz-to-Result journeys, evidence a
 parseable Result exports. These checks made zero paid generation calls.
 See [release evidence](docs/evidence/ui-redesign.json) and
 [hosted checks](docs/evidence/ui-redesign-hosted.json).
+
+## Durable generation prototype
+
+Open `/quiz?generation=durable` to use a resumable background Generation request.
+The normal `/quiz` path remains synchronous during evaluation. The prototype
+returns a job ID immediately, shows actual research/generation/review progress,
+and resumes status checks after a reload in the same tab without storing the
+access code. It publishes only a fully validated Quiz or an explicit five-Question
+offer; all existing quality and Source freshness checks remain in place.
+
+Durable jobs have a **180-second overall limit**, a **75-second provider-call
+limit**, and at most **five paid calls**. The Workflow SDK checkpoints completed
+calls and verified Sources. Provider calls never automatically retry; an uncertain
+step stops safely. Repeated submissions with the same key reuse one run, while
+changed settings under that key are rejected. A new explicit request has a new key
+and can spend credits again. Cancellation stops future steps; an already-running
+provider operation may still consume credits.
+
+Node 22.13 or newer is required; `.nvmrc` pins the tested version. Configure the
+same random server-only `GENERATION_JOB_SECRET` (at least 32 characters) on both
+Vercel projects. For local use, export it before `./scripts/dev.sh` so both
+processes inherit the value. Retain the same value across local restarts. Never
+use a `NEXT_PUBLIC_` variable for this secret. The backend retains the existing
+OpenRouter key and demo code; the frontend never receives the provider key.
+
+Only the tab's request/settings, job ID and expiring read capability are stored
+in session storage. Private workflow checkpoints may include intermediate drafts;
+public status responses contain only progress until a final validated outcome.
+Run payload retention follows the Vercel plan (currently one day after completion
+on Hobby); the app's read capability expires 24 hours after admission. Learner
+answers remain in the browser. This does not add an account or shared Quiz history.
+
+Run fast fixture checks with `npm --prefix frontend run test:browser`. The
+controlled slow/restart/uncertain-step cases live in
+`frontend/tests/browser/jobs.spec.ts` and run separately via their `RUN_*` flags.
+They replace the provider boundary and make no paid calls. Production and live
+verification evidence is recorded in `docs/evidence/durable-generation/`.

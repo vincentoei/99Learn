@@ -22,6 +22,7 @@ from models import (
 from pipeline import generate_quiz, metadata
 from offers import accept_offer, sign_offer
 from provider import OpenRouter, PipelineFailure
+from generation_jobs import JobState, advance_job
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
@@ -37,6 +38,76 @@ def create_app(
             x_demo_code.encode(), configured.encode()
         ):
             raise HTTPException(status_code=403)
+
+    async def authorize_worker(
+        x_generation_job_secret: str = Header(default=""),
+    ) -> None:
+        configured = os.getenv("GENERATION_JOB_SECRET", "")
+        if not configured or not secrets.compare_digest(
+            x_generation_job_secret.encode(), configured.encode()
+        ):
+            raise HTTPException(status_code=403)
+
+    def period_failure(request: GenerationRequest) -> JSONResponse | None:
+        if request.temporal_scope in ("current", "timeless") and request.period:
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "outcome": "clarification",
+                    "message": "A fixed Reporting period belongs to Historical learning. Clear the period for Current markets or General principles, or choose Historical learning.",
+                    "clarification_field": "temporal_scope",
+                },
+            )
+        if request.temporal_scope == "historical" and not re.search(
+            r"(?<!\d)\d{4}(?!\d)", request.period
+        ):
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "outcome": "clarification",
+                    "message": "Enter a historical Reporting period with a year, such as 2021 or Q1 2020, before generating. No generation credits were used.",
+                    "clarification_field": "period",
+                },
+            )
+        return None
+
+    @app.post(
+        "/api/generation-jobs/prepare",
+        response_model=JobState,
+        responses={
+            403: {"model": GenerationFailure},
+            422: {"model": GenerationFailure},
+        },
+    )
+    async def prepare_generation_job(
+        request: GenerationRequest, _access: Annotated[None, Depends(authorize)]
+    ) -> JobState | JSONResponse:
+        failure = period_failure(request)
+        if failure:
+            return failure
+        if request.accept_five_token:
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "outcome": "invalid_candidate",
+                    "message": "Accept the existing five-Question offer instead of starting another generation job.",
+                },
+            )
+        if not os.getenv("OPENROUTER_API_KEY"):
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "outcome": "provider_failure",
+                    "message": "Generation is not configured. Ask the demo owner to check the provider configuration.",
+                },
+            )
+        return JobState(request=request, created_at=time.time(), next_stage="preparing")
+
+    @app.post("/api/generation-jobs/advance", response_model=JobState)
+    async def advance_generation_job(
+        state: JobState, _access: Annotated[None, Depends(authorize_worker)]
+    ) -> JobState:
+        return await advance_job(state, transport)
 
     @app.exception_handler(HTTPException)
     async def access_error(_request: object, exc: HTTPException) -> JSONResponse:
@@ -104,26 +175,9 @@ def create_app(
     async def generate(
         request: GenerationRequest, _access: Annotated[None, Depends(authorize)]
     ) -> GenerationSuccess | JSONResponse:
-        if request.temporal_scope in ("current", "timeless") and request.period:
-            return JSONResponse(
-                status_code=422,
-                content={
-                    "outcome": "clarification",
-                    "message": "A fixed Reporting period belongs to Historical learning. Clear the period for Current markets or General principles, or choose Historical learning.",
-                    "clarification_field": "temporal_scope",
-                },
-            )
-        if request.temporal_scope == "historical" and not re.search(
-            r"(?<!\d)\d{4}(?!\d)", request.period
-        ):
-            return JSONResponse(
-                status_code=422,
-                content={
-                    "outcome": "clarification",
-                    "message": "Enter a historical Reporting period with a year, such as 2021 or Q1 2020, before generating. No generation credits were used.",
-                    "clarification_field": "period",
-                },
-            )
+        failure_response = period_failure(request)
+        if failure_response:
+            return failure_response
         key = os.getenv("OPENROUTER_API_KEY", "")
         if not key:
             return JSONResponse(

@@ -1,0 +1,392 @@
+{
+  "kind": "hosted_durable_generation_probe",
+  "origin": "https://99learn-jobs-web-efa526.vercel.app",
+  "started_at": "2026-12-04T12:00:01.016Z",
+  "request": {},
+  "admissions": 1,
+  "stages": [
+    {
+      "stage": "preparing",
+      "completed_calls": 0,
+      "elapsed_ms": 10703
+    },
+    {
+      "stage": "generation",
+      "completed_calls": 1,
+      "elapsed_ms": 43277
+    },
+    {
+      "stage": "review",
+      "completed_calls": 2,
+      "elapsed_ms": 80272
+    }
+  ],
+  "checks": [
+    "Duplicate admission reuses the same job",
+    "Browser reloaded after admission; access code not persisted",
+    "Final result fetched through a short status request",
+    "Complete Quiz/Result/evidence and parseable export"
+  ],
+  "admission_status": 202,
+  "job_id": "wrun_41M90ET1F20GHD8WTCW09CZQAZ",
+  "response": {
+    "outcome": "success",
+    "quiz": {
+      "questions": [
+        {
+          "id": "q1",
+          "text": "According to the Source, what is true about comparable sales?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Comparable sales use recently sold similar properties to estimate value."
+            },
+            {
+              "id": "B",
+              "text": "It always sets the final sale price."
+            },
+            {
+              "id": "C",
+              "text": "It is irrelevant to every valuation."
+            },
+            {
+              "id": "D",
+              "text": "It replaces all professional judgement."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "Comparable sales use recently sold similar properties to estimate value.",
+          "citations": [
+            {
+              "source_id": "s-5eba990aecb9a32c",
+              "passage_id": "p-218be7ff634db820",
+              "quote": "Comparable sales use recently sold similar properties to estimate value."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "According to the Source, what is true about location?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Location affects property value because access to transport and amenities matters."
+            },
+            {
+              "id": "B",
+              "text": "It always sets the final sale price."
+            },
+            {
+              "id": "C",
+              "text": "It is irrelevant to every valuation."
+            },
+            {
+              "id": "D",
+              "text": "It replaces all professional judgement."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "Location affects property value because access to transport and amenities matters.",
+          "citations": [
+            {
+              "source_id": "s-fb00565c999c7fde",
+              "passage_id": "p-9d09408882d0b17e",
+              "quote": "Location affects property value because access to transport and amenities matters."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "According to the Source, what is true about condition?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Property condition affects value; repairs may reduce what a buyer will pay."
+            },
+            {
+              "id": "B",
+              "text": "It always sets the final sale price."
+            },
+            {
+              "id": "C",
+              "text": "It is irrelevant to every valuation."
+            },
+            {
+              "id": "D",
+              "text": "It replaces all professional judgement."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "Property condition affects value; repairs may reduce what a buyer will pay.",
+          "citations": [
+            {
+              "source_id": "s-b794c58ae410fa36",
+              "passage_id": "p-91412bc2bb2169b9",
+              "quote": "Property condition affects value; repairs may reduce what a buyer will pay."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "According to the Source, what is true about adjustments?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Adjustments account for differences between a property and comparable sales."
+            },
+            {
+              "id": "B",
+              "text": "It always sets the final sale price."
+            },
+            {
+              "id": "C",
+              "text": "It is irrelevant to every valuation."
+            },
+            {
+              "id": "D",
+              "text": "It replaces all professional judgement."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "Adjustments account for differences between a property and comparable sales.",
+          "citations": [
+            {
+              "source_id": "s-8693937a146e9add",
+              "passage_id": "p-04bf82d33f122640",
+              "quote": "Adjustments account for differences between a property and comparable sales."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "text": "According to the Source, what is true about price and value?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "An asking price is a seller's request and is not necessarily market value."
+            },
+            {
+              "id": "B",
+              "text": "It always sets the final sale price."
+            },
+            {
+              "id": "C",
+              "text": "It is irrelevant to every valuation."
+            },
+            {
+              "id": "D",
+              "text": "It replaces all professional judgement."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "An asking price is a seller's request and is not necessarily market value.",
+          "citations": [
+            {
+              "source_id": "s-615a31153d80052f",
+              "passage_id": "p-30158b78aba8040d",
+              "quote": "An asking price is a seller's request and is not necessarily market value."
+            }
+          ]
+        }
+      ],
+      "topic": "Property valuation fundamentals: comparable sales, location and condition",
+      "count": 5,
+      "requested_count": 5,
+      "context": {
+        "in_domain": true,
+        "location_dependent": false,
+        "geography": null,
+        "temporal_scope": "timeless",
+        "requested_period": null,
+        "topic": "Property valuation fundamentals: comparable sales, location and condition",
+        "refinement": ""
+      },
+      "difficulty": "easy",
+      "sources": [
+        {
+          "id": "s-5eba990aecb9a32c",
+          "url": "https://example.org/valuation/0",
+          "title": "Comparable sales",
+          "retrieved_at": "2026-12-04T12:00:44.011432Z",
+          "publication_date": null,
+          "publication_date_evidence": null,
+          "passages": [
+            {
+              "id": "p-218be7ff634db820",
+              "text": "Comparable sales use recently sold similar properties to estimate value."
+            }
+          ],
+          "context": {
+            "source_id": "s-5eba990aecb9a32c",
+            "publisher": "Synthetic industry publisher",
+            "authority": "industry",
+            "suitability_note": "Synthetic fixture, not authority evidence.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        },
+        {
+          "id": "s-fb00565c999c7fde",
+          "url": "https://example.org/valuation/1",
+          "title": "Location",
+          "retrieved_at": "2026-12-04T12:00:44.011432Z",
+          "publication_date": null,
+          "publication_date_evidence": null,
+          "passages": [
+            {
+              "id": "p-9d09408882d0b17e",
+              "text": "Location affects property value because access to transport and amenities matters."
+            }
+          ],
+          "context": {
+            "source_id": "s-fb00565c999c7fde",
+            "publisher": "Synthetic industry publisher",
+            "authority": "industry",
+            "suitability_note": "Synthetic fixture, not authority evidence.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        },
+        {
+          "id": "s-b794c58ae410fa36",
+          "url": "https://example.org/valuation/2",
+          "title": "Condition",
+          "retrieved_at": "2026-12-04T12:00:44.011432Z",
+          "publication_date": null,
+          "publication_date_evidence": null,
+          "passages": [
+            {
+              "id": "p-91412bc2bb2169b9",
+              "text": "Property condition affects value; repairs may reduce what a buyer will pay."
+            }
+          ],
+          "context": {
+            "source_id": "s-b794c58ae410fa36",
+            "publisher": "Synthetic industry publisher",
+            "authority": "industry",
+            "suitability_note": "Synthetic fixture, not authority evidence.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        },
+        {
+          "id": "s-8693937a146e9add",
+          "url": "https://example.org/valuation/3",
+          "title": "Adjustments",
+          "retrieved_at": "2026-12-04T12:00:44.011432Z",
+          "publication_date": null,
+          "publication_date_evidence": null,
+          "passages": [
+            {
+              "id": "p-04bf82d33f122640",
+              "text": "Adjustments account for differences between a property and comparable sales."
+            }
+          ],
+          "context": {
+            "source_id": "s-8693937a146e9add",
+            "publisher": "Synthetic industry publisher",
+            "authority": "industry",
+            "suitability_note": "Synthetic fixture, not authority evidence.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        },
+        {
+          "id": "s-615a31153d80052f",
+          "url": "https://example.org/valuation/4",
+          "title": "Price and value",
+          "retrieved_at": "2026-12-04T12:00:44.011432Z",
+          "publication_date": null,
+          "publication_date_evidence": null,
+          "passages": [
+            {
+              "id": "p-30158b78aba8040d",
+              "text": "An asking price is a seller's request and is not necessarily market value."
+            }
+          ],
+          "context": {
+            "source_id": "s-615a31153d80052f",
+            "publisher": "Synthetic industry publisher",
+            "authority": "industry",
+            "suitability_note": "Synthetic fixture, not authority evidence.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        }
+      ],
+      "metadata": {
+        "generated_at": "2026-12-04T12:01:54.724258Z",
+        "elapsed_ms": 109699,
+        "deadline_seconds": 180,
+        "search_engine": "exa",
+        "calls": [
+          {
+            "stage": "research",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": null,
+            "max_tokens": 1500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 35002,
+            "status": "complete",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 100,
+              "completion_tokens": 200,
+              "cost": 0.001
+            }
+          },
+          {
+            "stage": "generation",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": null,
+            "max_tokens": 6500,
+            "temperature": null,
+            "reasoning_effort": "medium",
+            "elapsed_ms": 35001,
+            "status": "complete",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 100,
+              "completion_tokens": 200,
+              "cost": 0.001
+            }
+          },
+          {
+            "stage": "review",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": null,
+            "max_tokens": 6000,
+            "temperature": null,
+            "reasoning_effort": "medium",
+            "elapsed_ms": 35002,
+            "status": "complete",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 100,
+              "completion_tokens": 200,
+              "cost": 0.001
+            }
+          }
+        ],
+        "review_notice": "Model review is fallible and does not guarantee correctness."
+      }
+    }
+  },
+  "accepted_count": 5,
+  "outcome": "passed",
+  "elapsed_ms": 117387
+}

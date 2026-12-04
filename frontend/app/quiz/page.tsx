@@ -15,6 +15,8 @@ import type {
 import { calculateScore } from "@/lib/score";
 import { failureTitles, evidenceTitles } from "@/lib/generation";
 import { downloadQuiz } from "@/lib/exports";
+import { useGenerationJobs } from "@/lib/use-generation-jobs";
+import { jobStageLabels, type GenerationResult } from "@/lib/jobs";
 
 type Session = {
   quiz: Quiz;
@@ -77,6 +79,50 @@ export default function Page() {
   const savedError = useRef<HTMLParagraphElement>(null);
   const reducedMotion = useReducedMotion();
 
+  function receiveGeneration(data: GenerationResult) {
+    if (data.outcome !== "success") {
+      setFailureOutcome(data.outcome);
+      setEvidenceReason(data.evidence_reason ?? null);
+      setOfferToken(data.offer_token ?? "");
+      setClarificationField(data.clarification_field ?? null);
+      setError(data.message);
+      return;
+    }
+    setSession({
+      quiz: data.quiz,
+      answers: {},
+      index: 0,
+      submitted: false,
+      origin: { kind: "generated" },
+    });
+    setCode("");
+  }
+  const jobs = useGenerationJobs({
+    onResult: receiveGeneration,
+    onBusy: setLoading,
+    onError: setError,
+  });
+  useEffect(() => {
+    jobs.setPaused(Boolean(session));
+  }, [Boolean(session), jobs.setPaused]);
+  useEffect(() => {
+    const settings = jobs.pending?.request;
+    if (!settings) return;
+    setTopic(settings.topic ?? "");
+    setCount(settings.count ?? 5);
+    setDifficulty(settings.difficulty ?? "easy");
+    setGeography(settings.geography ?? "");
+    setPeriod(settings.period ?? "");
+    setRefinement(settings.refinement ?? "");
+    setLearningMode(
+      settings.temporal_scope === "current"
+        ? "current"
+        : settings.temporal_scope === "historical"
+          ? "historical"
+          : "principles",
+    );
+  }, [jobs.pending?.key]);
+
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(STORAGE_KEY);
@@ -125,11 +171,19 @@ export default function Page() {
     if (!loading) return;
     const started = Date.now();
     const interval = setInterval(
-      () => setElapsed(Math.floor((Date.now() - started) / 1000)),
+      () =>
+        setElapsed(
+          Math.max(
+            0,
+            Math.floor(
+              (Date.now() - (jobs.pending?.job?.created_at ?? started)) / 1000,
+            ),
+          ),
+        ),
       1000,
     );
     return () => clearInterval(interval);
-  }, [loading]);
+  }, [loading, jobs.pending?.job?.created_at]);
 
   useEffect(() => {
     setOfferToken("");
@@ -170,51 +224,34 @@ export default function Page() {
     setAcceptingOffer(Boolean(acceptFiveToken));
     setLoading(true);
     try {
+      const settings = {
+        topic,
+        count,
+        difficulty,
+        refinement,
+        geography,
+        temporal_scope:
+          learningMode === "principles"
+            ? "timeless"
+            : learningMode === "current"
+              ? "current"
+              : "historical",
+        period: learningMode === "historical" ? period : "",
+        accept_five_token: acceptFiveToken,
+      } satisfies GenerationRequest;
+
+      if (jobs.enabled && !acceptFiveToken) {
+        const failure = await jobs.start(settings, code);
+        if (failure) receiveGeneration(failure);
+        return;
+      }
       const response = await fetch("/api/quizzes", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Demo-Code": code },
-        body: JSON.stringify({
-          topic,
-          count,
-          difficulty,
-          refinement,
-          geography,
-          temporal_scope:
-            learningMode === "principles"
-              ? "timeless"
-              : learningMode === "current"
-                ? "current"
-                : "historical",
-          period: learningMode === "historical" ? period : "",
-          accept_five_token: acceptFiveToken,
-        } satisfies GenerationRequest),
+        body: JSON.stringify(settings),
         signal: AbortSignal.timeout(95_000),
       });
-      const data = (await response.json()) as
-        | GenerationSuccess
-        | GenerationFailure;
-      if (!response.ok || data.outcome !== "success") {
-        if (data.outcome !== "success") {
-          setFailureOutcome(data.outcome);
-          setEvidenceReason(data.evidence_reason ?? null);
-          setOfferToken(data.offer_token ?? "");
-          setClarificationField(data.clarification_field ?? null);
-        }
-        setError(
-          data.outcome !== "success"
-            ? data.message
-            : "Generation failed. Please try again.",
-        );
-        return;
-      }
-      setSession({
-        quiz: data.quiz,
-        answers: {},
-        index: 0,
-        submitted: false,
-        origin: { kind: "generated" },
-      });
-      setCode("");
+      receiveGeneration((await response.json()) as GenerationResult);
     } catch (cause) {
       const timedOut =
         cause instanceof DOMException &&
@@ -371,264 +408,275 @@ export default function Page() {
                     void generate();
                   }}
                 >
-                  <fieldset className="learning-modes">
-                    <legend className="field-label">
-                      Choose a learning mode
-                    </legend>
+                  {jobs.enabled && (
                     <p className="field-help">
-                      Choose general skills, recent figures or a specific past
-                      period. Your Topic must match this mode. Switching modes
-                      keeps your Topic text.
-                    </p>
-                    <div className="mode-options">
-                      {[
-                        [
-                          "principles",
-                          "General principles",
-                          "Valuation methods, buyer objections, professional skills. No year needed.",
-                        ],
-                        [
-                          "current",
-                          "Current markets",
-                          "Recent market figures in a specific place. No year needed; we check Source dates.",
-                        ],
-                        [
-                          "historical",
-                          "Historical learning",
-                          "Market figures or dated rules for a specific place and period.",
-                        ],
-                      ].map(([value, title, detail]) => (
-                        <button
-                          key={value}
-                          type="button"
-                          disabled={loading}
-                          aria-pressed={learningMode === value}
-                          ref={value === "principles" ? modeInput : undefined}
-                          aria-describedby={
-                            clarificationField === "temporal_scope" &&
-                            failureOutcome === "clarification"
-                              ? "generation-error"
-                              : undefined
-                          }
-                          className="mode-option"
-                          onClick={() => {
-                            setLearningMode(value);
-                            setOfferToken("");
-                            if (value !== "historical") setPeriod("");
-                          }}
-                        >
-                          <strong>{title}</strong>
-                          <span>{detail}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
-                  {learningMode === "current" && (
-                    <p className="field-help">
-                      We find the Reporting period for you. Current markets
-                      require a verified Publication date and Reporting period
-                      within the last 90 days. Missing Source dates can prevent
-                      generation even when your inputs are complete.
+                      Your Quiz can take up to three minutes. You can reload
+                      this tab and reconnect while it is prepared.
                     </p>
                   )}
-                  <div className="topic-starter">
-                    <p className="field-label">
-                      {learningMode === "principles"
-                        ? "Start with a skill or principle"
-                        : learningMode === "current"
-                          ? "Name a market and a location"
-                          : "Name the dated facts you want to learn"}
-                    </p>
-                    <p className="field-help">
-                      {learningMode === "principles"
-                        ? "For example: how comparable sales, location and condition affect valuation. Leave dates out of general principles."
-                        : learningMode === "current"
-                          ? "For example: current Singapore private residential prices. A recent publication alone does not make old figures current."
-                          : "For example: Singapore private residential price index in Q1 2020. A year alone does not give general valuation principles a historical focus."}
-                    </p>
-                    <button
-                      className="text-button"
-                      type="button"
-                      disabled={loading}
-                      onClick={() => {
-                        setTopic(
-                          learningMode === "principles"
-                            ? "Property valuation fundamentals: comparable sales, location and condition"
-                            : learningMode === "current"
-                              ? "Current Singapore private residential prices"
-                              : "Singapore private residential price index in Q1 2020",
-                        );
-                        if (learningMode !== "principles")
-                          setGeography("Singapore");
-                        if (learningMode === "historical") setPeriod("Q1 2020");
-                      }}
-                    >
-                      Use this Topic
-                    </button>
-                  </div>
-                  <label className="field-label" htmlFor="property-topic">
-                    Property Topic
-                  </label>
-                  <p id="topic-help" className="field-help">
-                    For example: Singapore housing prices in Q1 2020, handling
-                    buyer objections, or property valuation fundamentals.
-                    Include a location for markets and local rules.
-                  </p>
-                  <input
-                    id="property-topic"
-                    aria-describedby="topic-help"
-                    type="text"
-                    value={topic}
-                    required
-                    minLength={3}
-                    maxLength={300}
-                    disabled={loading}
-                    onChange={(event) => setTopic(event.target.value)}
-                  />
-                  <div className="settings-row">
-                    <div>
-                      <label className="field-label" htmlFor="question-count">
-                        Question count
-                      </label>
-                      <select
-                        id="question-count"
-                        value={count}
+                  <fieldset disabled={Boolean(jobs.pending)}>
+                    <fieldset className="learning-modes">
+                      <legend className="field-label">
+                        Choose a learning mode
+                      </legend>
+                      <p className="field-help">
+                        Choose general skills, recent figures or a specific past
+                        period. Your Topic must match this mode. Switching modes
+                        keeps your Topic text.
+                      </p>
+                      <div className="mode-options">
+                        {[
+                          [
+                            "principles",
+                            "General principles",
+                            "Valuation methods, buyer objections, professional skills. No year needed.",
+                          ],
+                          [
+                            "current",
+                            "Current markets",
+                            "Recent market figures in a specific place. No year needed; we check Source dates.",
+                          ],
+                          [
+                            "historical",
+                            "Historical learning",
+                            "Market figures or dated rules for a specific place and period.",
+                          ],
+                        ].map(([value, title, detail]) => (
+                          <button
+                            key={value}
+                            type="button"
+                            disabled={loading}
+                            aria-pressed={learningMode === value}
+                            ref={value === "principles" ? modeInput : undefined}
+                            aria-describedby={
+                              clarificationField === "temporal_scope" &&
+                              failureOutcome === "clarification"
+                                ? "generation-error"
+                                : undefined
+                            }
+                            className="mode-option"
+                            onClick={() => {
+                              setLearningMode(value);
+                              setOfferToken("");
+                              if (value !== "historical") setPeriod("");
+                            }}
+                          >
+                            <strong>{title}</strong>
+                            <span>{detail}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                    {learningMode === "current" && (
+                      <p className="field-help">
+                        We find the Reporting period for you. Current markets
+                        require a verified Publication date and Reporting period
+                        within the last 90 days. Missing Source dates can
+                        prevent generation even when your inputs are complete.
+                      </p>
+                    )}
+                    <div className="topic-starter">
+                      <p className="field-label">
+                        {learningMode === "principles"
+                          ? "Start with a skill or principle"
+                          : learningMode === "current"
+                            ? "Name a market and a location"
+                            : "Name the dated facts you want to learn"}
+                      </p>
+                      <p className="field-help">
+                        {learningMode === "principles"
+                          ? "For example: how comparable sales, location and condition affect valuation. Leave dates out of general principles."
+                          : learningMode === "current"
+                            ? "For example: current Singapore private residential prices. A recent publication alone does not make old figures current."
+                            : "For example: Singapore private residential price index in Q1 2020. A year alone does not give general valuation principles a historical focus."}
+                      </p>
+                      <button
+                        className="text-button"
+                        type="button"
                         disabled={loading}
-                        onChange={(event) =>
-                          setCount(event.target.value === "10" ? 10 : 5)
-                        }
+                        onClick={() => {
+                          setTopic(
+                            learningMode === "principles"
+                              ? "Property valuation fundamentals: comparable sales, location and condition"
+                              : learningMode === "current"
+                                ? "Current Singapore private residential prices"
+                                : "Singapore private residential price index in Q1 2020",
+                          );
+                          if (learningMode !== "principles")
+                            setGeography("Singapore");
+                          if (learningMode === "historical")
+                            setPeriod("Q1 2020");
+                        }}
                       >
-                        <option value="5">5 Questions</option>
-                        <option value="10">10 Questions</option>
-                      </select>
+                        Use this Topic
+                      </button>
                     </div>
-                    <div>
-                      <label className="field-label" htmlFor="difficulty">
-                        Difficulty
-                      </label>
-                      <select
-                        id="difficulty"
-                        value={difficulty}
-                        disabled={loading}
-                        onChange={(event) =>
-                          setDifficulty(event.target.value as typeof difficulty)
-                        }
-                      >
-                        <option value="easy">Easy</option>
-                        <option value="medium">Medium</option>
-                        <option value="hard">Hard</option>
-                      </select>
-                    </div>
-                  </div>
-                  <p className="field-help">
-                    Easy: identify facts. Medium: interpret or compare. Hard:
-                    apply a principle in a short scenario.
-                  </p>
-                  <label className="field-label" htmlFor="geography">
-                    Geography or jurisdiction
-                  </label>
-                  <p id="geography-help" className="field-help">
-                    Required for markets and local rules. Include a country,
-                    city or jurisdiction in your Topic or here.
-                  </p>
-                  <input
-                    id="geography"
-                    ref={geographyInput}
-                    type="text"
-                    value={geography}
-                    maxLength={120}
-                    disabled={loading}
-                    aria-describedby={
-                      failureOutcome === "clarification" &&
-                      clarificationField === "geography"
-                        ? "geography-help generation-error"
-                        : "geography-help"
-                    }
-                    aria-invalid={
-                      (failureOutcome === "clarification" &&
-                        clarificationField === "geography") ||
-                      undefined
-                    }
-                    onChange={(event) => setGeography(event.target.value)}
-                  />
-                  <div hidden={learningMode !== "historical"}>
-                    <label
-                      className="field-label spaced-label"
-                      htmlFor="period"
-                    >
-                      Reporting period (required)
+                    <label className="field-label" htmlFor="property-topic">
+                      Property Topic
                     </label>
-                    <p id="period-help" className="field-help">
-                      Enter the period for the market figures or dated rules
-                      named in your Topic, such as 2021 or Q1 2020. For general
-                      skills, choose General principles above.
+                    <p id="topic-help" className="field-help">
+                      For example: Singapore housing prices in Q1 2020, handling
+                      buyer objections, or property valuation fundamentals.
+                      Include a location for markets and local rules.
                     </p>
                     <input
-                      id="period"
-                      ref={periodInput}
-                      required={learningMode === "historical"}
-                      pattern={
-                        learningMode === "historical"
-                          ? ".*\\b[0-9]{4}\\b.*"
-                          : undefined
-                      }
-                      title="Enter a year or period, such as 2021 or Q1 2020."
+                      id="property-topic"
+                      aria-describedby="topic-help"
                       type="text"
-                      value={period}
+                      value={topic}
+                      required
+                      minLength={3}
+                      maxLength={300}
+                      disabled={loading}
+                      onChange={(event) => setTopic(event.target.value)}
+                    />
+                    <div className="settings-row">
+                      <div>
+                        <label className="field-label" htmlFor="question-count">
+                          Question count
+                        </label>
+                        <select
+                          id="question-count"
+                          value={count}
+                          disabled={loading}
+                          onChange={(event) =>
+                            setCount(event.target.value === "10" ? 10 : 5)
+                          }
+                        >
+                          <option value="5">5 Questions</option>
+                          <option value="10">10 Questions</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="field-label" htmlFor="difficulty">
+                          Difficulty
+                        </label>
+                        <select
+                          id="difficulty"
+                          value={difficulty}
+                          disabled={loading}
+                          onChange={(event) =>
+                            setDifficulty(
+                              event.target.value as typeof difficulty,
+                            )
+                          }
+                        >
+                          <option value="easy">Easy</option>
+                          <option value="medium">Medium</option>
+                          <option value="hard">Hard</option>
+                        </select>
+                      </div>
+                    </div>
+                    <p className="field-help">
+                      Easy: identify facts. Medium: interpret or compare. Hard:
+                      apply a principle in a short scenario.
+                    </p>
+                    <label className="field-label" htmlFor="geography">
+                      Geography or jurisdiction
+                    </label>
+                    <p id="geography-help" className="field-help">
+                      Required for markets and local rules. Include a country,
+                      city or jurisdiction in your Topic or here.
+                    </p>
+                    <input
+                      id="geography"
+                      ref={geographyInput}
+                      type="text"
+                      value={geography}
                       maxLength={120}
                       disabled={loading}
                       aria-describedby={
                         failureOutcome === "clarification" &&
-                        clarificationField === "period"
-                          ? "period-help generation-error"
-                          : "period-help"
+                        clarificationField === "geography"
+                          ? "geography-help generation-error"
+                          : "geography-help"
                       }
                       aria-invalid={
                         (failureOutcome === "clarification" &&
-                          clarificationField === "period") ||
+                          clarificationField === "geography") ||
                         undefined
                       }
-                      onChange={(event) => setPeriod(event.target.value)}
+                      onChange={(event) => setGeography(event.target.value)}
                     />
-                  </div>
-                  <button
-                    className="secondary-button"
-                    type="button"
-                    disabled={loading}
-                    aria-expanded={refinementOpen}
-                    aria-controls="topic-refinement-fields"
-                    onClick={() => {
-                      setRefinementOpen(true);
-                      requestAnimationFrame(() =>
-                        refinementInput.current?.focus(),
-                      );
-                    }}
-                  >
-                    Refine Topic
-                  </button>
-                  <div
-                    id="topic-refinement-fields"
-                    hidden={!refinementOpen}
-                    className="refinement-fields"
-                  >
-                    <label className="field-label" htmlFor="topic-refinement">
-                      Topic refinement
-                    </label>
-                    <p id="refinement-help" className="field-help">
-                      Narrow your Topic to a learning focus. Keep enough scope
-                      for at least five distinct Questions.
-                    </p>
-                    <input
-                      id="topic-refinement"
-                      type="text"
-                      ref={refinementInput}
-                      value={refinement}
-                      onChange={(event) => setRefinement(event.target.value)}
-                      maxLength={300}
-                      aria-describedby="refinement-help"
+                    <div hidden={learningMode !== "historical"}>
+                      <label
+                        className="field-label spaced-label"
+                        htmlFor="period"
+                      >
+                        Reporting period (required)
+                      </label>
+                      <p id="period-help" className="field-help">
+                        Enter the period for the market figures or dated rules
+                        named in your Topic, such as 2021 or Q1 2020. For
+                        general skills, choose General principles above.
+                      </p>
+                      <input
+                        id="period"
+                        ref={periodInput}
+                        required={learningMode === "historical"}
+                        pattern={
+                          learningMode === "historical"
+                            ? ".*\\b[0-9]{4}\\b.*"
+                            : undefined
+                        }
+                        title="Enter a year or period, such as 2021 or Q1 2020."
+                        type="text"
+                        value={period}
+                        maxLength={120}
+                        disabled={loading}
+                        aria-describedby={
+                          failureOutcome === "clarification" &&
+                          clarificationField === "period"
+                            ? "period-help generation-error"
+                            : "period-help"
+                        }
+                        aria-invalid={
+                          (failureOutcome === "clarification" &&
+                            clarificationField === "period") ||
+                          undefined
+                        }
+                        onChange={(event) => setPeriod(event.target.value)}
+                      />
+                    </div>
+                    <button
+                      className="secondary-button"
+                      type="button"
                       disabled={loading}
-                    />
-                  </div>
+                      aria-expanded={refinementOpen}
+                      aria-controls="topic-refinement-fields"
+                      onClick={() => {
+                        setRefinementOpen(true);
+                        requestAnimationFrame(() =>
+                          refinementInput.current?.focus(),
+                        );
+                      }}
+                    >
+                      Refine Topic
+                    </button>
+                    <div
+                      id="topic-refinement-fields"
+                      hidden={!refinementOpen}
+                      className="refinement-fields"
+                    >
+                      <label className="field-label" htmlFor="topic-refinement">
+                        Topic refinement
+                      </label>
+                      <p id="refinement-help" className="field-help">
+                        Narrow your Topic to a learning focus. Keep enough scope
+                        for at least five distinct Questions.
+                      </p>
+                      <input
+                        id="topic-refinement"
+                        type="text"
+                        ref={refinementInput}
+                        value={refinement}
+                        onChange={(event) => setRefinement(event.target.value)}
+                        maxLength={300}
+                        aria-describedby="refinement-help"
+                        disabled={loading}
+                      />
+                    </div>
+                  </fieldset>
                   <label className="field-label" htmlFor="demo-code">
                     Demo access code
                   </label>
@@ -641,7 +689,7 @@ export default function Page() {
                     type="password"
                     value={code}
                     onChange={(event) => setCode(event.target.value)}
-                    required
+                    required={!jobs.pending?.job}
                     maxLength={200}
                     autoComplete="off"
                     aria-describedby={
@@ -674,8 +722,9 @@ export default function Page() {
                       </p>
                       <p>{error}</p>
                       <p>
-                        Your Topic and settings are preserved. Generation starts
-                        only when you submit.
+                        {jobs.pending
+                          ? "Your saved request is preserved. Reconnecting checks the same generation job."
+                          : "Your Topic and settings are preserved. Generation starts only when you submit."}
                       </p>
                       <p>
                         <a href="#saved-heading">Play the saved example</a>{" "}
@@ -699,21 +748,50 @@ export default function Page() {
                       <p role="status">
                         {acceptingOffer
                           ? "Opening your five supported Questions…"
-                          : "Researching, generating and reviewing your Quiz…"}
+                          : jobs.enabled
+                            ? (jobStageLabels[
+                                jobs.progress?.stage ?? "preparing"
+                              ] ?? "Preparing your Quiz…")
+                            : "Researching, generating and reviewing your Quiz…"}
                       </p>
                       <p className="muted" aria-live="off">
-                        {elapsed}s elapsed. Generation has a 90-second limit;
-                        connection handling can take a few seconds longer.
+                        {elapsed}s elapsed.{" "}
+                        {jobs.enabled
+                          ? "Generation has a three-minute limit. You can reload this tab without restarting it."
+                          : "Generation has a 90-second limit; connection handling can take a few seconds longer."}
                       </p>
                     </div>
                   )}
                   <button
                     className="primary-button"
-                    disabled={loading || exampleLoading || !code.trim()}
+                    disabled={
+                      loading ||
+                      exampleLoading ||
+                      (!code.trim() && !jobs.pending?.job)
+                    }
                     type="submit"
                   >
-                    {loading ? "Generating your Quiz…" : "Generate a Quiz"}
+                    {loading
+                      ? "Generating your Quiz…"
+                      : jobs.pending
+                        ? "Reconnect generation"
+                        : "Generate a Quiz"}
                   </button>
+                  {jobs.pending?.job && (
+                    <>
+                      <button
+                        className="secondary-button"
+                        type="button"
+                        onClick={() => void jobs.cancel()}
+                      >
+                        Cancel generation
+                      </button>
+                      <p className="field-help">
+                        Cancellation stops future steps. A provider call already
+                        in progress may still use credits.
+                      </p>
+                    </>
+                  )}
                 </form>
               </section>
             </div>

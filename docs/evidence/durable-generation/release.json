@@ -1,0 +1,24 @@
+{
+  "status": "hosted_fixture_passed_production_prepared",
+  "limits": {
+    "job_seconds": 180,
+    "provider_call_seconds": 75,
+    "paid_calls_per_job": 5,
+    "automatic_paid_retries": 0
+  },
+  "checks": "local-checks.json",
+  "hosted_fixture": "hosted-fixture.json",
+  "runtime_hashes": {
+    "backend/main.py": "c645e503fa8fdb8cbe9a619aa8e5e78f161771764a2503e2a591c564363bf079",
+    "backend/pipeline.py": "1da252bca78b20180ea2e6ee72b5fe36e34f40a5c135033a85680b57036b9f45",
+    "backend/generation_jobs.py": "f91b58942265e21aa67cde6a37454b4f8443dbe822f72d6281611a6afab98ba8",
+    "frontend/app/quiz/page.tsx": "bcac2d3b3ce105e0610ed2428886c9c780bad4918d18d2cd605f0bfb792b873f",
+    "frontend/lib/job-server.ts": "6be74092a7fd0598ba4e7e648b75094fcb2cc3f5a499c70c208a63dfe5840ca6",
+    "frontend/lib/use-generation-jobs.ts": "44378cf826ec54f1f2fb86b8a0f1945913b53c9c9ef5ae4e7999af070981c502",
+    "frontend/workflows/generation.ts": "4e86e3a01e6fd547a68b543eee0fa084e4f858da740d1906f8820753f90db86d",
+    "frontend/workflows/generation-step.ts": "85029313b113a2812fdfd26d25ee96dcbf739463b50abab50480767b48fe6283",
+    "frontend/next.config.ts": "4ed5560ebdd176175151095378a9d0a000454be84f090759eef1bad6418184e0",
+    "frontend/package-lock.json": "3e37c74c20b28b9bffc5544daaa9b3e1e1f3b20e982e95d9783dfe1fc890a6dc"
+  },
+  "source_note": "Runtime source committed before production deployment; exact commit recorded after commit."
+}

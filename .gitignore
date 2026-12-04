@@ -15,6 +15,7 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 /frontend/next-env.d.ts
+.workflow-data/
 
 # Shared Impeccable config/design/surface briefs are tracked; keep local artifacts out.
 /.impeccable/config.local.json

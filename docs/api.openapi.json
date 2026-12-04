@@ -5,6 +5,116 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/generation-jobs/prepare": {
+      "post": {
+        "summary": "Prepare Generation Job",
+        "operationId": "prepare_generation_job_api_generation_jobs_prepare_post",
+        "parameters": [
+          {
+            "name": "x-demo-code",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Demo-Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobState-Output"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationFailure"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerationFailure"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/generation-jobs/advance": {
+      "post": {
+        "summary": "Advance Generation Job",
+        "operationId": "advance_generation_job_api_generation_jobs_advance_post",
+        "parameters": [
+          {
+            "name": "x-generation-job-secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Generation-Job-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobState-Input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobState-Output"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "summary": "Health",
@@ -326,6 +436,30 @@
         ],
         "title": "Citation"
       },
+      "CompletedCall": {
+        "properties": {
+          "signature": {
+            "type": "string",
+            "title": "Signature"
+          },
+          "record": {
+            "$ref": "#/components/schemas/CallRecord"
+          },
+          "message": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "signature",
+          "record",
+          "message"
+        ],
+        "title": "CompletedCall"
+      },
       "GenerationFailure": {
         "properties": {
           "outcome": {
@@ -538,6 +672,110 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "JobState-Input": {
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/GenerationRequest"
+          },
+          "created_at": {
+            "type": "number",
+            "title": "Created At"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/CompletedCall"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "History",
+            "default": []
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources",
+            "default": []
+          },
+          "next_stage": {
+            "type": "string",
+            "title": "Next Stage",
+            "default": "scope"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request",
+          "created_at"
+        ],
+        "title": "JobState"
+      },
+      "JobState-Output": {
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/GenerationRequest"
+          },
+          "created_at": {
+            "type": "number",
+            "title": "Created At"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/CompletedCall"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "History",
+            "default": []
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources",
+            "default": []
+          },
+          "next_stage": {
+            "type": "string",
+            "title": "Next Stage",
+            "default": "scope"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request",
+          "created_at"
+        ],
+        "title": "JobState"
       },
       "Metadata": {
         "properties": {

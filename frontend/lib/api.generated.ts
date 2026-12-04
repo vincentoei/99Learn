@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+  "/api/generation-jobs/prepare": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Prepare Generation Job */
+    post: operations["prepare_generation_job_api_generation_jobs_prepare_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/generation-jobs/advance": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Advance Generation Job */
+    post: operations["advance_generation_job_api_generation_jobs_advance_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/health": {
     parameters: {
       query?: never;
@@ -104,6 +138,16 @@ export interface components {
       passage_id: string;
       /** Quote */
       quote: string;
+    };
+    /** CompletedCall */
+    CompletedCall: {
+      /** Signature */
+      signature: string;
+      record: components["schemas"]["CallRecord"];
+      /** Message */
+      message: {
+        [key: string]: unknown;
+      };
     };
     /** GenerationFailure */
     GenerationFailure: {
@@ -210,6 +254,56 @@ export interface components {
     HTTPValidationError: {
       /** Detail */
       detail?: components["schemas"]["ValidationError"][];
+    };
+    /** JobState */
+    "JobState-Input": {
+      request: components["schemas"]["GenerationRequest"];
+      /** Created At */
+      created_at: number;
+      /**
+       * History
+       * @default []
+       */
+      history: components["schemas"]["CompletedCall"][];
+      /**
+       * Sources
+       * @default []
+       */
+      sources: components["schemas"]["Source"][];
+      /**
+       * Next Stage
+       * @default scope
+       */
+      next_stage: string;
+      /** Result */
+      result?: {
+        [key: string]: unknown;
+      } | null;
+    };
+    /** JobState */
+    "JobState-Output": {
+      request: components["schemas"]["GenerationRequest"];
+      /** Created At */
+      created_at: number;
+      /**
+       * History
+       * @default []
+       */
+      history: components["schemas"]["CompletedCall"][];
+      /**
+       * Sources
+       * @default []
+       */
+      sources: components["schemas"]["Source"][];
+      /**
+       * Next Stage
+       * @default scope
+       */
+      next_stage: string;
+      /** Result */
+      result?: {
+        [key: string]: unknown;
+      } | null;
     };
     /** Metadata */
     Metadata: {
@@ -420,6 +514,85 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+  prepare_generation_job_api_generation_jobs_prepare_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-demo-code"?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["GenerationRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JobState-Output"];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GenerationFailure"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GenerationFailure"];
+        };
+      };
+    };
+  };
+  advance_generation_job_api_generation_jobs_advance_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-generation-job-secret"?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["JobState-Input"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JobState-Output"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   health_api_health_get: {
     parameters: {
       query?: never;

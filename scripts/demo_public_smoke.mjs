@@ -20,7 +20,7 @@ const screenshotPrefix = process.argv[4]
   : "issue-6-hosted";
 const secrets = readFileSync(new URL("../.env", import.meta.url), "utf8")
   .split(/\r?\n/)
-  .filter((line) => /^(DEMO_ACCESS_CODE|OPENROUTER_API_KEY)=/.test(line))
+  .filter((line) => /^(DEMO_ACCESS_CODE|OPENROUTER_API_KEY|GENERATION_JOB_SECRET)=/.test(line))
   .map((line) =>
     line.slice(line.indexOf("=") + 1).replace(/^(['"])(.*)\1$/, "$2"),
   )

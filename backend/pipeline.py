@@ -417,18 +417,24 @@ async def generate_quiz(
     started: float,
     deadline: float,
     settings: GenerationRequest | None = None,
+    source_cache: list[Source] | None = None,
+    as_of: date | None = None,
 ) -> Quiz:
     settings = settings or GenerationRequest()
     context = await normalize_context(provider, settings)
     request = {
         **settings.model_dump(exclude={"accept_five_token"}),
         "context": context.model_dump(),
-        "as_of": datetime.now(timezone.utc).date().isoformat(),
+        "as_of": (as_of or datetime.now(timezone.utc).date()).isoformat(),
     }
     research = await provider.complete(
         "research", RESEARCH_PROMPT, json.dumps(request), 1500
     )
-    sources = retain_sources(research)
+    sources = (
+        [s.model_copy(deep=True) for s in source_cache]
+        if source_cache
+        else retain_sources(research)
+    )
     if not sources:
         raise PipelineFailure(
             "evidence_shortfall",
@@ -438,9 +444,10 @@ async def generate_quiz(
         )
     if context.temporal_scope == "current":
         today = datetime.now(timezone.utc).date()
-        await resolve_publication_dates(
-            sources, provider.client, today, provider.expires_at
-        )
+        if not source_cache:
+            await resolve_publication_dates(
+                sources, provider.client, today, provider.expires_at
+            )
         unknown = sum(source.publication_date is None for source in sources)
         sources = [
             s
@@ -459,6 +466,8 @@ async def generate_quiz(
             raise PipelineFailure(
                 "evidence_shortfall", message, 422, evidence_reason=reason
             )
+    if source_cache is not None and not source_cache:
+        source_cache.extend(s.model_copy(deep=True) for s in sources)
     evidence = {**request, "sources": [s.model_dump(mode="json") for s in sources]}
     passages = {p.id: (s.id, p.text) for s in sources for p in s.passages}
     schema = GeneratedCandidate.model_json_schema()

@@ -1,0 +1,17 @@
+{
+  "kind": "controlled_durable_workflow_checks",
+  "provider": "Synthetic fixture only; no paid provider calls",
+  "checks": {
+    "API_tests": 208,
+    "browser_fast_tests": 34,
+    "browser_slow_test": "passed: 35s per provider call, reload, completion beyond 90s, exactly 3 fixture calls",
+    "server_restart_test": "passed: completed job and duplicate key survived restart with no new fixture call",
+    "uncertain_step_test": "passed: lost checkpoint reply stopped after exactly one fixture call",
+    "frontend_unit_tests": 5,
+    "production_build": "passed on Node 22.23.5",
+    "Python_types": "passed",
+    "TypeScript": "passed",
+    "Ruff": "passed"
+  },
+  "initial_failure": "FastAPI strict date validation rejected a serialized Source checkpoint. Added scoped JSON-date restoration and a full public-API checkpoint round-trip regression before rerunning browser checks."
+}

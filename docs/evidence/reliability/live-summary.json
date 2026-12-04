@@ -1,0 +1,39 @@
+{
+  "before": {
+    "limit": 2.5,
+    "limit_remaining": 1.01158292,
+    "usage": 1.48841708,
+    "limit_reset": null
+  },
+  "maximum_attempts": 3,
+  "stop_after_counter_delta_usd": 0.35,
+  "results": [
+    {
+      "id": "historical",
+      "outcome": "clarification",
+      "elapsed_ms": 1835,
+      "calls": 1,
+      "reported_cost_usd": 0.00096075
+    },
+    {
+      "id": "ten",
+      "outcome": "success",
+      "elapsed_ms": 59249,
+      "calls": 4,
+      "reported_cost_usd": 0.06243175
+    },
+    {
+      "id": "five",
+      "outcome": "success",
+      "elapsed_ms": 44321,
+      "calls": 4,
+      "reported_cost_usd": 0.04558525
+    }
+  ],
+  "after": {
+    "limit": 2.5,
+    "limit_remaining": 0.9358654200000001,
+    "usage": 1.56413458,
+    "limit_reset": null
+  }
+}

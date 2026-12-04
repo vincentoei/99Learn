@@ -89,7 +89,7 @@ async def test_wrong_difficulty_is_withheld_even_when_other_checks_pass(monkeypa
         },
     )
     assert response.status_code == 422
-    assert response.json()["outcome"] == "evidence_shortfall"
+    assert response.json()["outcome"] == "call_limit"
     assert "quiz" not in response.json()
 
 
@@ -284,7 +284,7 @@ async def test_hard_questions_do_not_bypass_other_review_gates(monkeypatch, chec
     response, calls = await generate_with_fixture(
         monkeypatch, mutate, payload={"difficulty": "hard"}
     )
-    assert response.json()["outcome"] == "evidence_shortfall"
+    assert response.json()["outcome"] == "invalid_candidate"
     assert "quiz" not in response.json()
     assert len(calls) <= 5
 
@@ -449,7 +449,7 @@ async def test_five_questions_must_pass_review_before_an_offer(monkeypatch):
     response, _ = await generate_with_fixture(
         monkeypatch, mutate, payload={"count": 10}
     )
-    assert response.json()["outcome"] == "evidence_shortfall"
+    assert response.json()["outcome"] == "invalid_candidate"
     assert "offer_token" not in response.json()
     assert "quiz" not in response.json()
 
@@ -496,7 +496,7 @@ async def test_conflicting_metric_scopes_are_withheld(monkeypatch):
             "topic": "Singapore property prices in Q1 2020",
         },
     )
-    assert response.json()["outcome"] == "evidence_shortfall"
+    assert response.json()["outcome"] == "call_limit"
     assert "quiz" not in response.json()
 
 
@@ -581,12 +581,13 @@ async def test_explicit_fields_survive_a_classifier_omission(monkeypatch, period
             "period": period,
         },
     )
+    if period:
+        assert response.json()["outcome"] == "clarification"
+        assert response.json()["clarification_field"] == "period"
+        return
     assert response.status_code == 200, response.json().get("message")
     context = response.json()["quiz"]["context"]
     assert context["geography"] == "Singapore"
-    if period:
-        assert context["temporal_scope"] == "historical"
-        assert context["requested_period"] == "Q1 2020"
 
 
 @pytest.mark.asyncio
@@ -679,6 +680,6 @@ async def test_reasoning_type_must_match_even_when_review_claims_a_match(
         monkeypatch, mutate, payload={"difficulty": difficulty}
     )
     assert response.status_code == 422
-    assert response.json()["outcome"] == "evidence_shortfall"
+    assert response.json()["outcome"] == "invalid_candidate"
     assert response.json()["validation_check"] == "review_rejected"
     assert "quiz" not in response.json()

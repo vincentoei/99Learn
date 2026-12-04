@@ -66,6 +66,7 @@ def create_app(
     @app.get(
         "/api/examples/{example_id}",
         response_model=SavedExample,
+        response_model_exclude_unset=True,
         responses={503: {"model": SavedExampleFailure}},
     )
     async def saved_example(example_id: str) -> SavedExample | JSONResponse:

@@ -155,7 +155,7 @@ async def test_repair_rejection_never_publishes_a_partial_quiz(monkeypatch, chec
 
     response, calls = await generate_with_fixture(monkeypatch, mutate)
     assert response.status_code == 422
-    assert response.json()["outcome"] == "evidence_shortfall"
+    assert response.json()["outcome"] == "invalid_candidate"
     assert response.json()["validation_check"] == "review_rejected"
     assert "quiz" not in response.json()
     assert len(calls) == 5

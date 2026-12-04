@@ -206,11 +206,26 @@ class OpenRouter:
                     )
                     if isinstance(usage.get(k), (int, float))
                 }
+                details = usage.get("completion_tokens_details")
+                if isinstance(details, dict):
+                    tokens = details.get("reasoning_tokens")
+                    if (
+                        isinstance(tokens, int)
+                        and not isinstance(tokens, bool)
+                        and tokens >= 0
+                    ):
+                        record.usage["reasoning_tokens"] = tokens
             choice = data["choices"][0]
             if not isinstance(choice, dict) or not isinstance(
                 choice.get("message"), dict
             ):
                 raise ValueError("Expected a provider message object")
+            finish = choice.get("finish_reason")
+            record.finish_reason = (
+                finish
+                if finish in ("stop", "length", "content_filter", "tool_calls", "error")
+                else "unknown"
+            )
             if (
                 choice["message"].get("refusal")
                 or choice.get("finish_reason") == "content_filter"
@@ -222,7 +237,13 @@ class OpenRouter:
             if choice.get("finish_reason") != "stop":
                 raise PipelineFailure(
                     "incomplete_output",
-                    "The provider returned incomplete output. No partial Quiz was published. Explicitly try again or refine the Topic.",
+                    f"The provider could not finish {stage.replace('_', ' ')}. "
+                    + (
+                        "Its output allowance was reached. "
+                        if finish == "length"
+                        else ""
+                    )
+                    + "No Quiz was published. Try five Questions or refine the Topic before explicitly trying again.",
                 )
             record.status = "complete"
             return dict(choice["message"])

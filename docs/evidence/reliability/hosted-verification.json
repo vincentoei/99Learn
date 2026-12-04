@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-04T08:35:58.072Z",
+  "origin": "https://99learn-web.vercel.app",
+  "checks": [
+    "Public health, missing-code enforcement, and new production contract passed",
+    "All three public saved examples match retained files",
+    "Public saved Quiz completed through Result",
+    "Exact 2021 request shows period clarification and preserves input",
+    "No browser page errors"
+  ],
+  "live": [
+    {
+      "request": "10/easy/Singapore/2021",
+      "status": 422,
+      "elapsed_ms": 3806,
+      "response": {
+        "outcome": "clarification",
+        "message": "This Topic describes general principles, but you supplied a Reporting period. Clear the period for timeless principles, or refine the Topic to identify the market figures or dated rules you want for that period.",
+        "validation_check": null,
+        "clarification_field": "period",
+        "metadata": {
+          "generated_at": "2026-12-04T08:36:09.514903Z",
+          "elapsed_ms": 3498,
+          "deadline_seconds": 90,
+          "search_engine": "exa",
+          "calls": [
+            {
+              "stage": "scope",
+              "requested_model": "openai/gpt-5.4-mini",
+              "actual_model": "openai/gpt-5.4-mini",
+              "provider": "OpenAI",
+              "max_tokens": 700,
+              "temperature": null,
+              "reasoning_effort": "low",
+              "elapsed_ms": 3451,
+              "status": "complete",
+              "finish_reason": "stop",
+              "usage": {
+                "prompt_tokens": 315,
+                "completion_tokens": 224,
+                "total_tokens": 539,
+                "cost": 0.00124425,
+                "reasoning_tokens": 185
+              }
+            }
+          ],
+          "review_notice": "Model review is fallible and does not guarantee correctness."
+        }
+      }
+    }
+  ],
+  "budget_before": {
+    "limit": 2.5,
+    "usage": 1.66746458,
+    "remaining": 0.8325354199999999
+  },
+  "budget_after": {
+    "limit": 2.5,
+    "usage": 1.66746458,
+    "remaining": 0.8325354199999999
+  }
+}

@@ -178,6 +178,7 @@ class CallRecord(Contract):
     reasoning_effort: str
     elapsed_ms: int
     status: str
+    finish_reason: str | None = None
     usage: dict[str, int | float | None]
 
 

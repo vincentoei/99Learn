@@ -79,6 +79,8 @@ export interface components {
       elapsed_ms: number;
       /** Status */
       status: string;
+      /** Finish Reason */
+      finish_reason?: string | null;
       /** Usage */
       usage: {
         [key: string]: number | null;

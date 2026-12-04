@@ -1,12 +1,13 @@
 # Issue #7 evaluation and submission evidence
 
-**Deployment held for eight final personal reviews.** Vincent reviewed all15
-generated replacements and held release: eight failed distractor review, one
-stem was ambiguous/unsupported, and one Source credited a host as publisher.
-The buyer Quiz and two professional Questions passed every dimension and remain
-unchanged. Eight targeted editorial revisions are ready in the
-[focused review packet](remediation/editorial-review.md). Model approval is not
-personal approval.
+**Requested gaps fixed; reviewed examples deployed and verified.** Vincent’s
+final personal review covers all15 Questions: eight fresh editorial annotations
+plus seven unchanged Questions that already passed. Three saved examples are
+publicly playable at https://99learn-web.vercel.app without credentials. Final
+hosted checks passed all six example/viewport journeys and one bounded live
+Quiz/Result attempt. Original failures, negative reviews and revisions remain
+inspectable; acceptance evidence is complete on this branch. The GitHub issue
+has not been closed or merged automatically.
 
 This follow-up keeps the existing application and addresses the observed quality
 issues with concrete prompts, one distractor-review verdict, and model settings.
@@ -103,8 +104,8 @@ assessment was corrected using its official title page. Original generation
 timestamps/settings are retained, with a separate editorial timestamp in the
 revision manifest and an explicit notice that old model approval does not approve
 the edits. Two share a valuation Topic;
-this is not three distinct Topics or a model benchmark. The generation/review
-prompts are the same final prompts; the professional record honestly preserves
+this is not three distinct Topics or a model benchmark. Their exact generation/review prompts are retained in each source record;
+the final app additionally includes the two disclosed instruction clarifications; the professional record honestly preserves
 the earlier smaller review cap. All three use the existing public saved-example
 flow and require no credentials or paid provider work for playback.
 
@@ -127,7 +128,7 @@ flow and require no credentials or paid provider work for playback.
   repetition15pass within each Quiz; Source14pass/1fail. Cross-Quiz duplication
   is separately noted. [Exact annotations](remediation/owner-review.md).
 - **Final editorial review:** seven unchanged passed Questions retain those
-  exact personal annotations; **eight changed Questions pending** in
+  exact personal annotations; **eight changed Questions personally passed on2026-12-04** in
   [editorial-review.md](remediation/editorial-review.md). Never carry passes to
   changed Questions or label an agent/model check as personal review.
 
@@ -142,14 +143,19 @@ the recorded two-key history, below the US$10 project budget. Later old-key char
 belong to the other project per the owner; lifetime account usage is not a project
 invoice. A new project key or different history requires reconciliation again.
 
-Current-key usage after calls: **US$1.26733558**, remaining **US$1.23266442**;
-conservatively allocated observed project usage **US$1.96146003**. Cap unchanged.
+Current-key usage after all calls: **US$1.29942383**, remaining **US$1.20057617**;
+conservatively allocated observed project usage **US$1.99354828**. Cap unchanged.
 [Before](remediation/budget-before.json) / [after](remediation/budget-after.json)
 observations retain provider counters separately from per-call reports.
 Remediation involved **28 explicit attempts / 78 paid calls**, with reported
 subtotal **US$0.73975530** and one incomplete review missing per-call cost.
 The cap/counter covers any charge; no zero cost is invented for that failed call.
-Every generation stayed within five calls and 90 seconds. No automatic transport
+One additional final hosted browser attempt passed in24.293s, three calls,
+reportedUS$0.03208825. Combined follow-up total:29 explicit attempts/81 paid calls,
+known reported subtotalUS$0.77184355, with the same one per-call cost unavailable.
+The key-counter delta from the pre-remediation observation isUS$0.79408630;
+theUS$0.02224275 residual is retained without inventing its per-call attribution.
+Every generation stayed within five calls and90seconds. No automatic transport
 retry or model fallback was added. The US$6 development / US$3 demo / US$1 reserve
 figures remain planning allocations, not separate provider accounts.
 
@@ -176,11 +182,27 @@ remain in every original attempt record.
 [Source hashes](source-hashes.json) identify the delivered app code. Free/paid
 rerun commands and preservation rules are in [remediation](remediation/README.md).
 
-The existing public demo is https://99learn-web.vercel.app, with API at
-https://99learn-api.vercel.app. The replacement deployment is pending personal
-review; the earlier [unpaid hosted check](hosted-public.json) and
-[signed-out branch access](public-access.json) describe the previous release and
-must not be presented as deployment proof for these replacement Questions.
+The reviewed production demo is https://99learn-web.vercel.app, with API at
+https://99learn-api.vercel.app. [Actual deployment identities/source hashes](remediation/deployment.json):
+backend`dpl_Ck4Xx9nGEJ8SRtEyQVVh6wLJHeg1`; final frontend
+`dpl_3vgbPtn9JurNq3kfSkwqJfYYTvHn`. The backend returns the exact reviewed records.
+[Final unpaid hosted checks](remediation/hosted-reviewed.json) passed all three
+examples at390px/1280px with Quiz/Result evidence, exports, retained dates, reload,
+no overflow, no paid playback requests, and configured-secret scans of seven
+public client assets/downloads. Missing/invalid codes were denied through both
+origins. [One final paid browser attempt](remediation/hosted-live-final.json) also
+completed generation→Quiz→Result in24.293s with exactly one outgoing request.
+These live Questions were not added to the saved examples or labeled personally
+reviewed. The current [signed-out branch check](public-access.json) separately
+verifies public repository artifacts.
+
+The first hosted pass caught a long Focus line expanding the buyer Quiz to1194px
+at390px. A minimal style probe isolated an obsolete mobile nowrap rule; removing
+that three-line rule restored390px. A Quiz-state browser regression was red before
+and green after; [fresh24-browser/type/build checks](remediation/wrap-fix-checks.json)
+and the final hosted rerun passed. The failed [before record](remediation/hosted-reviewed-before-wrap-fix.json)
+and [screenshot](remediation/screenshots/buyer-overflow-before-390.png) remain.
+No new UI surface or architecture was introduced.
 
 The browser holds the answer key, including pre-submit Quiz exports. Correctness
 is hidden only in the interface until submission. Session storage preserves the
@@ -198,11 +220,11 @@ configured key/code and private assessment brief remain excluded from artifacts.
 | --- | --- |
 | 1 fixed set and controlled failures | Six-case fixed set, all recorded iterations and 24 final controlled cases; live and fixtures separate. |
 | 2 actual API/browser, settings, latency, cost, bounds | Per-attempt records and final checks; owner-attributed conservative budget ceiling US$3.19412445. Missing one review’s per-call cost explicit. |
-| 3 three real five-Question examples, suitable playback | Three current examples and branch playback exist; two have eight disclosed editorial revisions awaiting personal review. Hosted update held. Original failures preserved. |
-| 4 owner review of 15 generated Questions | Original15/15 and generated-replacement15/15 complete. Seven final Questions retain passing unchanged annotations; eight editorial revisions pending. |
+| 3 three real five-Question examples, suitable playback | Three current examples and branch playback exist; two include eight disclosed editorial revisions personally approved by Vincent. All three hosted flows verified. Original failures preserved. |
+| 4 owner review of 15 generated Questions | Original15/15 and generated-replacement15/15 complete. Seven final Questions retain passing unchanged annotations; eight editorial revisions personally passed2026-12-04. Final coverage15/15. |
 | 5 separate findings, failures, improvements/reruns | Original personal counts, selected model counts and automated checks separated; every failed iteration retained; no human improvement claimed before review. |
 | 6 exact prompts/config and model rationale | Complete prompts inline in assessment; actual effort/token changes, latency/cost tradeoffs and failures disclosed. |
-| 7 setup, reviewer journey, hosted/public status | Clean-checkout and final checks pass; previous signed-out branch check retained. Replacement hosting verification follows review/deploy. |
+| 7 setup, reviewer journey, hosted/public status | Clean-checkout and final checks pass; final signed-out branch and deployed examples checked. Hosted review/Quiz/Result/export evidence retained. |
 | 8 build/type/API/scoring/browser and limits |149 API,4 Score,24 browser pass plus all checks; answer-key/session/excerpt/date/provider/budget limits above. |
-| 9 private brief/credentials/code excluded | Exact configured-secret scanning plus hosted asset/export scans; private brief stays local and ignored. |
-| 10 honest ticket status | Held until eight editorial reviews and replacement deployment evidence genuinely exist. |
+| 9 private brief/credentials/code excluded | Final exact configured-secret scanning plus hosted asset/export scans; private brief stays local and ignored. |
+| 10 honest ticket status | All required evidence and personal annotations now exist. Issue remains open pending normal branch integration; no false completion or automatic closure. |

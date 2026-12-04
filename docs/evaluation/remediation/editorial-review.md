@@ -1,39 +1,20 @@
-# Editorial revision review — eight Questions pending
+# Editorial revision personal review — passed
 
-Reviewer: Vincent. New review date: PENDING. Deployment remains held at Vincent’s request.
+Reviewer: **Vincent**. Date: **2026-12-04**. **8/8 edited Questions passed all five checks.**
 
-Seven Questions are byte-for-byte unchanged from the passing replacement review: professional-skills/q2 and q3, and buyer-objections/q1–q5. Their earlier personal annotations remain applicable. Only the eight Questions below need a fresh review.
+Vincent personally verified that each revised Question matches the recorded edit and each Citation matches its retained excerpt. He found no remaining issue in these eight that blocks deployment. Seven other Questions retain his earlier passing annotations and are verified unchanged; the final portfolio therefore has **15/15 personally reviewed Questions**, all five dimensions passing. This is owner review, not a model-quality benchmark or guarantee.
 
-The revisions are disclosed Codex editorial edits, not untouched provider output or new paid generation. Original generated versions and Vincent’s findings are preserved in [the completed replacement review](owner-review.md). No paid calls were made for these edits.
+[Structured notes, current example hashes and the combined15 annotations](editorial-review.json). [Exact before/after editorial changes](editorial-revisions.json). The original generated examples and negative findings remain archived.
 
-The valuation fundamentals Quiz now covers external hazards, outside-area comparison requirements, comprehensive evidence, lease insurance costs and special purchasers. The professional skills Quiz covers an illustrative characteristic, market area, substitution, renovation adjustments and the textbook’s location factors. The repeated three-point sequence has been removed.
+| Question | Support | Ambiguity | Distractors | Repetition | Source suitability | Personal note |
+| --- | --- | --- | --- | --- | --- | --- |
+| valuation-fundamentals/q1 | pass | pass | pass | pass | pass | Fannie Mae’s U.S. guidance explicitly names a FEMA-designated flood zone. Landslide, earthquake, and wildfire zones are plausible alternatives in the same category. The item tests hazard recognition. |
+| valuation-fundamentals/q2 | pass | pass | pass | pass | pass | The excerpt requires explaining why outside-area sales were selected and adjusting for location when warranted. The alternatives plausibly confuse that judgment with a uniform allowance, county boundary, or distance rule. This tests what to do after selecting an outside-area comparable. |
+| valuation-fundamentals/q3 | pass | pass | pass | pass | pass | RICS defines comprehensive evidence as having several comparables. Recency, verifiability, and similarity are genuine separate criteria from the same checklist. |
+| valuation-fundamentals/q4 | pass | pass | pass | pass | pass | RICS uses the example of the subject’s tenant paying insurance while the comparable’s landlord pays it. Maintenance, utilities, and taxes are plausible alternative lease costs. The item tests how allocating a lease cost affects rental comparison. |
+| valuation-fundamentals/q5 | pass | pass | pass | pass | pass | RICS names an adjoining landowner and explains why a buyer’s special motivation can make the sale price unrepresentative. The other buyer profiles are plausible, and the stem asks for the example RICS gives. |
+| professional-skills/q1 | pass | pass | pass | pass | pass | Condition is the only option explicitly in Fannie Mae’s illustrative U.S. list. The other features can matter in practice, which makes them plausible choices. This tests which feature is listed, while q4 tests how to adjust for a difference in condition. |
+| professional-skills/q4 | pass | pass | pass | pass | pass | RICS gives renovation cost as a possible basis and cautions that purchaser reaction, uncertainty, and timing can also matter. The wrong choices offer distinct cost proxies that do not measure the work needed. |
+| professional-skills/q5 | pass | pass | pass | pass | pass | The paragraph explicitly names neighborhood desirability and appearance. The other options are plausible location factors. The textbook publisher and chapter host are correctly credited, and the item tests a location adjustment factor rather than the definition of a market area. |
 
-For each changed Question mark support, ambiguity, distractors, repetition and Source suitability pass/fail/unsure and add a brief note.
-
-## valuation-fundamentals
-
-[Full current Quiz, answers and exact evidence](../../../backend/examples/valuation-fundamentals.md)
-
-| Question | Revision | Support | Ambiguity | Distractors | Repetition | Source suitability | Personal note |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| q1: In Fannie Mae’s U.S. comparable-sales guidance, which external risk is explicitly named for consideration when selecting comparables? | Corrected wording/attribution and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-| q2: When an appraiser selects comparable sales outside the subject property’s market area, which action does Fannie Mae’s U.S. guidance require? | Changed learning point and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-| q3: In RICS’s ideal comparable-evidence checklist, what does ‘comprehensive’ mean? | Changed learning point and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-| q4: Which difference in lease-cost responsibility does RICS give as an example requiring a rental-value adjustment? | Changed learning point and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-| q5: Which special-purchaser example does RICS give to explain why a sale price may not provide evidence of current market value? | Changed learning point and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-## professional-skills
-
-[Full current Quiz, answers and exact evidence](../../../backend/examples/professional-skills.md)
-
-| Question | Revision | Support | Ambiguity | Distractors | Repetition | Source suitability | Personal note |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| q1: Which characteristic is expressly included alongside site, room count, finished area and style in Fannie Mae’s illustrative U.S. comparable-sales list? | Corrected wording/attribution and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-| q4: When two similar properties differ in state of repair, which possible basis for a condition adjustment does RICS give? | Corrected wording/attribution and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-| q5: In Principles of Real Estate Practice, published by Performance Programs Company and hosted here by McKissock, which location factor is explicitly identified in the cited paragraph? | Corrected wording/attribution and plausible alternatives. | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-## Source correction
-
-The chapter retains its original McKissock URL and excerpt. The publisher field and Question now credit Performance Programs Company for Principles of Real Estate Practice; McKissock is identified as the host. Checked against [the publisher’s title page](https://www.performanceprogramscompany.com/principles-of-real-estate-practice.html) and the title in [the hosted chapter](https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf).
-
-[Exact before/after changes and source metadata](editorial-revisions.json). The original model verdict applies to the unedited generated versions; no new model approval of the eight edits is claimed.
+The buyer Quiz and professional-skills/q2/q3 remain unchanged from [the preceding completed review](owner-review.md). These eight changes were Codex editorial revisions, not new provider-generated output; old model approval is not attributed to the edits.

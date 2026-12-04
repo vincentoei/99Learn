@@ -69,4 +69,4 @@ The reviewer reports checking publisher pages for attribution/scope. This artifa
 
 ## Follow-up
 
-Generated Quizzes are immutable evaluation outputs; known issues remain unresolved. No prompt/model changes, fixes or quality reruns were made under issue #7.
+These archived baseline Quizzes are immutable evaluation outputs. At the time of this original review, no remediation was yet performed. Subsequent changes, negative replacement findings and final personal approval are recorded in [the current evidence](README.md).

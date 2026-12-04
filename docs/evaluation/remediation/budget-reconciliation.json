@@ -16,6 +16,10 @@
     "docs/evaluation/remediation/budget-before.json",
     "docs/evaluation/remediation/budget-after.json"
   ],
-  "current_key_usage_after_remediation_usd": 1.26733558,
-  "conservative_observed_project_usage_after_remediation_usd": 1.96146003
+  "current_key_usage_after_remediation_usd": 1.29942383,
+  "conservative_observed_project_usage_after_remediation_usd": 1.99354828,
+  "current_key_counter_delta_including_final_hosted_smoke_usd": 0.7940863,
+  "reported_cost_subtotal_including_final_hosted_smoke_usd": 0.77184355,
+  "unattributed_counter_minus_reported_subtotal_usd": 0.02224275,
+  "difference_notice": "The residual is retained, not assigned as an invented per-call price for the uncaptured review. Counter timing, omitted usage or other activity can contribute; the conservative cap bound includes the charge."
 }

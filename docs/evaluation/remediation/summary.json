@@ -311,5 +311,17 @@
       },
       "notice": "Model assertions only; personal replacement annotations remain separate."
     }
-  ]
+  ],
+  "final_hosted_integration": {
+    "artifact": "docs/evaluation/remediation/hosted-live-final.json",
+    "generation_attempts": 1,
+    "paid_calls": 3,
+    "generation_elapsed_ms": 24293,
+    "outcome": "passed",
+    "reported_cost_usd": 0.03208825,
+    "notice": "Additional live browser smoke, not a saved example or personal-reviewed set; no retry."
+  },
+  "combined_attempts_including_hosted_integration": 29,
+  "combined_paid_calls_including_hosted_integration": 81,
+  "combined_reported_cost_subtotal_usd": 0.77184355
 }

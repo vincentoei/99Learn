@@ -1,4 +1,11 @@
-# Targeted issue #7 quality remediation
+# Reviewed issue #7 remediation — deployed
+
+Vincent completed the eight editorial re-reviews on2026-12-04; all five
+dimensions passed. Seven passed Questions remain unchanged. See
+[final personal review](editorial-review.md), [deployment](deployment.json),
+[all six unpaid hosted journeys](hosted-reviewed.json), and
+[one actual final generation/Result](hosted-live-final.json).
+
 
 This follow-up addresses Vincent's recorded findings without adding a new
 application layer. The original 15 Questions and annotations remain in
@@ -79,3 +86,19 @@ earlier record, but freshly retrieved Unify evidence names Acknowledge/Close.
 The reviewer rejected those unsupported mappings. This was a request-context
 error, not an accepted Quiz. `buyer-objections-corrected.json` uses the actual
 retrieved New Jersey A.C.I.R.C. sequence instead. No evidence gate was relaxed.
+
+## Final editorial and hosted resolution
+
+[Vincent’s generated-replacement review](owner-review.md) found8weak choice sets,
+1support/ambiguity problem and1publisher problem. [Eight disclosed Codex edits](editorial-revisions.json)
+used existing passages without new paid generation;7passed Questions stayed
+unchanged. His [fresh8/8 passing annotations](editorial-review.json) combine with
+the7unchanged prior passes for15/15 final personal reviews. These are owner
+judgments, not a model accuracy metric. Raw generated versions remain archived.
+
+The final hosted check found and then verified a three-line mobile wrapping fix,
+with a Quiz-state red/green regression and24browser/type/build checks. All three
+reviewed examples now complete Quiz/Result/evidence/export at390px and1280px.
+One final paid browser attempt passed24.293s/3calls/US$0.03208825 without retry.
+Summary totals include that separate integration attempt; provider counter and
+known call subtotal remain distinct, with the single missing per-call cost explicit.

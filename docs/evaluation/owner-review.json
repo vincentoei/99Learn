@@ -205,6 +205,6 @@
     ]
   ],
   "publisher_check_notice": "The reviewer reports checking publisher pages for attribution/scope. This artifact preserves that report; the implementation agent did not independently repeat those publisher-page checks.",
-  "follow_up": "Generated Quizzes are immutable evaluation outputs; known issues remain unresolved. No prompt/model changes, fixes or quality reruns were made under issue #7.",
+  "follow_up": "Historical baseline findings; originals remain archived. Subsequent remediation and final personal approval are recorded separately in docs/evaluation/remediation/.",
   "reviewed_examples": "docs/evaluation/original-examples/ (original generated versions; replacement versions require fresh review)"
 }

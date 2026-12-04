@@ -1,0 +1,70 @@
+{
+  "kind": "real_production_deployment_and_verification",
+  "recorded_at": "2026-12-04T06:24:58.260734+00:00",
+  "source_commit": "3b25ec6",
+  "source_note": "Runtime files and saved examples match committed3b25ec6; subsequent local changes are owner-review/documentation records. Existing server configuration reused; no keys/code/environment values written to artifacts.",
+  "backend": {
+    "id": "dpl_Ck4Xx9nGEJ8SRtEyQVVh6wLJHeg1",
+    "url": "https://99learn-j19jhzmmt-vincent-oeis-projects.vercel.app",
+    "target": "production",
+    "readyState": "READY"
+  },
+  "backend_public_origin": "https://99learn-api.vercel.app",
+  "checks": [
+    {
+      "example_id": "valuation-fundamentals",
+      "http_status": 200,
+      "matches_reviewed_local_record": true,
+      "question_count": 5
+    },
+    {
+      "example_id": "professional-skills",
+      "http_status": 200,
+      "matches_reviewed_local_record": true,
+      "question_count": 5
+    },
+    {
+      "example_id": "buyer-objections",
+      "http_status": 200,
+      "matches_reviewed_local_record": true,
+      "question_count": 5
+    },
+    {
+      "missing_and_invalid_code_denied": true,
+      "http_status": 403
+    }
+  ],
+  "model_calls_for_these_checks": 0,
+  "runtime_source_sha256": {
+    "backend/provider.py": "3474234cd61c84f84c5d0f775f792ef25f7beee42776f1ad3d608369ca0ce60a",
+    "backend/main.py": "36d1f88cec250d9135b9e0bc343a5542649380540f20a1e3d197dca7bbcd645f",
+    "backend/pipeline.py": "3c037a97968c845e120a79132b7492554ee084c0a211798f5cf2ea7a4beadbe7",
+    "backend/models.py": "03c91b3961e7fbb5b2952a2a1d14b79bb42aba52e0fefba6a0cd66a4a76aceb2",
+    "backend/offers.py": "7fb9e487fd902e5232e85a1be1af2a82779736f983d5ef50ee69267a74d9bce5",
+    "backend/examples/buyer-objections.json": "0ab7d705281f6eb68070e2a7ab60c1f482e82480e40967727b2f063bc8144144",
+    "backend/examples/professional-skills.json": "e16ae92b31d356d7950782d1dd41e5f08936a8eef6bba7caeae23278113427da",
+    "backend/examples/valuation-fundamentals.json": "033e8630f5e75305aaf7276bf4dfa9cdc41720c3bc3f813d877a496d3ead946d",
+    "backend/vercel.json": "b80e6f367b411b02cc0160931c704230469c4d8ae32228645eb1f7b9efbf8586"
+  },
+  "frontend": {
+    "id": "dpl_3vgbPtn9JurNq3kfSkwqJfYYTvHn",
+    "url": "https://99learn-owm2gkx5u-vincent-oeis-projects.vercel.app",
+    "target": "production",
+    "readyState": "READY"
+  },
+  "frontend_public_origin": "https://99learn-web.vercel.app",
+  "frontend_source_sha256": {
+    "frontend/app/page.tsx": "6cffd4d408357314e26a420be32f103a5789001bb57dcc4c42b74e628c9dca83",
+    "frontend/app/globals.css": "4d8077e67ba79d08449d2ac4811d0bc1932f4b8b68ae981f4a1d658e5b666f2b",
+    "frontend/lib/api.generated.ts": "f63e56843e326e8b54b589f9965dc7f269efcdecf91e5e922347c36e360ec900",
+    "frontend/next.config.ts": "7a1009f0c11fb7f8a1a8a18fca85b722234fc7816f8b1811d1b41a70857ea33e",
+    "frontend/vercel.json": "bad479590ddc1feb7eded48273c96dd1d16a498c6d30900d0b8fa17c3c734945"
+  },
+  "frontend_before_wrap_fix": {
+    "id": "dpl_98tz18BUpswqAGpdggQbzgdb7eyi",
+    "url": "https://99learn-9rpf5vex2-vincent-oeis-projects.vercel.app",
+    "target": "production",
+    "readyState": "READY"
+  },
+  "frontend_source_commit": "2ddd498"
+}

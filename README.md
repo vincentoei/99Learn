@@ -12,9 +12,9 @@ passages and Source metadata. This implements [issue #2](https://github.com/vinc
 six fixed live requests, separate controlled cases, exact prompts and three real
 Quizzes. **Vincent’s original 15/15 review is retained.** Targeted prompt/review changes,
 replacement Quizzes and a conservative budget reconciliation are complete.
-Vincent reviewed all15 generated replacements and requested eight targeted
-revisions. Seven passed Questions are unchanged; eight editorial edits and
-their hosted deployment await personal review; the evidence ledger records actual status.
+Vincent reviewed all 15 generated replacements and requested eight targeted
+revisions. Seven passed Questions are unchanged; Vincent personally approved the eight
+editorial revisions on 2026-12-04, and all three hosted examples are verified; the evidence ledger records actual status.
 
 ## Local run
 
@@ -82,11 +82,11 @@ examples include eight targeted Codex edits after Vincent’s review; raw genera
 versions are archived. Earlier model approval is not claimed for these edits. The interface labels it saved and preserves its
 original context rather than presenting the evidence as refreshed or current.
 Synthetic provider fixtures used by other tests are not presented as real examples.
-The two additional [structured/readable records](docs/evaluation/README.md#three-real-reviewable-quizzes)
+The two additional [structured/readable records](docs/evaluation/README.md#three-replacement-quizzes)
 include a final fixed-set success and explicitly recorded release follow-ups.
 The original examples and Vincent’s original annotations are archived separately.
-Replacements are available from this branch; production still serves the original
-example until personal replacement review and deployment are complete.
+All three reviewed examples are deployed and playable on the public demo.
+Exact generated/editorial provenance and original negative findings remain public.
 
 **Download Quiz JSON** is available during the Quiz and on the Result screen.
 It includes the answer key (also before submission), explanations, Sources and
@@ -114,8 +114,8 @@ system and expanded user prompts inline; [prompt disclosure](docs/evaluation/pro
 also retains schemas and settings. Controlled repair capture is labeled separately
 from real generation. [The personal review checklist](docs/evaluation/owner-review.md)
 retains Vincent’s original annotations and known baseline findings. The
-[replacement review packet](docs/evaluation/remediation/editorial-review.md) needs
-fresh personal annotations before the replacement release.
+[replacement review packet](docs/evaluation/remediation/editorial-review.md) retains
+Vincent’s passing re-review of all eight edits and the seven unchanged passes.
 
 ## Generation contract
 
@@ -380,3 +380,8 @@ and [structured output](https://openrouter.ai/docs/guides/features/structured-ou
 Deployment configuration follows [Vercel FastAPI](https://vercel.com/docs/frameworks/backend/fastapi),
 [function duration](https://vercel.com/docs/functions/configuring-functions/duration)
 and [external rewrite limits](https://vercel.com/docs/limits#proxied-request-timeout).
+
+Issue #7’s reviewed examples and targeted quality fixes deployed on 2026-12-04.
+All three saved Quiz/Result/export flows passed at 390px and 1280px, and one real
+final generation completed through Result in 24.293s. The small mobile wrapping
+fix and all failed iterations remain in the [final acceptance evidence](docs/evaluation/README.md).

@@ -1,0 +1,86 @@
+{
+  "kind": "coordinated_preview_verification_before_difficulty_fix",
+  "source_commit": "96088586628316cb673a791e492a6f69d2bf9b8b",
+  "deployments": {
+    "api": {
+      "id": "dpl_7PAsPM5tFZMcSG7NUhtG31hMc21Q",
+      "url": "99learn-8epxl363w-vincent-oeis-projects.vercel.app",
+      "readyState": "READY",
+      "target": null,
+      "createdAt": 1796351913360,
+      "buildingAt": 1796351914390,
+      "ready": 1796351923552,
+      "alias": [],
+      "commit": "96088586628316cb673a791e492a6f69d2bf9b8b",
+      "branch": "feat/issue-4-scoped-topics",
+      "function_config": [
+        {
+          "name": null,
+          "runtime": null,
+          "maxDuration": null
+        }
+      ]
+    },
+    "web": {
+      "id": "dpl_35A4Pfor2ZNkz5qoZNWMjZaRJbuW",
+      "url": "99learn-6gz97sv5l-vincent-oeis-projects.vercel.app",
+      "readyState": "READY",
+      "target": null,
+      "createdAt": 1796351989345,
+      "buildingAt": 1796351990566,
+      "ready": 1796352012083,
+      "alias": [],
+      "commit": "96088586628316cb673a791e492a6f69d2bf9b8b",
+      "branch": "feat/issue-4-scoped-topics",
+      "function_config": [
+        {
+          "name": null,
+          "runtime": null,
+          "maxDuration": null
+        }
+      ]
+    }
+  },
+  "routing": {
+    "kind": "authenticated_preview_routing_check",
+    "api": "https://99learn-8epxl363w-vincent-oeis-projects.vercel.app",
+    "web": "https://99learn-6gz97sv5l-vincent-oeis-projects.vercel.app",
+    "checks": [
+      "Protected frontend authenticates browser and forwards API request to the matching API Preview with its demo-code gate"
+    ],
+    "api_health": 200,
+    "preview_cookie_present": true,
+    "rewrite_health": 200,
+    "completed": true
+  },
+  "cleanup": {
+    "revoked_access_links": [
+      "api",
+      "web"
+    ],
+    "protected_previews": {
+      "api": {
+        "unauthenticated_status": 302,
+        "restored": true
+      },
+      "web": {
+        "unauthenticated_status": 302,
+        "restored": true
+      }
+    },
+    "production_checks": {
+      "api": {
+        "alias": "99learn-api.vercel.app",
+        "deployment_id": "dpl_4BK96hWGPhXtBaj2qbY7vXVmKBqa",
+        "not_pointing_to_test_preview": true
+      },
+      "web": {
+        "alias": "99learn-web.vercel.app",
+        "deployment_id": "dpl_2fqzKr7roe2Vuar9ntFbLzptsruQ",
+        "not_pointing_to_test_preview": true
+      }
+    }
+  },
+  "secret_configuration": "User explicitly approved Preview credentials. Git-disconnected projects cannot hold branch-scoped variables; deployment-only environment overrides were used instead. No project-wide Preview or production environment variables were added.",
+  "access_configuration": "Frontend authenticated with a private expiring share link; the new API Preview URL temporarily exempted from Vercel Authentication while retaining the demo-code gate. Exception and links were revoked; both Preview URLs again return302 unauthenticated."
+}

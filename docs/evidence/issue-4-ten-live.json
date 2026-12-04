@@ -1,0 +1,1287 @@
+{
+  "kind": "real_openrouter_attempt",
+  "request": {
+    "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+    "count": 10,
+    "difficulty": "medium"
+  },
+  "attempted_at": "2026-12-04T02:35:12.775643+00:00",
+  "elapsed_ms": 22062,
+  "http_status": 200,
+  "provider_records": [
+    {
+      "http_status": 200,
+      "elapsed_ms": 2623,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 288,
+        "completion_tokens": 110,
+        "total_tokens": 398,
+        "cost": 0.000711
+      },
+      "sources": [],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 288,
+          "completion_tokens": 110,
+          "total_tokens": 398,
+          "cost": 0.000711
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "{\"in_domain\":true,\"location_dependent\":false,\"geography\":null,\"temporal_scope\":\"timeless\",\"requested_period\":null}",
+              "refusal": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 7594,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 2458,
+        "completion_tokens": 1209,
+        "total_tokens": 3667,
+        "cost": 0.014284
+      },
+      "sources": [
+        {
+          "id": "s-fe250c3159a2184a",
+          "url": "https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf",
+          "title": "Basic Appraisal Procedures",
+          "retrieved_at": "2026-12-04T02:35:00.931838Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-7f4502c1a02e84e3",
+              "text": "Cost approach 1. ... a. ... b."
+            },
+            {
+              "id": "p-4e415b3272c7e814",
+              "text": "Functional obsolescence c. External obsolescence |\n| 6 | Deduct the depreciation from total current cost to derive an estimate of the depreciated cost of improvements."
+            },
+            {
+              "id": "p-bfb3f62e29c91e73",
+              "text": "| 7 | Add the contributory (as is) value of"
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-2d27ecc6a2d589b0",
+          "url": "https://www.hud.gov/sites/documents/41502c4hsgh.pdf",
+          "title": "4150.2 4 THE VALUATION PROCESS 4-0 INTRODUCTION This Chapter addresses the development of the three approaches to",
+          "retrieved_at": "2026-12-04T02:35:00.931838Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-204576afa79cc7bb",
+              "text": "4-5 COST APPROACH The cost approach is an indication of value ... The cost approach is not necessarily the best indication of market value for many properties, but it is often applicable for new(er) or proposed construction and special use properties."
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-fd03a55795d9c018",
+          "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+          "title": "Comparable evidence in real estate valuation",
+          "retrieved_at": "2026-12-04T02:35:00.931838Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-fbffd844cd44e8e2",
+              "text": "evidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being valued. In such circumstances the evidence available may not be directly comparable. It will therefore need to be analysed and reconciled in"
+            },
+            {
+              "id": "p-5b77968311e127b6",
+              "text": "Comparable evidence is ... There are several reasons for this.\n\n\u2022 A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. \n\u2022 A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. \n\u2022 Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not provide evidence of the asset\u2019s current market value. \n\u2022 A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. \n\u2022 Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. \n\nFor all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore, need to analyse and interpret the available evidence and use it as guidance rather than as direct evidence of v"
+            },
+            {
+              "id": "p-082192d8530d23b1",
+              "text": "3.2 Approaches to real estate valuation\n\nThree commonly used approaches to real estate valuation are recognised in Red Book Global Standards in VPS 5 (Valuation approaches and methods). Each approach includes the use of comparable evidence to a greater or lesser extent.\n\n3.2.1 Market approach\n\nThis approach adopts the principle that the value of one property may be derived by comparing it directly with market transactions for similar properties. It is widely used in the valuation of residential, rural and commercial real estate and is sometimes used for the valuation of land and other real estate assets.\n\n3.2.2 Income approach\n\nThe income approach is used to value real estate that produces an income for the investor. \nThere are two methods that fall within the income approach: the investment (or income \ncapitalisation) method and the profits method. \nIn the conventional investment method, the value is derived from the net rental income and \na capitalisation factor based on the expected annual rate of return. These are both normally \nestablished using comparable evidence. An alternative investment method involves the \nuse of a discounted cash flow (DCF) technique. The key inputs in a DCF valuation, including \nrent, rental growth rate, discount rate, costs and disposal price at the end of the investment \nperiod, will be derived from comparable evidence. \nThe profits method (sometimes described as a business enterprise or intangible analysis) \nis used for when value is derived from the trading potential of the business for which the \nproperty is designed; examples include golf"
+            },
+            {
+              "id": "p-e92fd09e94043994",
+              "text": "4.1.4 Asking prices\n\nAsking prices do not provide reliable evidence of value and should be treated with caution \nbecause they often differ substantially from the agreed final transaction price. In some \nmarkets, however, asking prices may be the only evidence available and if interpreted \ncarefully by an experienced valuer, asking prices can provide some guidance on current \nmarket conditions and trends in value. \nAsking prices can be useful when combined with information on the level of demand \nand offers received, though the valuer is required to verify that the properties are being \neffectively marketed. To obtain full information on asking prices the valuer will normally need \nto have reliable contacts with letting or selling agents."
+            },
+            {
+              "id": "p-76ee7a45e0bdb601",
+              "text": "6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledg"
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-8f120531d166224f",
+          "url": "https://guide-selling.fanniemae.com/sel/b4-1.3-09/adjustments-comparable-sales",
+          "title": "Adjustments to Comparable Sales | Fannie Mae",
+          "retrieved_at": "2026-12-04T02:35:00.931838Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-4705deb9c7289c0a",
+              "text": "The number and/or amount of the dollar adjustments must not be the sole ... Ideally, the best and most appropriate comparable would require no adjustment; however, this is rarely the case as typically no two properties or transaction details are identical."
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-f0203930fab04661",
+          "url": "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf",
+          "title": "Appraising and Estimating",
+          "retrieved_at": "2026-12-04T02:35:00.931838Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-e320ad1e61ad6ef4",
+              "text": "It is also used for special-purpose buildings which cannot be valued by the other methods because of lack of comparable sales or income data.\n\nThe strengths of the cost approach are that it:\n\n\uf034 provides"
+            },
+            {
+              "id": "p-b1417bd80ebf4ae6",
+              "text": "The limitations of the cost approach are that:"
+            }
+          ],
+          "context": null
+        }
+      ],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 2458,
+          "completion_tokens": 1209,
+          "total_tokens": 3667,
+          "cost": 0.014284
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "Here are 10 core principles for property valuation methods, focusing on comparable sales, income and cost approaches, plus location, condition, adjustments, and asking price:\n\n1. **Use comparable evidence where possible**\n   - Valuation commonly relies on comparing the subject property with similar properties that have recently sold, leased, or otherwise traded in the market.\n   - The best comparables are recent, similar, verifiable, and arm\u2019s-length. [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf)\n\n2. **Comparable sales should reflect the market, not just listing data**\n   - Asking prices are not as reliable as completed transaction prices because they may differ significantly from the final agreed price.\n   - They can still provide useful market context when actual sales are scarce, but they should be treated cautiously. [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf) [fanniemae.com](https://guide-selling.fanniemae.com/sel/b4-1.3-09/adjustments-comparable-sales)\n\n3. **Adjust comparables for meaningful differences**\n   - No two properties are exactly alike, so adjustments are usually needed for differences in size, location, condition, lease terms, timing, and other features.\n   - The adjustment process should reflect how buyers and sellers actually behave in the market. [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf) [fanniemae.com](https://guide-selling.fanniemae.com/sel/b4-1.3-09/adjustments-comparable-sales)\n\n4. **Location can materially affect value**\n   - Even small differences in location, aspect, outlook, access, or surrounding land use can influence price.\n   - These effects may be hard to quantify exactly, but they are often important in valuation judgment. [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf)\n\n5. **Condition and repair status matter**\n   - A property in poorer condition should generally be adjusted downward relative to a better-maintained comparable.\n   - But the adjustment is not always equal to the raw repair cost, because buyers may also discount for uncertainty, inconvenience, and time to complete works. [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf)\n\n6. **Choose the valuation approach that fits the property**\n   - The **market/comparable sales approach** is best where there are enough similar transactions.\n   - The **income approach** is used for income-producing property and is based on rental income and yield or discounted cash flow methods.\n   - The **cost approach** is used more often for special-purpose, public, new, or proposed properties where comparable market evidence is limited. [hud.gov](https://www.hud.gov/sites/documents/41502c4hsgh.pdf) [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf)\n\n7. **Income valuation depends on sustainable income and market yield**\n   - In the income approach, value is derived from the property\u2019s ability to generate net rental income.\n   - The key inputs\u2014rent, growth, discount rate, costs, and exit price\u2014should be grounded in market evidence. [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf)\n\n8. **Cost approach is based on replacement cost less depreciation**\n   - The cost approach estimates the land value plus the depreciated cost of improvements.\n   - Depreciation includes physical deterioration, functional obsolescence, and external obsolescence. [ai.appraisalinstitute.org](https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf)\n\n9. **Special-purpose properties often need the cost approach**\n   - Properties that rarely trade in open markets, such as public buildings or highly specialized assets, may not have enough comparable sales or income data.\n   - In those cases, the depreciated replacement cost method can be more appropriate. [hud.gov](https://www.hud.gov/sites/documents/41502c4hsgh.pdf) [mckissock.com](https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf)\n\n10. **Valuation is evidence-based but also judgment-based**\n   - Comparable evidence is the foundation of valuation, but it often must be analyzed and reconciled rather than applied mechanically.\n   - Because real estate markets can be thin, opaque, or imperfect, professional judgment is essential in interpreting evidence and making adjustments. [rics.org](https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf)\n\nIf you want, I can turn this into a **study note**, **exam answer**, or **table comparing the three valuation approaches**.",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf",
+                    "title": "Basic Appraisal Procedures",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "Cost approach 1. ... a. ... b.\n\n...\n\nFunctional obsolescence c. External obsolescence |\n| 6 | Deduct the depreciation from total current cost to derive an estimate of the depreciated cost of improvements.\n\n...\n\n| 7 | Add the contributory (as is) value of",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.hud.gov/sites/documents/41502c4hsgh.pdf",
+                    "title": "4150.2 4 THE VALUATION PROCESS 4-0 INTRODUCTION This Chapter addresses the development of the three approaches to",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "4-5 COST APPROACH The cost approach is an indication of value ... The cost approach is not necessarily the best indication of market value for many properties, but it is often applicable for new(er) or proposed construction and special use properties.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+                    "title": "Comparable evidence in real estate valuation",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "evidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being valued. In such circumstances the evidence available may not be directly comparable. It will therefore need to be analysed and reconciled in order for it to be used in the valuation. This is often the case for real estate. In such circumstances the skill and judgement of the valuer assumes a much greater importance.\n\n...\n\nComparable evidence is ... There are several reasons for this.\n\n\u2022 A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. \n\u2022 A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. \n\u2022 Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not provide evidence of the asset\u2019s current market value. \n\u2022 A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. \n\u2022 Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. \n\nFor all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore, need to analyse and interpret the available evidence and use it as guidance rather than as direct evidence of value. In some circumstances this can result in a significant degree of uncertainty in the reported valuation figure (see Section 7).\n\n...\n\n3.2 Approaches to real estate valuation\n\nThree commonly used approaches to real estate valuation are recognised in Red Book Global Standards in VPS 5 (Valuation approaches and methods). Each approach includes the use of comparable evidence to a greater or lesser extent.\n\n3.2.1 Market approach\n\nThis approach adopts the principle that the value of one property may be derived by comparing it directly with market transactions for similar properties. It is widely used in the valuation of residential, rural and commercial real estate and is sometimes used for the valuation of land and other real estate assets.\n\n3.2.2 Income approach\n\nThe income approach is used to value real estate that produces an income for the investor. \nThere are two methods that fall within the income approach: the investment (or income \ncapitalisation) method and the profits method. \nIn the conventional investment method, the value is derived from the net rental income and \na capitalisation factor based on the expected annual rate of return. These are both normally \nestablished using comparable evidence. An alternative investment method involves the \nuse of a discounted cash flow (DCF) technique. The key inputs in a DCF valuation, including \nrent, rental growth rate, discount rate, costs and disposal price at the end of the investment \nperiod, will be derived from comparable evidence. \nThe profits method (sometimes described as a business enterprise or intangible analysis) \nis used for when value is derived from the trading potential of the business for which the \nproperty is designed; examples include golf courses, purpose-built student housing or \ncinemas. Comparison is used in assessing a fair and maintainable level of trade \u2013 see VPGA 4 \n(Valuation of individual trade related properties) in Red Book Global Standards. \n\n3.2.3 Cost approach\n\nThe cost approach, also known as the depreciated replacement cost approach, is used to value real estate that does not usually sell on the open market (for example, public buildings), and for which comparable evidence does not exist. In some jurisdictions the cost approach is used for proposed or recently built properties. This approach is based on two components: the depreciated cost of the building element and the value of the land. Figures for both these components will be obtained from comparable evidence.\n\n...\n\n4.1.4 Asking prices\n\nAsking prices do not provide reliable evidence of value and should be treated with caution \nbecause they often differ substantially from the agreed final transaction price. In some \nmarkets, however, asking prices may be the only evidence available and if interpreted \ncarefully by an experienced valuer, asking prices can provide some guidance on current \nmarket conditions and trends in value. \nAsking prices can be useful when combined with information on the level of demand \nand offers received, though the valuer is required to verify that the properties are being \neffectively marketed. To obtain full information on asking prices the valuer will normally need \nto have reliable contacts with letting or selling agents.\n\n...\n\n6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledge of the local market. For example, the effects of small but \nsignificant differences in location, aspect or outlook may have an influence on value but \nthere is often no direct evidence to quantify the degree of adjustment required. \nThere are many other areas of comparable analysis that cannot be precisely assessed but \nwhich instead rely on the experience and professional judgement of the valuer. Examples \ninclude adjustment of rental evidence to take account of differences in lease lengths and, in \nthe case of investment assets, yield adjustments to allow for differences in matters such as \nthe quality of the building, lease terms, tenant covenant and location. Small changes in the \nyield can have a significant impact on value.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://guide-selling.fanniemae.com/sel/b4-1.3-09/adjustments-comparable-sales",
+                    "title": "Adjustments to Comparable Sales | Fannie Mae",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "The number and/or amount of the dollar adjustments must not be the sole ... Ideally, the best and most appropriate comparable would require no adjustment; however, this is rarely the case as typically no two properties or transaction details are identical.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf",
+                    "title": "Appraising and Estimating",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "It is also used for special-purpose buildings which cannot be valued by the other methods because of lack of comparable sales or income data.\n\nThe strengths of the cost approach are that it:\n\n\uf034 provides\n\n...\n\nThe limitations of the cost approach are that:",
+                    "uncited": true
+                  }
+                }
+              ],
+              "refusal": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 6871,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 3192,
+        "completion_tokens": 1745,
+        "total_tokens": 4937,
+        "cost": 0.0102465
+      },
+      "sources": [],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 3192,
+          "completion_tokens": 1745,
+          "total_tokens": 4937,
+          "cost": 0.0102465
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "{\"questions\":[{\"id\":\"q1\",\"text\":\"Which principle best explains why comparable sales are used to estimate a property's value?\",\"choices\":[{\"id\":\"A\",\"text\":\"A buyer will not pay more than the cost of acquiring a satisfactory substitute.\"},{\"id\":\"B\",\"text\":\"The property's replacement cost always equals its market value.\"},{\"id\":\"C\",\"text\":\"Asking prices are usually the most reliable measure of value.\"},{\"id\":\"D\",\"text\":\"Income-producing property should always be valued by the cost approach.\"}],\"correct_choice_id\":\"A\",\"explanation\":\"Comparable sales are grounded in the principle of substitution: a buyer would not pay more than the cost of acquiring a satisfactory substitute. That is why prices of similar properties help indicate value.\",\"citations\":[{\"passage_id\":\"p-fbffd844cd44e8e2\"}]},{\"id\":\"q2\",\"text\":\"When comparable evidence is used in valuation, which feature most strongly supports its reliability?\",\"choices\":[{\"id\":\"A\",\"text\":\"It comes from a single recent transaction only.\"},{\"id\":\"B\",\"text\":\"It is adjusted heavily so it matches the subject exactly.\"},{\"id\":\"C\",\"text\":\"It is an arm's-length transaction that is verifiable and recent.\"},{\"id\":\"D\",\"text\":\"It is based on the seller's asking price rather than a completed sale.\"}],\"correct_choice_id\":\"C\",\"explanation\":\"The passage says comparable evidence should ideally be recent, verifiable, and the result of an arm's-length transaction. Those characteristics make it more reliable as valuation evidence.\",\"citations\":[{\"passage_id\":\"p-fbffd844cd44e8e2\"}]},{\"id\":\"q3\",\"text\":\"Why do comparable sales often require adjustment before they can be used in a valuation?\",\"choices\":[{\"id\":\"A\",\"text\":\"Because every property is identical in all market-relevant respects.\"},{\"id\":\"B\",\"text\":\"Because value differences can arise from factors such as location, condition, size, and lease terms.\"},{\"id\":\"C\",\"text\":\"Because adjustments are only needed when the market is active.\"},{\"id\":\"D\",\"text\":\"Because comparable sales never reflect market behavior.\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The passage lists several factors that can affect value and make exact matches rare, including location, building specification, condition, size, tenure, and lease terms. Those differences are why adjustments are needed.\",\"citations\":[{\"passage_id\":\"p-76ee7a45e0bdb601\"}]},{\"id\":\"q4\",\"text\":\"Two similar properties differ mainly in condition: one is in poorer repair and would need renovation. According to the passage, what is the best valuation response?\",\"choices\":[{\"id\":\"A\",\"text\":\"Ignore the condition difference because similar properties should be treated the same.\"},{\"id\":\"B\",\"text\":\"Adjust only for the cheapest possible repair cost, with no other consideration.\"},{\"id\":\"C\",\"text\":\"Make an allowance for renovation cost, while also considering how a buyer would respond to uncertainty and time.\"},{\"id\":\"D\",\"text\":\"Use the asking price of the poorer property without adjustment.\"}],\"correct_choice_id\":\"C\",\"explanation\":\"The passage says an adjustment could reflect renovation cost, but simple cost adjustment may not be sufficient because buyers may also factor in uncertainty and time required for the work.\",\"citations\":[{\"passage_id\":\"p-76ee7a45e0bdb601\"}]},{\"id\":\"q5\",\"text\":\"Which statement best describes asking prices as valuation evidence?\",\"choices\":[{\"id\":\"A\",\"text\":\"They usually provide the most reliable evidence of market value.\"},{\"id\":\"B\",\"text\":\"They should be treated with caution because they can differ substantially from final transaction prices.\"},{\"id\":\"C\",\"text\":\"They are always more reliable than completed sales because they are current.\"},{\"id\":\"D\",\"text\":\"They can never be useful under any market conditions.\"}],\"correct_choice_id\":\"B\",\"explanation\":\"Asking prices are not reliable evidence of value because they may differ substantially from the final agreed price. They can still offer some guidance if interpreted carefully, but only with caution.\",\"citations\":[{\"passage_id\":\"p-e92fd09e94043994\"}]},{\"id\":\"q6\",\"text\":\"In which situation is the cost approach often especially applicable?\",\"choices\":[{\"id\":\"A\",\"text\":\"For older homes with many recent comparable sales.\"},{\"id\":\"B\",\"text\":\"For properties whose value is driven primarily by net rent from existing leases.\"},{\"id\":\"C\",\"text\":\"For new or proposed construction and special-use properties.\"},{\"id\":\"D\",\"text\":\"For assets where asking prices are the only evidence available.\"}],\"correct_choice_id\":\"C\",\"explanation\":\"HUD states that the cost approach is not necessarily the best indication of market value for many properties, but it is often applicable for new or proposed construction and special-use properties.\",\"citations\":[{\"passage_id\":\"p-204576afa79cc7bb\"}]},{\"id\":\"q7\",\"text\":\"Under the income approach, what is the value of the property primarily based on?\",\"choices\":[{\"id\":\"A\",\"text\":\"The cost to rebuild the improvements exactly as they are.\"},{\"id\":\"B\",\"text\":\"The income the property produces for the investor.\"},{\"id\":\"C\",\"text\":\"The seller's asking price after marketing.\"},{\"id\":\"D\",\"text\":\"The age of the building and its physical wear alone.\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The income approach is used to value real estate that produces an income for the investor, so it is centered on income generation rather than construction cost or asking price.\",\"citations\":[{\"passage_id\":\"p-082192d8530d23b1\"}]},{\"id\":\"q8\",\"text\":\"Which method falls within the income approach as described in the passage?\",\"choices\":[{\"id\":\"A\",\"text\":\"Sales comparison method only\"},{\"id\":\"B\",\"text\":\"Replacement cost method only\"},{\"id\":\"C\",\"text\":\"Investment capitalisation method\"},{\"id\":\"D\",\"text\":\"Residual land value method only\"}],\"correct_choice_id\":\"C\",\"explanation\":\"The passage states that the two methods within the income approach are the investment, or income capitalisation, method and the profits method. The investment capitalisation method is one of them.\",\"citations\":[{\"passage_id\":\"p-082192d8530d23b1\"}]},{\"id\":\"q9\",\"text\":\"Why can comparable evidence be difficult to use perfectly in real estate valuation?\",\"choices\":[{\"id\":\"A\",\"text\":\"Because real estate markets are always fully transparent and highly liquid.\"},{\"id\":\"B\",\"text\":\"Because a comparable often cannot match all the factors that drive property value.\"},{\"id\":\"C\",\"text\":\"Because comparable evidence is unnecessary if the property is income-producing.\"},{\"id\":\"D\",\"text\":\"Because asking prices always replace the need for market analysis.\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The passage explains that real estate value depends on many factors, such as location, size, construction, efficiency, tenure, and tenancy, so a comparable will rarely be identical. That makes perfect matching unlikely.\",\"citations\":[{\"passage_id\":\"p-5b77968311e127b6\"}]},{\"id\":\"q10\",\"text\":\"A valuer is using rental comparables, and in one comparable the landlord pays insurance costs while in the subject property the tenant pays them. What should the valuer do?\",\"choices\":[{\"id\":\"A\",\"text\":\"Ignore the difference because insurance costs are never relevant.\"},{\"id\":\"B\",\"text\":\"Make an adjustment to reflect the cost difference in the lease terms.\"},{\"id\":\"C\",\"text\":\"Use the asking price instead of the rent.\"},{\"id\":\"D\",\"text\":\"Assume the properties have the same rental value with no further analysis.\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The passage gives this exact example and says an adjustment should be incorporated into the analysis to account for the cost difference created by the lease terms.\",\"citations\":[{\"passage_id\":\"p-76ee7a45e0bdb601\"}]}]}",
+              "refusal": null
+            }
+          }
+        ]
+      },
+      "structured_output": {
+        "questions": [
+          {
+            "id": "q1",
+            "text": "Which principle best explains why comparable sales are used to estimate a property's value?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "A buyer will not pay more than the cost of acquiring a satisfactory substitute."
+              },
+              {
+                "id": "B",
+                "text": "The property's replacement cost always equals its market value."
+              },
+              {
+                "id": "C",
+                "text": "Asking prices are usually the most reliable measure of value."
+              },
+              {
+                "id": "D",
+                "text": "Income-producing property should always be valued by the cost approach."
+              }
+            ],
+            "correct_choice_id": "A",
+            "explanation": "Comparable sales are grounded in the principle of substitution: a buyer would not pay more than the cost of acquiring a satisfactory substitute. That is why prices of similar properties help indicate value.",
+            "citations": [
+              {
+                "passage_id": "p-fbffd844cd44e8e2"
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "text": "When comparable evidence is used in valuation, which feature most strongly supports its reliability?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "It comes from a single recent transaction only."
+              },
+              {
+                "id": "B",
+                "text": "It is adjusted heavily so it matches the subject exactly."
+              },
+              {
+                "id": "C",
+                "text": "It is an arm's-length transaction that is verifiable and recent."
+              },
+              {
+                "id": "D",
+                "text": "It is based on the seller's asking price rather than a completed sale."
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The passage says comparable evidence should ideally be recent, verifiable, and the result of an arm's-length transaction. Those characteristics make it more reliable as valuation evidence.",
+            "citations": [
+              {
+                "passage_id": "p-fbffd844cd44e8e2"
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "text": "Why do comparable sales often require adjustment before they can be used in a valuation?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Because every property is identical in all market-relevant respects."
+              },
+              {
+                "id": "B",
+                "text": "Because value differences can arise from factors such as location, condition, size, and lease terms."
+              },
+              {
+                "id": "C",
+                "text": "Because adjustments are only needed when the market is active."
+              },
+              {
+                "id": "D",
+                "text": "Because comparable sales never reflect market behavior."
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The passage lists several factors that can affect value and make exact matches rare, including location, building specification, condition, size, tenure, and lease terms. Those differences are why adjustments are needed.",
+            "citations": [
+              {
+                "passage_id": "p-76ee7a45e0bdb601"
+              }
+            ]
+          },
+          {
+            "id": "q4",
+            "text": "Two similar properties differ mainly in condition: one is in poorer repair and would need renovation. According to the passage, what is the best valuation response?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Ignore the condition difference because similar properties should be treated the same."
+              },
+              {
+                "id": "B",
+                "text": "Adjust only for the cheapest possible repair cost, with no other consideration."
+              },
+              {
+                "id": "C",
+                "text": "Make an allowance for renovation cost, while also considering how a buyer would respond to uncertainty and time."
+              },
+              {
+                "id": "D",
+                "text": "Use the asking price of the poorer property without adjustment."
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The passage says an adjustment could reflect renovation cost, but simple cost adjustment may not be sufficient because buyers may also factor in uncertainty and time required for the work.",
+            "citations": [
+              {
+                "passage_id": "p-76ee7a45e0bdb601"
+              }
+            ]
+          },
+          {
+            "id": "q5",
+            "text": "Which statement best describes asking prices as valuation evidence?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "They usually provide the most reliable evidence of market value."
+              },
+              {
+                "id": "B",
+                "text": "They should be treated with caution because they can differ substantially from final transaction prices."
+              },
+              {
+                "id": "C",
+                "text": "They are always more reliable than completed sales because they are current."
+              },
+              {
+                "id": "D",
+                "text": "They can never be useful under any market conditions."
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "Asking prices are not reliable evidence of value because they may differ substantially from the final agreed price. They can still offer some guidance if interpreted carefully, but only with caution.",
+            "citations": [
+              {
+                "passage_id": "p-e92fd09e94043994"
+              }
+            ]
+          },
+          {
+            "id": "q6",
+            "text": "In which situation is the cost approach often especially applicable?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "For older homes with many recent comparable sales."
+              },
+              {
+                "id": "B",
+                "text": "For properties whose value is driven primarily by net rent from existing leases."
+              },
+              {
+                "id": "C",
+                "text": "For new or proposed construction and special-use properties."
+              },
+              {
+                "id": "D",
+                "text": "For assets where asking prices are the only evidence available."
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "HUD states that the cost approach is not necessarily the best indication of market value for many properties, but it is often applicable for new or proposed construction and special-use properties.",
+            "citations": [
+              {
+                "passage_id": "p-204576afa79cc7bb"
+              }
+            ]
+          },
+          {
+            "id": "q7",
+            "text": "Under the income approach, what is the value of the property primarily based on?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "The cost to rebuild the improvements exactly as they are."
+              },
+              {
+                "id": "B",
+                "text": "The income the property produces for the investor."
+              },
+              {
+                "id": "C",
+                "text": "The seller's asking price after marketing."
+              },
+              {
+                "id": "D",
+                "text": "The age of the building and its physical wear alone."
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The income approach is used to value real estate that produces an income for the investor, so it is centered on income generation rather than construction cost or asking price.",
+            "citations": [
+              {
+                "passage_id": "p-082192d8530d23b1"
+              }
+            ]
+          },
+          {
+            "id": "q8",
+            "text": "Which method falls within the income approach as described in the passage?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Sales comparison method only"
+              },
+              {
+                "id": "B",
+                "text": "Replacement cost method only"
+              },
+              {
+                "id": "C",
+                "text": "Investment capitalisation method"
+              },
+              {
+                "id": "D",
+                "text": "Residual land value method only"
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The passage states that the two methods within the income approach are the investment, or income capitalisation, method and the profits method. The investment capitalisation method is one of them.",
+            "citations": [
+              {
+                "passage_id": "p-082192d8530d23b1"
+              }
+            ]
+          },
+          {
+            "id": "q9",
+            "text": "Why can comparable evidence be difficult to use perfectly in real estate valuation?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Because real estate markets are always fully transparent and highly liquid."
+              },
+              {
+                "id": "B",
+                "text": "Because a comparable often cannot match all the factors that drive property value."
+              },
+              {
+                "id": "C",
+                "text": "Because comparable evidence is unnecessary if the property is income-producing."
+              },
+              {
+                "id": "D",
+                "text": "Because asking prices always replace the need for market analysis."
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The passage explains that real estate value depends on many factors, such as location, size, construction, efficiency, tenure, and tenancy, so a comparable will rarely be identical. That makes perfect matching unlikely.",
+            "citations": [
+              {
+                "passage_id": "p-5b77968311e127b6"
+              }
+            ]
+          },
+          {
+            "id": "q10",
+            "text": "A valuer is using rental comparables, and in one comparable the landlord pays insurance costs while in the subject property the tenant pays them. What should the valuer do?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Ignore the difference because insurance costs are never relevant."
+              },
+              {
+                "id": "B",
+                "text": "Make an adjustment to reflect the cost difference in the lease terms."
+              },
+              {
+                "id": "C",
+                "text": "Use the asking price instead of the rent."
+              },
+              {
+                "id": "D",
+                "text": "Assume the properties have the same rental value with no further analysis."
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The passage gives this exact example and says an adjustment should be incorporated into the analysis to account for the cost difference created by the lease terms.",
+            "citations": [
+              {
+                "passage_id": "p-76ee7a45e0bdb601"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 4968,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 8168,
+        "completion_tokens": 1007,
+        "total_tokens": 9175,
+        "cost": 0.0106575
+      },
+      "sources": [],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 8168,
+          "completion_tokens": 1007,
+          "total_tokens": 9175,
+          "cost": 0.0106575
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "{\"approved\":true,\"sources\":[{\"source_id\":\"s-fe250c3159a2184a\",\"publisher\":\"Appraisal Institute\",\"authority\":\"industry\",\"suitability_note\":\"Industry appraisal training material; suitable for general valuation principles, though the cited passages are fragmentary.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-2d27ecc6a2d589b0\",\"publisher\":\"HUD\",\"authority\":\"government\",\"suitability_note\":\"Government valuation guidance; suitable for the cost approach applicability statement.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-fd03a55795d9c018\",\"publisher\":\"RICS\",\"authority\":\"industry\",\"suitability_note\":\"Established professional valuation guidance; highly suitable for substitution, comparable evidence, adjustments, asking prices, and income approach concepts.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-8f120531d166224f\",\"publisher\":\"Fannie Mae\",\"authority\":\"industry\",\"suitability_note\":\"Industry lending/appraisal guidance; suitable as support for the need to adjust comparable sales, though the cited excerpt is brief.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-f0203930fab04661\",\"publisher\":\"McKissock\",\"authority\":\"industry\",\"suitability_note\":\"Educational appraisal material; suitable as supplementary support for the cost approach being used when comparable sales or income data are limited.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null}],\"questions\":[{\"question_id\":\"q1\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q2\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q3\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q4\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q5\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q6\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q7\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q8\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q9\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q10\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"matches_difficulty\":true,\"matches_context\":true,\"scope_consistent\":true}]}",
+              "refusal": null
+            }
+          }
+        ]
+      },
+      "structured_output": {
+        "approved": true,
+        "sources": [
+          {
+            "source_id": "s-fe250c3159a2184a",
+            "publisher": "Appraisal Institute",
+            "authority": "industry",
+            "suitability_note": "Industry appraisal training material; suitable for general valuation principles, though the cited passages are fragmentary.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-2d27ecc6a2d589b0",
+            "publisher": "HUD",
+            "authority": "government",
+            "suitability_note": "Government valuation guidance; suitable for the cost approach applicability statement.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-fd03a55795d9c018",
+            "publisher": "RICS",
+            "authority": "industry",
+            "suitability_note": "Established professional valuation guidance; highly suitable for substitution, comparable evidence, adjustments, asking prices, and income approach concepts.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-8f120531d166224f",
+            "publisher": "Fannie Mae",
+            "authority": "industry",
+            "suitability_note": "Industry lending/appraisal guidance; suitable as support for the need to adjust comparable sales, though the cited excerpt is brief.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-f0203930fab04661",
+            "publisher": "McKissock",
+            "authority": "industry",
+            "suitability_note": "Educational appraisal material; suitable as supplementary support for the cost approach being used when comparable sales or income data are limited.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        ],
+        "questions": [
+          {
+            "question_id": "q1",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q2",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q3",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q4",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q5",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q6",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q7",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q8",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q9",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q10",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "matches_difficulty": true,
+            "matches_context": true,
+            "scope_consistent": true
+          }
+        ]
+      }
+    }
+  ],
+  "response": {
+    "outcome": "success",
+    "quiz": {
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Which principle best explains why comparable sales are used to estimate a property's value?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "A buyer will not pay more than the cost of acquiring a satisfactory substitute."
+            },
+            {
+              "id": "B",
+              "text": "The property's replacement cost always equals its market value."
+            },
+            {
+              "id": "C",
+              "text": "Asking prices are usually the most reliable measure of value."
+            },
+            {
+              "id": "D",
+              "text": "Income-producing property should always be valued by the cost approach."
+            }
+          ],
+          "correct_choice_id": "A",
+          "explanation": "Comparable sales are grounded in the principle of substitution: a buyer would not pay more than the cost of acquiring a satisfactory substitute. That is why prices of similar properties help indicate value.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-fbffd844cd44e8e2",
+              "quote": "evidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being valued. In such circumstances the evidence available may not be directly comparable. It will therefore need to be analysed and reconciled in"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "When comparable evidence is used in valuation, which feature most strongly supports its reliability?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "It comes from a single recent transaction only."
+            },
+            {
+              "id": "B",
+              "text": "It is adjusted heavily so it matches the subject exactly."
+            },
+            {
+              "id": "C",
+              "text": "It is an arm's-length transaction that is verifiable and recent."
+            },
+            {
+              "id": "D",
+              "text": "It is based on the seller's asking price rather than a completed sale."
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "The passage says comparable evidence should ideally be recent, verifiable, and the result of an arm's-length transaction. Those characteristics make it more reliable as valuation evidence.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-fbffd844cd44e8e2",
+              "quote": "evidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being valued. In such circumstances the evidence available may not be directly comparable. It will therefore need to be analysed and reconciled in"
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "Why do comparable sales often require adjustment before they can be used in a valuation?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Because every property is identical in all market-relevant respects."
+            },
+            {
+              "id": "B",
+              "text": "Because value differences can arise from factors such as location, condition, size, and lease terms."
+            },
+            {
+              "id": "C",
+              "text": "Because adjustments are only needed when the market is active."
+            },
+            {
+              "id": "D",
+              "text": "Because comparable sales never reflect market behavior."
+            }
+          ],
+          "correct_choice_id": "B",
+          "explanation": "The passage lists several factors that can affect value and make exact matches rare, including location, building specification, condition, size, tenure, and lease terms. Those differences are why adjustments are needed.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-76ee7a45e0bdb601",
+              "quote": "6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledg"
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "Two similar properties differ mainly in condition: one is in poorer repair and would need renovation. According to the passage, what is the best valuation response?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Ignore the condition difference because similar properties should be treated the same."
+            },
+            {
+              "id": "B",
+              "text": "Adjust only for the cheapest possible repair cost, with no other consideration."
+            },
+            {
+              "id": "C",
+              "text": "Make an allowance for renovation cost, while also considering how a buyer would respond to uncertainty and time."
+            },
+            {
+              "id": "D",
+              "text": "Use the asking price of the poorer property without adjustment."
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "The passage says an adjustment could reflect renovation cost, but simple cost adjustment may not be sufficient because buyers may also factor in uncertainty and time required for the work.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-76ee7a45e0bdb601",
+              "quote": "6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledg"
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "text": "Which statement best describes asking prices as valuation evidence?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "They usually provide the most reliable evidence of market value."
+            },
+            {
+              "id": "B",
+              "text": "They should be treated with caution because they can differ substantially from final transaction prices."
+            },
+            {
+              "id": "C",
+              "text": "They are always more reliable than completed sales because they are current."
+            },
+            {
+              "id": "D",
+              "text": "They can never be useful under any market conditions."
+            }
+          ],
+          "correct_choice_id": "B",
+          "explanation": "Asking prices are not reliable evidence of value because they may differ substantially from the final agreed price. They can still offer some guidance if interpreted carefully, but only with caution.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-e92fd09e94043994",
+              "quote": "4.1.4 Asking prices\n\nAsking prices do not provide reliable evidence of value and should be treated with caution \nbecause they often differ substantially from the agreed final transaction price. In some \nmarkets, however, asking prices may be the only evidence available and if interpreted \ncarefully by an experienced valuer, asking prices can provide some guidance on current \nmarket conditions and trends in value. \nAsking prices can be useful when combined with information on the level of demand \nand offers received, though the valuer is required to verify that the properties are being \neffectively marketed. To obtain full information on asking prices the valuer will normally need \nto have reliable contacts with letting or selling agents."
+            }
+          ]
+        },
+        {
+          "id": "q6",
+          "text": "In which situation is the cost approach often especially applicable?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "For older homes with many recent comparable sales."
+            },
+            {
+              "id": "B",
+              "text": "For properties whose value is driven primarily by net rent from existing leases."
+            },
+            {
+              "id": "C",
+              "text": "For new or proposed construction and special-use properties."
+            },
+            {
+              "id": "D",
+              "text": "For assets where asking prices are the only evidence available."
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "HUD states that the cost approach is not necessarily the best indication of market value for many properties, but it is often applicable for new or proposed construction and special-use properties.",
+          "citations": [
+            {
+              "source_id": "s-2d27ecc6a2d589b0",
+              "passage_id": "p-204576afa79cc7bb",
+              "quote": "4-5 COST APPROACH The cost approach is an indication of value ... The cost approach is not necessarily the best indication of market value for many properties, but it is often applicable for new(er) or proposed construction and special use properties."
+            }
+          ]
+        },
+        {
+          "id": "q7",
+          "text": "Under the income approach, what is the value of the property primarily based on?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "The cost to rebuild the improvements exactly as they are."
+            },
+            {
+              "id": "B",
+              "text": "The income the property produces for the investor."
+            },
+            {
+              "id": "C",
+              "text": "The seller's asking price after marketing."
+            },
+            {
+              "id": "D",
+              "text": "The age of the building and its physical wear alone."
+            }
+          ],
+          "correct_choice_id": "B",
+          "explanation": "The income approach is used to value real estate that produces an income for the investor, so it is centered on income generation rather than construction cost or asking price.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-082192d8530d23b1",
+              "quote": "3.2 Approaches to real estate valuation\n\nThree commonly used approaches to real estate valuation are recognised in Red Book Global Standards in VPS 5 (Valuation approaches and methods). Each approach includes the use of comparable evidence to a greater or lesser extent.\n\n3.2.1 Market approach\n\nThis approach adopts the principle that the value of one property may be derived by comparing it directly with market transactions for similar properties. It is widely used in the valuation of residential, rural and commercial real estate and is sometimes used for the valuation of land and other real estate assets.\n\n3.2.2 Income approach\n\nThe income approach is used to value real estate that produces an income for the investor. \nThere are two methods that fall within the income approach: the investment (or income \ncapitalisation) method and the profits method. \nIn the conventional investment method, the value is derived from the net rental income and \na capitalisation factor based on the expected annual rate of return. These are both normally \nestablished using comparable evidence. An alternative investment method involves the \nuse of a discounted cash flow (DCF) technique. The key inputs in a DCF valuation, including \nrent, rental growth rate, discount rate, costs and disposal price at the end of the investment \nperiod, will be derived from comparable evidence. \nThe profits method (sometimes described as a business enterprise or intangible analysis) \nis used for when value is derived from the trading potential of the business for which the \nproperty is designed; examples include golf"
+            }
+          ]
+        },
+        {
+          "id": "q8",
+          "text": "Which method falls within the income approach as described in the passage?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Sales comparison method only"
+            },
+            {
+              "id": "B",
+              "text": "Replacement cost method only"
+            },
+            {
+              "id": "C",
+              "text": "Investment capitalisation method"
+            },
+            {
+              "id": "D",
+              "text": "Residual land value method only"
+            }
+          ],
+          "correct_choice_id": "C",
+          "explanation": "The passage states that the two methods within the income approach are the investment, or income capitalisation, method and the profits method. The investment capitalisation method is one of them.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-082192d8530d23b1",
+              "quote": "3.2 Approaches to real estate valuation\n\nThree commonly used approaches to real estate valuation are recognised in Red Book Global Standards in VPS 5 (Valuation approaches and methods). Each approach includes the use of comparable evidence to a greater or lesser extent.\n\n3.2.1 Market approach\n\nThis approach adopts the principle that the value of one property may be derived by comparing it directly with market transactions for similar properties. It is widely used in the valuation of residential, rural and commercial real estate and is sometimes used for the valuation of land and other real estate assets.\n\n3.2.2 Income approach\n\nThe income approach is used to value real estate that produces an income for the investor. \nThere are two methods that fall within the income approach: the investment (or income \ncapitalisation) method and the profits method. \nIn the conventional investment method, the value is derived from the net rental income and \na capitalisation factor based on the expected annual rate of return. These are both normally \nestablished using comparable evidence. An alternative investment method involves the \nuse of a discounted cash flow (DCF) technique. The key inputs in a DCF valuation, including \nrent, rental growth rate, discount rate, costs and disposal price at the end of the investment \nperiod, will be derived from comparable evidence. \nThe profits method (sometimes described as a business enterprise or intangible analysis) \nis used for when value is derived from the trading potential of the business for which the \nproperty is designed; examples include golf"
+            }
+          ]
+        },
+        {
+          "id": "q9",
+          "text": "Why can comparable evidence be difficult to use perfectly in real estate valuation?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Because real estate markets are always fully transparent and highly liquid."
+            },
+            {
+              "id": "B",
+              "text": "Because a comparable often cannot match all the factors that drive property value."
+            },
+            {
+              "id": "C",
+              "text": "Because comparable evidence is unnecessary if the property is income-producing."
+            },
+            {
+              "id": "D",
+              "text": "Because asking prices always replace the need for market analysis."
+            }
+          ],
+          "correct_choice_id": "B",
+          "explanation": "The passage explains that real estate value depends on many factors, such as location, size, construction, efficiency, tenure, and tenancy, so a comparable will rarely be identical. That makes perfect matching unlikely.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-5b77968311e127b6",
+              "quote": "Comparable evidence is ... There are several reasons for this.\n\n\u2022 A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. \n\u2022 A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. \n\u2022 Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not provide evidence of the asset\u2019s current market value. \n\u2022 A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. \n\u2022 Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. \n\nFor all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore, need to analyse and interpret the available evidence and use it as guidance rather than as direct evidence of v"
+            }
+          ]
+        },
+        {
+          "id": "q10",
+          "text": "A valuer is using rental comparables, and in one comparable the landlord pays insurance costs while in the subject property the tenant pays them. What should the valuer do?",
+          "choices": [
+            {
+              "id": "A",
+              "text": "Ignore the difference because insurance costs are never relevant."
+            },
+            {
+              "id": "B",
+              "text": "Make an adjustment to reflect the cost difference in the lease terms."
+            },
+            {
+              "id": "C",
+              "text": "Use the asking price instead of the rent."
+            },
+            {
+              "id": "D",
+              "text": "Assume the properties have the same rental value with no further analysis."
+            }
+          ],
+          "correct_choice_id": "B",
+          "explanation": "The passage gives this exact example and says an adjustment should be incorporated into the analysis to account for the cost difference created by the lease terms.",
+          "citations": [
+            {
+              "source_id": "s-fd03a55795d9c018",
+              "passage_id": "p-76ee7a45e0bdb601",
+              "quote": "6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledg"
+            }
+          ]
+        }
+      ],
+      "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+      "count": 10,
+      "requested_count": 10,
+      "context": {
+        "in_domain": true,
+        "location_dependent": false,
+        "geography": null,
+        "temporal_scope": "timeless",
+        "requested_period": null,
+        "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+        "refinement": ""
+      },
+      "difficulty": "medium",
+      "sources": [
+        {
+          "id": "s-fe250c3159a2184a",
+          "url": "https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf",
+          "title": "Basic Appraisal Procedures",
+          "retrieved_at": "2026-12-04T02:35:00.932806Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-7f4502c1a02e84e3",
+              "text": "Cost approach 1. ... a. ... b."
+            },
+            {
+              "id": "p-4e415b3272c7e814",
+              "text": "Functional obsolescence c. External obsolescence |\n| 6 | Deduct the depreciation from total current cost to derive an estimate of the depreciated cost of improvements."
+            },
+            {
+              "id": "p-bfb3f62e29c91e73",
+              "text": "| 7 | Add the contributory (as is) value of"
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-2d27ecc6a2d589b0",
+          "url": "https://www.hud.gov/sites/documents/41502c4hsgh.pdf",
+          "title": "4150.2 4 THE VALUATION PROCESS 4-0 INTRODUCTION This Chapter addresses the development of the three approaches to",
+          "retrieved_at": "2026-12-04T02:35:00.932806Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-204576afa79cc7bb",
+              "text": "4-5 COST APPROACH The cost approach is an indication of value ... The cost approach is not necessarily the best indication of market value for many properties, but it is often applicable for new(er) or proposed construction and special use properties."
+            }
+          ],
+          "context": {
+            "source_id": "s-2d27ecc6a2d589b0",
+            "publisher": "HUD",
+            "authority": "government",
+            "suitability_note": "Government valuation guidance; suitable for the cost approach applicability statement.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        },
+        {
+          "id": "s-fd03a55795d9c018",
+          "url": "https://www.rics.org/content/dam/ricsglobal/documents/standards/Comparable%20evidence%20in%20real%20estate%20valuation.pdf",
+          "title": "Comparable evidence in real estate valuation",
+          "retrieved_at": "2026-12-04T02:35:00.932806Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-fbffd844cd44e8e2",
+              "text": "evidence to support the valuation of another, similar item. Comparable evidence comprises a \nrange of relevant data used by the valuer to support a valuation. \nValuation of any asset relies on the well-established economic principle of substitution. \nThis states that the buyer of an item would not pay more for it than the cost of acquiring a \nsatisfactory substitute. Therefore, a person assessing the price to pay for a particular item \nwill normally look to the price achieved for similar items in the market (the comparable \nevidence) and make a bid accordingly. \nIdeally, comparable evidence should be: \n\u2022 comprehensive \u2013 there should be several comparables rather than a single transaction or event \n\u2022 very similar or, if possible, identical to the item being valued \n\u2022 recent, i.e. representative of the market on the date of valuation \n\u2022 the result of an arm\u2019s-length transaction in the market \n\u2022 verifiable \n\u2022 consistent with local market practice and \n\u2022 the result of underlying demand, i.e. comparable transactions have taken place with enough potential bidders to create an active market. \n\nComparable evidence underpins the valuation of almost all traded assets. Provided the above criteria are met, it should provide an accurate indication of value. Challenges arise, however, when considering assets that trade in less active markets and/ or where there are significant differences between the assets providing the evidence and the asset being valued. In such circumstances the evidence available may not be directly comparable. It will therefore need to be analysed and reconciled in"
+            },
+            {
+              "id": "p-5b77968311e127b6",
+              "text": "Comparable evidence is ... There are several reasons for this.\n\n\u2022 A limited number of available comparable transactions: real estate transactions are relatively infrequent compared with those for many other assets such as, for example, listed shares. \n\u2022 A lack of up-to-date evidence: relatively infrequent transactions may mean that evidence is sometimes out-of-date. \n\u2022 Special purchasers: some purchasers may be willing to pay more than the market value for a real estate asset because they have an over-riding motivation, for example ownership of an adjoining plot of land. In these circumstances the price achieved may not provide evidence of the asset\u2019s current market value. \n\u2022 A lack of similar or identical evidence: the complex nature of real estate means that its value is derived from numerous factors, ranging from location to use, size, construction and efficiency of buildings, tenure and tenancy. It is therefore very unlikely that a comparable will be identical to the real estate being valued. \n\u2022 Real estate markets are not fully transparent: information on transactions is often not publicly available, and even when it is available it may be out-of-date, lacking in detail or inaccurate. This situation is encountered worldwide, but transactional evidence is particularly difficult to obtain in developing markets. \n\nFor all these reasons, comparable evidence will probably never perfectly match the real estate asset subject to valuation. The valuer will, therefore, need to analyse and interpret the available evidence and use it as guidance rather than as direct evidence of v"
+            },
+            {
+              "id": "p-082192d8530d23b1",
+              "text": "3.2 Approaches to real estate valuation\n\nThree commonly used approaches to real estate valuation are recognised in Red Book Global Standards in VPS 5 (Valuation approaches and methods). Each approach includes the use of comparable evidence to a greater or lesser extent.\n\n3.2.1 Market approach\n\nThis approach adopts the principle that the value of one property may be derived by comparing it directly with market transactions for similar properties. It is widely used in the valuation of residential, rural and commercial real estate and is sometimes used for the valuation of land and other real estate assets.\n\n3.2.2 Income approach\n\nThe income approach is used to value real estate that produces an income for the investor. \nThere are two methods that fall within the income approach: the investment (or income \ncapitalisation) method and the profits method. \nIn the conventional investment method, the value is derived from the net rental income and \na capitalisation factor based on the expected annual rate of return. These are both normally \nestablished using comparable evidence. An alternative investment method involves the \nuse of a discounted cash flow (DCF) technique. The key inputs in a DCF valuation, including \nrent, rental growth rate, discount rate, costs and disposal price at the end of the investment \nperiod, will be derived from comparable evidence. \nThe profits method (sometimes described as a business enterprise or intangible analysis) \nis used for when value is derived from the trading potential of the business for which the \nproperty is designed; examples include golf"
+            },
+            {
+              "id": "p-e92fd09e94043994",
+              "text": "4.1.4 Asking prices\n\nAsking prices do not provide reliable evidence of value and should be treated with caution \nbecause they often differ substantially from the agreed final transaction price. In some \nmarkets, however, asking prices may be the only evidence available and if interpreted \ncarefully by an experienced valuer, asking prices can provide some guidance on current \nmarket conditions and trends in value. \nAsking prices can be useful when combined with information on the level of demand \nand offers received, though the valuer is required to verify that the properties are being \neffectively marketed. To obtain full information on asking prices the valuer will normally need \nto have reliable contacts with letting or selling agents."
+            },
+            {
+              "id": "p-76ee7a45e0bdb601",
+              "text": "6.2 Making adjustments\n\nIt is relatively rare to find comparable evidence that exactly matches the property being valued, so adjustments will be required to allow for differences in the various factors that may affect value. These include location, building specification, condition and size, tenure and lease terms, timing of the transaction, letting or sale incentives, energy efficiency and adaptability. Some adjustments may be assessed quantitatively. For example, when assessing rental value, if the tenant is responsible for the costs of insurance under the terms of the lease while in a comparable property the landlord bears these costs, an adjustment should be incorporated into the analysis to take account of the cost difference.\n\nIP18\n\nAnother frequently encountered situation is where two similar properties are in different \nstates of repair. In this situation, an adjustment could be made to allow for the cost of \nrenovating the property in the poorer condition up to the standard of the better building. \nHowever, care is needed in this approach because in practice, a purchaser might not just \nmake an allowance for the estimated cost of works, but could, for example, make a further \nadjustment to reflect uncertainties over the costs and the time taken to renovate. The valuer \nshould therefore consider how a purchaser in the market would respond to differences \nbetween the asset being valued and the comparable evidence \u2013 simple cost adjustment may \nnot be sufficient. \nOther adjustments may require the valuer to make a qualitative judgement based on \nexperience and knowledg"
+            }
+          ],
+          "context": {
+            "source_id": "s-fd03a55795d9c018",
+            "publisher": "RICS",
+            "authority": "industry",
+            "suitability_note": "Established professional valuation guidance; highly suitable for substitution, comparable evidence, adjustments, asking prices, and income approach concepts.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        },
+        {
+          "id": "s-8f120531d166224f",
+          "url": "https://guide-selling.fanniemae.com/sel/b4-1.3-09/adjustments-comparable-sales",
+          "title": "Adjustments to Comparable Sales | Fannie Mae",
+          "retrieved_at": "2026-12-04T02:35:00.932806Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-4705deb9c7289c0a",
+              "text": "The number and/or amount of the dollar adjustments must not be the sole ... Ideally, the best and most appropriate comparable would require no adjustment; however, this is rarely the case as typically no two properties or transaction details are identical."
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-f0203930fab04661",
+          "url": "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf",
+          "title": "Appraising and Estimating",
+          "retrieved_at": "2026-12-04T02:35:00.932806Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-e320ad1e61ad6ef4",
+              "text": "It is also used for special-purpose buildings which cannot be valued by the other methods because of lack of comparable sales or income data.\n\nThe strengths of the cost approach are that it:\n\n\uf034 provides"
+            },
+            {
+              "id": "p-b1417bd80ebf4ae6",
+              "text": "The limitations of the cost approach are that:"
+            }
+          ],
+          "context": null
+        }
+      ],
+      "metadata": {
+        "generated_at": "2026-12-04T02:35:12.774834Z",
+        "elapsed_ms": 22061,
+        "deadline_seconds": 90.0,
+        "search_engine": "exa",
+        "calls": [
+          {
+            "stage": "scope",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 700,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 2623,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 288,
+              "completion_tokens": 110,
+              "total_tokens": 398,
+              "cost": 0.000711
+            }
+          },
+          {
+            "stage": "research",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 1500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 7594,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 2458,
+              "completion_tokens": 1209,
+              "total_tokens": 3667,
+              "cost": 0.014284
+            }
+          },
+          {
+            "stage": "generation",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 6500,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 6872,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 3192,
+              "completion_tokens": 1745,
+              "total_tokens": 4937,
+              "cost": 0.0102465
+            }
+          },
+          {
+            "stage": "review",
+            "requested_model": "openai/gpt-5.4-mini",
+            "actual_model": "openai/gpt-5.4-mini",
+            "provider": "OpenAI",
+            "max_tokens": 4000,
+            "temperature": null,
+            "reasoning_effort": "low",
+            "elapsed_ms": 4968,
+            "status": "complete",
+            "usage": {
+              "prompt_tokens": 8168,
+              "completion_tokens": 1007,
+              "total_tokens": 9175,
+              "cost": 0.0106575
+            }
+          }
+        ],
+        "review_notice": "Model review is fallible and does not guarantee correctness."
+      }
+    }
+  }
+}

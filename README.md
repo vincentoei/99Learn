@@ -93,6 +93,9 @@ Missing/invalid access codes are rejected before provider work.
    validates count, four distinct A–D choices, answer IDs and unique Questions.
    Independent model review gates support, ambiguity, distinct learning points,
    English, Source suitability, Difficulty, Topic context and consistent scopes.
+   Review classifies the actual reasoning as identify/interpret/apply with a
+   short rationale; the server requires the type to match easy/medium/hard
+   even when the reviewer reports `matches_difficulty: true`.
    Market passages must include geography, segment, metric and Reporting period.
    Publisher, authority and suitability assessments remain visible in the Result.
 6. At most one repair/re-review uses the same evidence, and only if both calls

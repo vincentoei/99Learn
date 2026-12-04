@@ -117,6 +117,12 @@ def review(evidence=None):
                 "distinct_learning_point": True,
                 "easy_english": True,
                 "suitable_source": True,
+                "reasoning_type": {
+                    "easy": "identify",
+                    "medium": "interpret",
+                    "hard": "apply",
+                }[(evidence or {}).get("difficulty", "easy")],
+                "reasoning_requirement": "Controlled review fixture for the requested reasoning operation.",
                 "matches_difficulty": True,
                 "matches_context": True,
                 "scope_consistent": True,

@@ -1,5 +1,9 @@
 # Issue #4 acceptance evidence
 
+**Latest follow-up:** [targeted live checks and the Difficulty review fix](issue-4-follow-up.md).
+The initial snapshot below records the implementation at `9608858`; the follow-up
+records later findings, fixes, test totals and coordinated Preview verification.
+
 Ticket: [Support scoped property Topics, Difficulty, and market periods](https://github.com/vincentoei/99Learn/issues/4).
 Branch: `feat/issue-4-scoped-topics`, created from updated `main` at
 `b47cd17` on 2026-12-04. Only issue #4 is implemented. Existing untracked

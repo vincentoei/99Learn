@@ -1,0 +1,914 @@
+{
+  "kind": "real_openrouter_attempt",
+  "request": {
+    "topic": "Property valuation methods and principles: comparable sales, income and cost approaches, location, condition, adjustments and asking price",
+    "count": 10,
+    "difficulty": "medium"
+  },
+  "attempted_at": "2026-12-04T02:53:47.491434+00:00",
+  "elapsed_ms": 28929,
+  "http_status": 422,
+  "provider_records": [
+    {
+      "http_status": 200,
+      "elapsed_ms": 2529,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 288,
+        "completion_tokens": 102,
+        "total_tokens": 390,
+        "cost": 0.000675
+      },
+      "sources": [],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 288,
+          "completion_tokens": 102,
+          "total_tokens": 390,
+          "cost": 0.000675
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "{\"in_domain\":true,\"location_dependent\":false,\"geography\":null,\"temporal_scope\":\"timeless\",\"requested_period\":null}",
+              "refusal": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 7711,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 2388,
+        "completion_tokens": 1106,
+        "total_tokens": 3494,
+        "cost": 0.013768
+      },
+      "sources": [
+        {
+          "id": "s-f0203930fab04661",
+          "url": "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf",
+          "title": "Appraising and Estimating",
+          "retrieved_at": "2026-12-04T02:53:28.803817Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-e049c709b35cdc49",
+              "text": "It also serves as the basis for a broker's opinion of value. It is based on the principle of substitution-- that a buyer will pay no more for the subject property than would be sufficient to purchase a comparable property-and contribution-- that specific characteristics add value to a property.\n\nThe sales comparison approach is widely used because it takes into account the subject property's specific amenities in relation to competing properties. In addition, because of the currency of its data, the approach incorporates present market realities.\n\nThe sales comparison approach is limited in that every property is unique. As a result, it is difficult to find good comparables, especially for special-purpose properties. In addition, the market must be active; otherwise, sale prices lack currency and reliability."
+            },
+            {
+              "id": "p-82cd229b70d0ef11",
+              "text": "the approach The sales comparison approach consists of comparing sale prices of recently sold \nproperties that are comparable with the subject, and making dollar adjustments to \nthe price of each comparable to account for competitive differences with the \nsubject. After identifying the adjusted value of each comparable, the appraiser \nweights the reliability of each comparable and the factors underlying how the \nadjustments were made. The weighting yields a final value range based on the \nmost reliable factors in the analysis."
+            },
+            {
+              "id": "p-5178e0fb82c9e3ae",
+              "text": "subject. \n\nIdentifying comparables To qualify as a comparable, a property must:\n\n\uf034 resemble the subject in size, shape, design, utility and location \uf034 have sold recently, generally within six months of the appraisal \uf034 have sold in an arm's-length transaction\n\nAn appraiser considers three to six comparables, and usually includes at least three in the appraisal report.\n\nAppraisers have specific guidelines within the foregoing criteria for selecting comparables, many of which are set by secondary market organizations such as FNMA. For example, to qualify as a comparable for a mortgage loan appraisal, a property might have to be located within one mile of the subject. Or perhaps the size of the comparable must be within a certain percentage of improved area in relation to the subject.\n\nThe time-of-sale criterion is important because transactions that occurred too far in the past will not reflect appreciation or recent changes in market conditions."
+            },
+            {
+              "id": "p-7b9d7a2528c82232",
+              "text": "competitive differences with the subject property. Note that the sale prices of the"
+            },
+            {
+              "id": "p-6283a300db6c1d6a",
+              "text": "The cost approach is most often used for recently built properties where the actual costs of development and construction are known. It is also used for special-purpose buildings which cannot be valued by the other methods because of lack of comparable sales or income data.\n\nThe strengths of the cost approach are that it:\n\n\uf034 provides an upper limit for the subject's value based on the undepreciated cost of reproducing the improvements \uf034 is very accurate for a property with new improvements which are the highest and best use of the property.\n\nThe limitations of the cost approach are that:\n\n\uf034 the cost to create improvements is not necessarily the same as market value \uf034 depreciation is difficult to measure, especially for older buildings\n\nTypes of cost \nappraised The cost approach generally aims to estimate either the reproduction cost or the \nreplacement cost of the subject property."
+            },
+            {
+              "id": "p-3e7ce7c0c8b4e97c",
+              "text": "However, reproduction cost is preferable whenever possible because it facilitates the calculation of depreciation on a structure."
+            },
+            {
+              "id": "p-d1e8183c8237e38e",
+              "text": "Steps in the approach The income capitalization method consists of estimating annual net operating income from the subject property, then"
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-a0c96a2262dd523d",
+          "url": "https://www.nar.realtor/determining-asking-price",
+          "title": "Determining Asking Price",
+          "retrieved_at": "2026-12-04T02:53:28.803817Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-86621e144815d9b0",
+              "text": "Real estate agents use a combination of market analysis, comparable sales data, property condition assessment, and local market trends to determine the asking price for a property. They begin by assessing the current real estate market conditions, including supply and demand dynamics, interest rates, and economic factors that can impact property values. They research recent sales of similar properties (comps) in the area to gauge the market value of the property. This involves looking at factors such as size, location, amenities, and condition.\n\nAgents evaluate the condition of the property, including any upgrades or renovations that may increase its value. They also consider any issues or repairs that may need to be addressed before listing. They stay updated on local market trends, such as buyer preferences, neighborhood developments, and pricing trends. This information helps them fine-tune their pricing strategy.\n\nAgents also take into account the seller's goals and timeline. For example, a seller who wants to sell quickly may price the property more competitively, while someone who can afford to wait may set a higher asking price.\n\nBased on all the data gathered, agents may make adjustments to the initial price recommendation. This could involve adjusting for market conditions, property uniqueness, or other factors that may impact the property's value.\n\nBy combining these factors, real estate agents aim to set an asking price that attracts potential buyers, maximizes the seller's profit, and reflects the true market value of the property."
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-fe250c3159a2184a",
+          "url": "https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf",
+          "title": "Basic Appraisal Procedures",
+          "retrieved_at": "2026-12-04T02:53:28.803817Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-93a7dfc8245cd844",
+              "text": "| 2 | Estimate the direct and indirect costs of the improvements."
+            },
+            {
+              "id": "p-2d30473e0e01378d",
+              "text": "| 3 | Estimate the entrepreneurial incentive."
+            },
+            {
+              "id": "p-e598b5381cb430c6",
+              "text": "| 6 | Deduct the depreciation from total current cost to derive an estimate of the depreciated cost of improvements."
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-63d501b5efe9c96e",
+          "url": "https://www.maar.org/clientuploads/education/docs/course_materials/psa-student-manual.pdf",
+          "title": "Pricing Strategies: Mastering the CMA",
+          "retrieved_at": "2026-12-04T02:53:28.803817Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-aac74b8c475ca261",
+              "text": "CHOOSING COMPARABLES\n\nChoosing the best comparables is a process of gathering data about similar market-area properties and sifting the facts through a series of filters with increasingly finer \u201csorts.\u201d Characteristics such as location, school district, size, date of last sale, style, age, improvements, and amenities serve as the filters that help you sort through many possible comparables to identify the best choices. Of course, a comparable seldom matches the subject perfectly. The greater the similarity, however, between the subject and comparables, the less the need for adjustments to price the subject accurately.\n\nFANNIE MAE GUIDELINES\n\nAccording to Fannie Mae, a property is comparable if the market considers it a competitive substitute.5 Although the FNMA Selling Guide addresses appraisers, real estate professionals can apply the guidance on choosing comparables. Many lenders and underwriters follow the FNMA guidelines, so using them in CMA preparation increases the likelihood that your pricing recommendation will mesh with the eventual formal appraisal.\n\n\u00d4 Comparables do not need to be identical to the subject but should be as similar as possible (similar physical and legal characteristics). \u00d4 Comparables should appeal to the same probable buyers (market participants) as the subject. \u00d4 If a chosen comparable is significantly different from the subject, it is necessary to adjust its price to reflect the differences (consider these factors in the market value). \u00d4 Comparables should come from within the same neighborhood as the subject whenever possible. But this guidel"
+            },
+            {
+              "id": "p-35f8968794b627a3",
+              "text": "\u00d4 LOCATION: Neighborhood, market area, school districts\n\n\u00d4 SIZE: Number of bedrooms and bathrooms, living space, lot size, garage size or parking availability\n\n\u00d4 STYLE: Ranch, spilt level, two-story, town home, condo, bungalow\n\n\u00d4 AGE: Year of construction\n\n\u00d4 AMENITIES: Pool, security system, fenced yard, deck, patio"
+            },
+            {
+              "id": "p-d160da4b162856b7",
+              "text": "\u00d4 CONDITION: Well-maintained, repairs needed, delayed maintenance\n\n\u00d4 NEGATIVES: Busy street, near industrial district, nearby sources of pollution (noise, light, odors, emissions), stigmas"
+            },
+            {
+              "id": "p-55cf69903cde4b2c",
+              "text": "METHODS FOR ADJUSTING COMPARABLES\n\nThere are two principal methods for adjusting comparables: cost based and market-based. The cost-based method is best for some property features and the market-based method for others. Either method can be used for some property features. Keep in mind that adjustments are made to comparables, not the subject. The sales prices of the comparables are the known factor, the sale price for the subject property is the unknown that the CMA process reveals.\n\nCOST-BASED ADJUSTMENTS\n\nThe cost-based method estimates the value of a property feature based on the actual cost to construct or add it. Although seldom used for preparing a CMA, at times cost-based method is best, such as when a buyer would logically make a price adjustment the same way."
+            },
+            {
+              "id": "p-8ac262b183f6f86e",
+              "text": "MARKET-BASED ADJUSTMENTS\n\nThe market-based method estimates the value of a property feature based on market knowledge or a paired-sales analysis. The differences between the comparable and the subject are identified, and an adjustment is applied based on the market value of the item being adjusted. There is no definitive list of values that can be applied universally when pricing property. But with market knowledge of a specific area, real estate professionals can develop good estimates of value for specific house features. They learn from experience, for example, the value of four bedrooms versus three bedrooms, or 2\u00bd baths versus 1\u00bd baths, in a particular market. They can then use these amounts to adjust for differences between comparables and the subject. Periodic brainstorming with local appraisers can also help real estate professionals determine the value of an adjustment. Sometimes a house feature is uncommon or unfamiliar, or the market is changing, and historical experience is no longer an adequate guide to value. For a real estate professional who is new to a market and has not yet developed a good experiential understanding of feature values in it, the paired sales approach is a solution."
+            }
+          ],
+          "context": null
+        },
+        {
+          "id": "s-ae4afe211f0a1938",
+          "url": "https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf",
+          "title": "15. Appraisal and Valuation",
+          "retrieved_at": "2026-12-04T02:53:28.803817Z",
+          "publication_date": null,
+          "passages": [
+            {
+              "id": "p-f67a4ce60f0698b8",
+              "text": "Cost approach."
+            },
+            {
+              "id": "p-a2ba1b8331b7f2fa",
+              "text": "Income approach."
+            },
+            {
+              "id": "p-573034f29b82871f",
+              "text": "The Cost Approach views value as the combination of: \nthe"
+            },
+            {
+              "id": "p-17a1200865618a87",
+              "text": "the cost to reconstruct the appraised building as new on the date of value, less the accrued depreciation the"
+            },
+            {
+              "id": "p-6644f3f45238e35e",
+              "text": "improvements from"
+            }
+          ],
+          "context": null
+        }
+      ],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 2388,
+          "completion_tokens": 1106,
+          "total_tokens": 3494,
+          "cost": 0.013768
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "Here\u2019s a compact overview of the main **property valuation methods and principles** behind pricing a home or other real estate asset.\n\n## Core valuation approaches\n\n### 1) Sales comparison approach\nThis is the most common method for residential property. It estimates value by comparing the subject property with **recently sold, similar properties** and then making **price adjustments** for differences. The logic is based on:\n- **Substitution**: a buyer will not pay more for a property than for a comparable substitute.\n- **Contribution**: a feature adds value only to the extent that buyers will pay for it.\n\nGood comparables should be similar in size, design, utility, and location, and sold recently in an arm\u2019s-length transaction. The approach works best in an **active market** with enough recent sales data; it is harder to use for unique or special-purpose properties. [mckissock.com](https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf)\n\n### 2) Income approach\nThis approach is used when a property produces income, such as rental housing or commercial real estate. Value is based on the property\u2019s ability to generate **net operating income**, which is then capitalized into an estimate of value. In short:  \n**Value = expected income \u00f7 capitalization rate** (conceptually).  \nIt is especially relevant for investor-focused property analysis. [mckissock.com](https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf)\n\n### 3) Cost approach\nThis method estimates what it would cost to **reproduce or replace** the improvements, then subtracts **depreciation** and adds land value. It is often used for:\n- new construction,\n- unique properties,\n- special-purpose buildings,\n- situations with limited comparable sales or income data.\n\nIts strength is that it can provide an upper limit on value for newer improvements, but estimating depreciation can be difficult, especially for older buildings. [appraisalinstitute.org](https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf) [ca.gov](https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf)\n\n---\n\n## What matters most in pricing\n\n### Location\nLocation strongly affects value because it shapes buyer demand, access, neighborhood quality, school district, and competing alternatives. Comparable selection usually starts with nearby and similar-market properties. [maar.org](https://www.maar.org/clientuploads/education/docs/course_materials/psa-student-manual.pdf)\n\n### Condition\nCondition affects pricing through:\n- deferred maintenance,\n- needed repairs,\n- upgrades and renovations,\n- overall appeal.\n\nA well-maintained property typically supports a stronger price than one needing work. [nar.realtor](https://www.nar.realtor/determining-asking-price) [maar.org](https://www.maar.org/clientuploads/education/docs/course_materials/psa-student-manual.pdf)\n\n### Adjustments\nBecause no comparable is identical, appraisers and agents adjust comps for differences such as:\n- location,\n- size,\n- age,\n- style,\n- amenities,\n- condition,\n- negatives like traffic or nearby nuisances.\n\nAdjustments are made to the **comparable**, not the subject property. They can be:\n- **cost-based**: based on the cost to add or replace a feature,\n- **market-based**: based on market evidence or paired-sales analysis. [maar.org](https://www.maar.org/clientuploads/education/docs/course_materials/psa-student-manual.pdf)\n\n---\n\n## Asking price vs. market value\nAn asking price is not always the same as market value. Agents typically set asking price using:\n- comparable sales,\n- market conditions,\n- property condition,\n- local trends,\n- seller goals and timing.\n\nIf a seller wants a quick sale, the price may be set more competitively; if timing is flexible, the price may be set higher. [nar.realtor](https://www.nar.realtor/determining-asking-price)\n\n---\n\n## Practical rule of thumb\nA strong pricing analysis usually combines:\n1. **recent comparable sales**,  \n2. **property condition and feature adjustments**,  \n3. **market context**, and, where relevant,  \n4. **income or cost support**.\n\nIf you want, I can also turn this into:\n- a **10-question study guide**,\n- a **one-page cheat sheet**, or\n- a **table comparing sales, income, and cost approaches**.",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://vc5.mckissock.com/vc5/vc/courses/rex/prep_book/chapter_16.pdf",
+                    "title": "Appraising and Estimating",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "It also serves as the basis for a broker's opinion of value. It is based on the principle of substitution-- that a buyer will pay no more for the subject property than would be sufficient to purchase a comparable property-and contribution-- that specific characteristics add value to a property.\n\nThe sales comparison approach is widely used because it takes into account the subject property's specific amenities in relation to competing properties. In addition, because of the currency of its data, the approach incorporates present market realities.\n\nThe sales comparison approach is limited in that every property is unique. As a result, it is difficult to find good comparables, especially for special-purpose properties. In addition, the market must be active; otherwise, sale prices lack currency and reliability.\n\n...\n\nthe approach The sales comparison approach consists of comparing sale prices of recently sold \nproperties that are comparable with the subject, and making dollar adjustments to \nthe price of each comparable to account for competitive differences with the \nsubject. After identifying the adjusted value of each comparable, the appraiser \nweights the reliability of each comparable and the factors underlying how the \nadjustments were made. The weighting yields a final value range based on the \nmost reliable factors in the analysis.\n\n...\n\nsubject. \n\nIdentifying comparables To qualify as a comparable, a property must:\n\n\uf034 resemble the subject in size, shape, design, utility and location \uf034 have sold recently, generally within six months of the appraisal \uf034 have sold in an arm's-length transaction\n\nAn appraiser considers three to six comparables, and usually includes at least three in the appraisal report.\n\nAppraisers have specific guidelines within the foregoing criteria for selecting comparables, many of which are set by secondary market organizations such as FNMA. For example, to qualify as a comparable for a mortgage loan appraisal, a property might have to be located within one mile of the subject. Or perhaps the size of the comparable must be within a certain percentage of improved area in relation to the subject.\n\nThe time-of-sale criterion is important because transactions that occurred too far in the past will not reflect appreciation or recent changes in market conditions.\n\n...\n\ncompetitive differences with the subject property. Note that the sale prices of the\n\n...\n\nThe cost approach is most often used for recently built properties where the actual costs of development and construction are known. It is also used for special-purpose buildings which cannot be valued by the other methods because of lack of comparable sales or income data.\n\nThe strengths of the cost approach are that it:\n\n\uf034 provides an upper limit for the subject's value based on the undepreciated cost of reproducing the improvements \uf034 is very accurate for a property with new improvements which are the highest and best use of the property.\n\nThe limitations of the cost approach are that:\n\n\uf034 the cost to create improvements is not necessarily the same as market value \uf034 depreciation is difficult to measure, especially for older buildings\n\nTypes of cost \nappraised The cost approach generally aims to estimate either the reproduction cost or the \nreplacement cost of the subject property.\n\n...\n\nHowever, reproduction cost is preferable whenever possible because it facilitates the calculation of depreciation on a structure.\n\n...\n\nSteps in the approach The income capitalization method consists of estimating annual net operating income from the subject property, then",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.nar.realtor/determining-asking-price",
+                    "title": "Determining Asking Price",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "Real estate agents use a combination of market analysis, comparable sales data, property condition assessment, and local market trends to determine the asking price for a property. They begin by assessing the current real estate market conditions, including supply and demand dynamics, interest rates, and economic factors that can impact property values. They research recent sales of similar properties (comps) in the area to gauge the market value of the property. This involves looking at factors such as size, location, amenities, and condition.\n\nAgents evaluate the condition of the property, including any upgrades or renovations that may increase its value. They also consider any issues or repairs that may need to be addressed before listing. They stay updated on local market trends, such as buyer preferences, neighborhood developments, and pricing trends. This information helps them fine-tune their pricing strategy.\n\nAgents also take into account the seller's goals and timeline. For example, a seller who wants to sell quickly may price the property more competitively, while someone who can afford to wait may set a higher asking price.\n\nBased on all the data gathered, agents may make adjustments to the initial price recommendation. This could involve adjusting for market conditions, property uniqueness, or other factors that may impact the property's value.\n\nBy combining these factors, real estate agents aim to set an asking price that attracts potential buyers, maximizes the seller's profit, and reflects the true market value of the property.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://ai.appraisalinstitute.org/iweb/upload/PC101GRCHM_3lurQl1QL0-fpbMncoDn4A-CM1.pdf",
+                    "title": "Basic Appraisal Procedures",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "b.\n\n...\n\n| 2 | Estimate the direct and indirect costs of the improvements.\n\n...\n\n| 3 | Estimate the entrepreneurial incentive.\n\n...\n\n| 6 | Deduct the depreciation from total current cost to derive an estimate of the depreciated cost of improvements.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.maar.org/clientuploads/education/docs/course_materials/psa-student-manual.pdf",
+                    "title": "Pricing Strategies: Mastering the CMA",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "CHOOSING COMPARABLES\n\nChoosing the best comparables is a process of gathering data about similar market-area properties and sifting the facts through a series of filters with increasingly finer \u201csorts.\u201d Characteristics such as location, school district, size, date of last sale, style, age, improvements, and amenities serve as the filters that help you sort through many possible comparables to identify the best choices. Of course, a comparable seldom matches the subject perfectly. The greater the similarity, however, between the subject and comparables, the less the need for adjustments to price the subject accurately.\n\nFANNIE MAE GUIDELINES\n\nAccording to Fannie Mae, a property is comparable if the market considers it a competitive substitute.5 Although the FNMA Selling Guide addresses appraisers, real estate professionals can apply the guidance on choosing comparables. Many lenders and underwriters follow the FNMA guidelines, so using them in CMA preparation increases the likelihood that your pricing recommendation will mesh with the eventual formal appraisal.\n\n\u00d4 Comparables do not need to be identical to the subject but should be as similar as possible (similar physical and legal characteristics). \u00d4 Comparables should appeal to the same probable buyers (market participants) as the subject. \u00d4 If a chosen comparable is significantly different from the subject, it is necessary to adjust its price to reflect the differences (consider these factors in the market value). \u00d4 Comparables should come from within the same neighborhood as the subject whenever possible. But this guideline is flexible if the best comparables available are in competing neighborhoods. \u00d4 If true comparables cannot be found for the subject, it might be necessary to use very different properties as comparables.\n\n...\n\n\u00d4 LOCATION: Neighborhood, market area, school districts\n\n\u00d4 SIZE: Number of bedrooms and bathrooms, living space, lot size, garage size or parking availability\n\n\u00d4 STYLE: Ranch, spilt level, two-story, town home, condo, bungalow\n\n\u00d4 AGE: Year of construction\n\n\u00d4 AMENITIES: Pool, security system, fenced yard, deck, patio\n\n...\n\n\u00d4 CONDITION: Well-maintained, repairs needed, delayed maintenance\n\n\u00d4 NEGATIVES: Busy street, near industrial district, nearby sources of pollution (noise, light, odors, emissions), stigmas\n\n...\n\nMETHODS FOR ADJUSTING COMPARABLES\n\nThere are two principal methods for adjusting comparables: cost based and market-based. The cost-based method is best for some property features and the market-based method for others. Either method can be used for some property features. Keep in mind that adjustments are made to comparables, not the subject. The sales prices of the comparables are the known factor, the sale price for the subject property is the unknown that the CMA process reveals.\n\nCOST-BASED ADJUSTMENTS\n\nThe cost-based method estimates the value of a property feature based on the actual cost to construct or add it. Although seldom used for preparing a CMA, at times cost-based method is best, such as when a buyer would logically make a price adjustment the same way.\n\n...\n\nMARKET-BASED ADJUSTMENTS\n\nThe market-based method estimates the value of a property feature based on market knowledge or a paired-sales analysis. The differences between the comparable and the subject are identified, and an adjustment is applied based on the market value of the item being adjusted. There is no definitive list of values that can be applied universally when pricing property. But with market knowledge of a specific area, real estate professionals can develop good estimates of value for specific house features. They learn from experience, for example, the value of four bedrooms versus three bedrooms, or 2\u00bd baths versus 1\u00bd baths, in a particular market. They can then use these amounts to adjust for differences between comparables and the subject. Periodic brainstorming with local appraisers can also help real estate professionals determine the value of an adjustment. Sometimes a house feature is uncommon or unfamiliar, or the market is changing, and historical experience is no longer an adequate guide to value. For a real estate professional who is new to a market and has not yet developed a good experiential understanding of feature values in it, the paired sales approach is a solution.",
+                    "uncited": true
+                  }
+                },
+                {
+                  "type": "url_citation",
+                  "url_citation": {
+                    "url": "https://www.dre.ca.gov/files/pdf/refbook/ref15.pdf",
+                    "title": "15. Appraisal and Valuation",
+                    "start_index": 0,
+                    "end_index": 0,
+                    "content": "Cost approach.\n\n...\n\nIncome approach.\n\n...\n\nThe Cost Approach views value as the combination of: \nthe\n\n...\n\nthe cost to reconstruct the appraised building as new on the date of value, less the accrued depreciation the\n\n...\n\n2.\n\n...\n\nimprovements from",
+                    "uncited": true
+                  }
+                }
+              ],
+              "refusal": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 11191,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 3847,
+        "completion_tokens": 1854,
+        "total_tokens": 5701,
+        "cost": 0.01122825
+      },
+      "sources": [],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 3847,
+          "completion_tokens": 1854,
+          "total_tokens": 5701,
+          "cost": 0.01122825
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "{\"questions\":[{\"id\":\"q1\",\"text\":\"A seller wants a listing price that reflects what buyers are currently paying in the market. Which valuation principle best supports using the sales comparison approach for that purpose?\",\"choices\":[{\"id\":\"A\",\"text\":\"Highest and best use\"},{\"id\":\"B\",\"text\":\"Substitution\"},{\"id\":\"C\",\"text\":\"Anticipation\"},{\"id\":\"D\",\"text\":\"Regression\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The sales comparison approach is based on the principle of substitution: a buyer will not pay more for a property than the cost of a comparable substitute. That makes it the best fit when the goal is to reflect current market buying behavior.\",\"citations\":[{\"passage_id\":\"p-e049c709b35cdc49\"}]},{\"id\":\"q2\",\"text\":\"An appraiser is comparing several recently sold properties to a subject property. Why is the appraiser expected to make dollar adjustments to the comparable sales rather than to the subject property?\",\"choices\":[{\"id\":\"A\",\"text\":\"Because the subject property's price is already known from the market\"},{\"id\":\"B\",\"text\":\"Because only the subject can be adjusted for location differences\"},{\"id\":\"C\",\"text\":\"Because the comparable sales are the known data points used to derive the subject's value\"},{\"id\":\"D\",\"text\":\"Because adjustments are prohibited when properties are different\"}],\"correct_choice_id\":\"C\",\"explanation\":\"The comparable sales are the known factor, and the subject's value is the unknown that the analysis is trying to reveal. Therefore, adjustments are made to the comparables, not the subject.\",\"citations\":[{\"passage_id\":\"p-55cf69903cde4b2c\"}]},{\"id\":\"q3\",\"text\":\"A property is in an active market, and the appraiser wants the most current evidence of value. Why does the sales comparison approach fit that situation well?\",\"choices\":[{\"id\":\"A\",\"text\":\"Because it relies on current market realities through recent sales data\"},{\"id\":\"B\",\"text\":\"Because it avoids the need for comparable properties\"},{\"id\":\"C\",\"text\":\"Because it is most accurate only for special-purpose buildings\"},{\"id\":\"D\",\"text\":\"Because it estimates value from construction costs instead of sales\"}],\"correct_choice_id\":\"A\",\"explanation\":\"The passage says the sales comparison approach incorporates present market realities because its data are current. That makes it especially suitable when active market evidence is available.\",\"citations\":[{\"passage_id\":\"p-e049c709b35cdc49\"}]},{\"id\":\"q4\",\"text\":\"A lender is reviewing a comparable sale that occurred more than six months ago in a market that has changed since then. What is the main problem with relying on that sale as a comparable?\",\"choices\":[{\"id\":\"A\",\"text\":\"It may not reflect current appreciation or recent market changes\"},{\"id\":\"B\",\"text\":\"It cannot be used unless it is a special-purpose property\"},{\"id\":\"C\",\"text\":\"It must be ignored only if the property is larger than the subject\"},{\"id\":\"D\",\"text\":\"It is unreliable only when the transaction was not arm's length\"}],\"correct_choice_id\":\"A\",\"explanation\":\"The passage states that sales too far in the past will not reflect appreciation or recent changes in market conditions. That is the key limitation here.\",\"citations\":[{\"passage_id\":\"p-5178e0fb82c9e3ae\"}]},{\"id\":\"q5\",\"text\":\"An appraiser is valuing a newly built property with known development and construction costs. Which conclusion best follows from the passages about the cost approach?\",\"choices\":[{\"id\":\"A\",\"text\":\"It is least useful when cost data are known\"},{\"id\":\"B\",\"text\":\"It is most often used for recently built properties or special-purpose buildings with limited comparable data\"},{\"id\":\"C\",\"text\":\"It depends primarily on annual net operating income\"},{\"id\":\"D\",\"text\":\"It works best only when the market is inactive\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The cost approach is most often used for recently built properties where construction costs are known, and also for special-purpose buildings that lack comparable sales or income data. That matches the situation described.\",\"citations\":[{\"passage_id\":\"p-6283a300db6c1d6a\"}]},{\"id\":\"q6\",\"text\":\"Two features are being considered for adjustment in a CMA: a common bedroom count difference and an unusual custom feature not often seen in the area. Which adjustment method is better suited to the unusual custom feature when local market experience is limited?\",\"choices\":[{\"id\":\"A\",\"text\":\"Use market-based adjustment, because it depends on paired sales and market knowledge\"},{\"id\":\"B\",\"text\":\"Use market-based adjustment, because it requires no market evidence\"},{\"id\":\"C\",\"text\":\"Use cost-based adjustment, because it estimates value from the actual cost to construct or add the feature\"},{\"id\":\"D\",\"text\":\"Use no adjustment, because unusual features cannot be adjusted\"}],\"correct_choice_id\":\"C\",\"explanation\":\"The passage says the cost-based method estimates the value of a feature based on actual cost to construct or add it, and it is useful when a buyer would logically make the adjustment that way. That is the better fit for an unusual feature when market evidence is limited.\",\"citations\":[{\"passage_id\":\"p-55cf69903cde4b2c\"}]},{\"id\":\"q7\",\"text\":\"A real estate professional is selecting comparables for a CMA. Which property characteristic is explicitly listed as a filter that helps identify the best comparables?\",\"choices\":[{\"id\":\"A\",\"text\":\"The seller's motivation to move quickly\"},{\"id\":\"B\",\"text\":\"The buyer's financing terms\"},{\"id\":\"C\",\"text\":\"The property's tax assessment history\"},{\"id\":\"D\",\"text\":\"The property's style and age\"}],\"correct_choice_id\":\"D\",\"explanation\":\"The passage lists style and age among the filters used to sort and choose comparables. The other options are not listed as comparable-selection filters in the provided text.\",\"citations\":[{\"passage_id\":\"p-aac74b8c475ca261\"},{\"passage_id\":\"p-35f8968794b627a3\"}]},{\"id\":\"q8\",\"text\":\"A property has a busy street location and delayed maintenance. Which statement best reflects how those factors should affect comparable selection or adjustment?\",\"choices\":[{\"id\":\"A\",\"text\":\"They are negatives and condition factors that may require price adjustment when comparing to a cleaner subject\"},{\"id\":\"B\",\"text\":\"They are irrelevant if the property sold recently\"},{\"id\":\"C\",\"text\":\"They matter only in the cost approach, not in market comparisons\"},{\"id\":\"D\",\"text\":\"They cannot be considered because only square footage may be compared\"}],\"correct_choice_id\":\"A\",\"explanation\":\"The passages identify busy street as a negative and delayed maintenance as a condition issue. Both are factors that affect comparable selection and can require adjustment when a comparable differs from the subject.\",\"citations\":[{\"passage_id\":\"p-d160da4b162856b7\"},{\"passage_id\":\"p-55cf69903cde4b2c\"}]},{\"id\":\"q9\",\"text\":\"An appraiser is deciding between reproduction cost and replacement cost. Why is reproduction cost preferred whenever possible in the cost approach?\",\"choices\":[{\"id\":\"A\",\"text\":\"It eliminates the need to estimate depreciation\"},{\"id\":\"B\",\"text\":\"It guarantees market value will equal construction cost\"},{\"id\":\"C\",\"text\":\"It facilitates the calculation of depreciation on the structure\"},{\"id\":\"D\",\"text\":\"It is used only for older buildings with heavy depreciation\"}],\"correct_choice_id\":\"C\",\"explanation\":\"The passage states that reproduction cost is preferable whenever possible because it facilitates the calculation of depreciation on a structure. That is the reasoning for preferring it.\",\"citations\":[{\"passage_id\":\"p-3e7ce7c0c8b4e97c\"}]},{\"id\":\"q10\",\"text\":\"A property manager wants to estimate a property's value from income rather than from sales or construction cost. Which step comes first in the income capitalization method described in the passage?\",\"choices\":[{\"id\":\"A\",\"text\":\"Deduct depreciation from total current cost\"},{\"id\":\"B\",\"text\":\"Estimate annual net operating income from the subject property\"},{\"id\":\"C\",\"text\":\"Identify the property's school district and neighborhood\"},{\"id\":\"D\",\"text\":\"Apply dollar adjustments to comparable sales\"}],\"correct_choice_id\":\"B\",\"explanation\":\"The passage states that the income capitalization method consists of estimating annual net operating income from the subject property first. That is the starting point before later capitalization steps.\",\"citations\":[{\"passage_id\":\"p-d1e8183c8237e38e\"}]}]}",
+              "refusal": null
+            }
+          }
+        ]
+      },
+      "structured_output": {
+        "questions": [
+          {
+            "id": "q1",
+            "text": "A seller wants a listing price that reflects what buyers are currently paying in the market. Which valuation principle best supports using the sales comparison approach for that purpose?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Highest and best use"
+              },
+              {
+                "id": "B",
+                "text": "Substitution"
+              },
+              {
+                "id": "C",
+                "text": "Anticipation"
+              },
+              {
+                "id": "D",
+                "text": "Regression"
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The sales comparison approach is based on the principle of substitution: a buyer will not pay more for a property than the cost of a comparable substitute. That makes it the best fit when the goal is to reflect current market buying behavior.",
+            "citations": [
+              {
+                "passage_id": "p-e049c709b35cdc49"
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "text": "An appraiser is comparing several recently sold properties to a subject property. Why is the appraiser expected to make dollar adjustments to the comparable sales rather than to the subject property?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Because the subject property's price is already known from the market"
+              },
+              {
+                "id": "B",
+                "text": "Because only the subject can be adjusted for location differences"
+              },
+              {
+                "id": "C",
+                "text": "Because the comparable sales are the known data points used to derive the subject's value"
+              },
+              {
+                "id": "D",
+                "text": "Because adjustments are prohibited when properties are different"
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The comparable sales are the known factor, and the subject's value is the unknown that the analysis is trying to reveal. Therefore, adjustments are made to the comparables, not the subject.",
+            "citations": [
+              {
+                "passage_id": "p-55cf69903cde4b2c"
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "text": "A property is in an active market, and the appraiser wants the most current evidence of value. Why does the sales comparison approach fit that situation well?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Because it relies on current market realities through recent sales data"
+              },
+              {
+                "id": "B",
+                "text": "Because it avoids the need for comparable properties"
+              },
+              {
+                "id": "C",
+                "text": "Because it is most accurate only for special-purpose buildings"
+              },
+              {
+                "id": "D",
+                "text": "Because it estimates value from construction costs instead of sales"
+              }
+            ],
+            "correct_choice_id": "A",
+            "explanation": "The passage says the sales comparison approach incorporates present market realities because its data are current. That makes it especially suitable when active market evidence is available.",
+            "citations": [
+              {
+                "passage_id": "p-e049c709b35cdc49"
+              }
+            ]
+          },
+          {
+            "id": "q4",
+            "text": "A lender is reviewing a comparable sale that occurred more than six months ago in a market that has changed since then. What is the main problem with relying on that sale as a comparable?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "It may not reflect current appreciation or recent market changes"
+              },
+              {
+                "id": "B",
+                "text": "It cannot be used unless it is a special-purpose property"
+              },
+              {
+                "id": "C",
+                "text": "It must be ignored only if the property is larger than the subject"
+              },
+              {
+                "id": "D",
+                "text": "It is unreliable only when the transaction was not arm's length"
+              }
+            ],
+            "correct_choice_id": "A",
+            "explanation": "The passage states that sales too far in the past will not reflect appreciation or recent changes in market conditions. That is the key limitation here.",
+            "citations": [
+              {
+                "passage_id": "p-5178e0fb82c9e3ae"
+              }
+            ]
+          },
+          {
+            "id": "q5",
+            "text": "An appraiser is valuing a newly built property with known development and construction costs. Which conclusion best follows from the passages about the cost approach?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "It is least useful when cost data are known"
+              },
+              {
+                "id": "B",
+                "text": "It is most often used for recently built properties or special-purpose buildings with limited comparable data"
+              },
+              {
+                "id": "C",
+                "text": "It depends primarily on annual net operating income"
+              },
+              {
+                "id": "D",
+                "text": "It works best only when the market is inactive"
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The cost approach is most often used for recently built properties where construction costs are known, and also for special-purpose buildings that lack comparable sales or income data. That matches the situation described.",
+            "citations": [
+              {
+                "passage_id": "p-6283a300db6c1d6a"
+              }
+            ]
+          },
+          {
+            "id": "q6",
+            "text": "Two features are being considered for adjustment in a CMA: a common bedroom count difference and an unusual custom feature not often seen in the area. Which adjustment method is better suited to the unusual custom feature when local market experience is limited?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Use market-based adjustment, because it depends on paired sales and market knowledge"
+              },
+              {
+                "id": "B",
+                "text": "Use market-based adjustment, because it requires no market evidence"
+              },
+              {
+                "id": "C",
+                "text": "Use cost-based adjustment, because it estimates value from the actual cost to construct or add the feature"
+              },
+              {
+                "id": "D",
+                "text": "Use no adjustment, because unusual features cannot be adjusted"
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The passage says the cost-based method estimates the value of a feature based on actual cost to construct or add it, and it is useful when a buyer would logically make the adjustment that way. That is the better fit for an unusual feature when market evidence is limited.",
+            "citations": [
+              {
+                "passage_id": "p-55cf69903cde4b2c"
+              }
+            ]
+          },
+          {
+            "id": "q7",
+            "text": "A real estate professional is selecting comparables for a CMA. Which property characteristic is explicitly listed as a filter that helps identify the best comparables?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "The seller's motivation to move quickly"
+              },
+              {
+                "id": "B",
+                "text": "The buyer's financing terms"
+              },
+              {
+                "id": "C",
+                "text": "The property's tax assessment history"
+              },
+              {
+                "id": "D",
+                "text": "The property's style and age"
+              }
+            ],
+            "correct_choice_id": "D",
+            "explanation": "The passage lists style and age among the filters used to sort and choose comparables. The other options are not listed as comparable-selection filters in the provided text.",
+            "citations": [
+              {
+                "passage_id": "p-aac74b8c475ca261"
+              },
+              {
+                "passage_id": "p-35f8968794b627a3"
+              }
+            ]
+          },
+          {
+            "id": "q8",
+            "text": "A property has a busy street location and delayed maintenance. Which statement best reflects how those factors should affect comparable selection or adjustment?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "They are negatives and condition factors that may require price adjustment when comparing to a cleaner subject"
+              },
+              {
+                "id": "B",
+                "text": "They are irrelevant if the property sold recently"
+              },
+              {
+                "id": "C",
+                "text": "They matter only in the cost approach, not in market comparisons"
+              },
+              {
+                "id": "D",
+                "text": "They cannot be considered because only square footage may be compared"
+              }
+            ],
+            "correct_choice_id": "A",
+            "explanation": "The passages identify busy street as a negative and delayed maintenance as a condition issue. Both are factors that affect comparable selection and can require adjustment when a comparable differs from the subject.",
+            "citations": [
+              {
+                "passage_id": "p-d160da4b162856b7"
+              },
+              {
+                "passage_id": "p-55cf69903cde4b2c"
+              }
+            ]
+          },
+          {
+            "id": "q9",
+            "text": "An appraiser is deciding between reproduction cost and replacement cost. Why is reproduction cost preferred whenever possible in the cost approach?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "It eliminates the need to estimate depreciation"
+              },
+              {
+                "id": "B",
+                "text": "It guarantees market value will equal construction cost"
+              },
+              {
+                "id": "C",
+                "text": "It facilitates the calculation of depreciation on the structure"
+              },
+              {
+                "id": "D",
+                "text": "It is used only for older buildings with heavy depreciation"
+              }
+            ],
+            "correct_choice_id": "C",
+            "explanation": "The passage states that reproduction cost is preferable whenever possible because it facilitates the calculation of depreciation on a structure. That is the reasoning for preferring it.",
+            "citations": [
+              {
+                "passage_id": "p-3e7ce7c0c8b4e97c"
+              }
+            ]
+          },
+          {
+            "id": "q10",
+            "text": "A property manager wants to estimate a property's value from income rather than from sales or construction cost. Which step comes first in the income capitalization method described in the passage?",
+            "choices": [
+              {
+                "id": "A",
+                "text": "Deduct depreciation from total current cost"
+              },
+              {
+                "id": "B",
+                "text": "Estimate annual net operating income from the subject property"
+              },
+              {
+                "id": "C",
+                "text": "Identify the property's school district and neighborhood"
+              },
+              {
+                "id": "D",
+                "text": "Apply dollar adjustments to comparable sales"
+              }
+            ],
+            "correct_choice_id": "B",
+            "explanation": "The passage states that the income capitalization method consists of estimating annual net operating income from the subject property first. That is the starting point before later capitalization steps.",
+            "citations": [
+              {
+                "passage_id": "p-d1e8183c8237e38e"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "http_status": 200,
+      "elapsed_ms": 7486,
+      "model": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 7870,
+        "completion_tokens": 1463,
+        "total_tokens": 9333,
+        "cost": 0.012486
+      },
+      "sources": [],
+      "provider_error": null,
+      "provider_response": {
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "usage": {
+          "prompt_tokens": 7870,
+          "completion_tokens": 1463,
+          "total_tokens": 9333,
+          "cost": 0.012486
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "{\"approved\":false,\"sources\":[{\"source_id\":\"s-f0203930fab04661\",\"publisher\":\"McKissock\",\"authority\":\"industry\",\"suitability_note\":\"Suitable industry training material for basic appraisal concepts such as sales comparison, cost approach, and income capitalization. Not a government/statistical source, but directly relevant to the topic.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-a0c96a2262dd523d\",\"publisher\":\"National Association of Realtors\",\"authority\":\"industry\",\"suitability_note\":\"Suitable industry guidance for asking-price considerations and market analysis in residential real estate. Relevant to the topic, though not an authoritative valuation standard.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-fe250c3159a2184a\",\"publisher\":\"Appraisal Institute\",\"authority\":\"industry\",\"suitability_note\":\"Suitable appraisal education source for valuation procedures and the cost approach. Relevant and credible industry material.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-63d501b5efe9c96e\",\"publisher\":\"Memphis Area Association of Realtors\",\"authority\":\"industry\",\"suitability_note\":\"Suitable practitioner training material for CMA/comparable selection and adjustment methods. Relevant to real estate pricing, though instructional rather than authoritative regulation.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null},{\"source_id\":\"s-ae4afe211f0a1938\",\"publisher\":\"California Department of Real Estate\",\"authority\":\"government\",\"suitability_note\":\"Suitable government educational material on appraisal and valuation principles. Relevant and credible for general valuation concepts.\",\"geography\":null,\"segment\":null,\"metric\":null,\"reporting_period\":null}],\"questions\":[{\"question_id\":\"q1\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Select the explicitly stated valuation principle that underlies the sales comparison approach; the passage directly names substitution.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q2\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Recall the directly stated rule that adjustments are made to comparables, not the subject, because the comparables are the known data and the subject value is the unknown.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q3\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Identify the directly stated reason the sales comparison approach fits active markets: its current data reflect present market realities.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q4\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Recall the stated limitation of an older comparable sale: sales too far in the past may not reflect appreciation or recent market changes.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q5\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Select the directly stated conclusion about when the cost approach is used: recently built properties with known costs, and special-purpose buildings lacking comparable sales or income data.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q6\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Choose the directly stated adjustment method for a feature whose value is based on actual construction or addition cost when market evidence is limited.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q7\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Identify the characteristic explicitly listed among comparable-selection filters: style and age are named in the source.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q8\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"interpret\",\"reasoning_requirement\":\"Combine the listed negative/condition factors with the rule that differences between comparable and subject require adjustment, then conclude that a busy street and delayed maintenance may lower value or require adjustment versus a cleaner, better-maintained subject.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q9\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Recall the explicit reason reproduction cost is preferred when possible: it helps calculate depreciation on the structure.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true},{\"question_id\":\"q10\",\"supported\":true,\"single_answer\":true,\"distinct_learning_point\":true,\"easy_english\":true,\"suitable_source\":true,\"reasoning_type\":\"identify\",\"reasoning_requirement\":\"Recall the first step named in the income capitalization method: estimate annual net operating income from the subject property.\",\"matches_difficulty\":false,\"matches_context\":true,\"scope_consistent\":true}]}",
+              "refusal": null
+            }
+          }
+        ]
+      },
+      "structured_output": {
+        "approved": false,
+        "sources": [
+          {
+            "source_id": "s-f0203930fab04661",
+            "publisher": "McKissock",
+            "authority": "industry",
+            "suitability_note": "Suitable industry training material for basic appraisal concepts such as sales comparison, cost approach, and income capitalization. Not a government/statistical source, but directly relevant to the topic.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-a0c96a2262dd523d",
+            "publisher": "National Association of Realtors",
+            "authority": "industry",
+            "suitability_note": "Suitable industry guidance for asking-price considerations and market analysis in residential real estate. Relevant to the topic, though not an authoritative valuation standard.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-fe250c3159a2184a",
+            "publisher": "Appraisal Institute",
+            "authority": "industry",
+            "suitability_note": "Suitable appraisal education source for valuation procedures and the cost approach. Relevant and credible industry material.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-63d501b5efe9c96e",
+            "publisher": "Memphis Area Association of Realtors",
+            "authority": "industry",
+            "suitability_note": "Suitable practitioner training material for CMA/comparable selection and adjustment methods. Relevant to real estate pricing, though instructional rather than authoritative regulation.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          },
+          {
+            "source_id": "s-ae4afe211f0a1938",
+            "publisher": "California Department of Real Estate",
+            "authority": "government",
+            "suitability_note": "Suitable government educational material on appraisal and valuation principles. Relevant and credible for general valuation concepts.",
+            "geography": null,
+            "segment": null,
+            "metric": null,
+            "reporting_period": null
+          }
+        ],
+        "questions": [
+          {
+            "question_id": "q1",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Select the explicitly stated valuation principle that underlies the sales comparison approach; the passage directly names substitution.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q2",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Recall the directly stated rule that adjustments are made to comparables, not the subject, because the comparables are the known data and the subject value is the unknown.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q3",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Identify the directly stated reason the sales comparison approach fits active markets: its current data reflect present market realities.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q4",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Recall the stated limitation of an older comparable sale: sales too far in the past may not reflect appreciation or recent market changes.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q5",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Select the directly stated conclusion about when the cost approach is used: recently built properties with known costs, and special-purpose buildings lacking comparable sales or income data.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q6",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Choose the directly stated adjustment method for a feature whose value is based on actual construction or addition cost when market evidence is limited.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q7",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Identify the characteristic explicitly listed among comparable-selection filters: style and age are named in the source.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q8",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "interpret",
+            "reasoning_requirement": "Combine the listed negative/condition factors with the rule that differences between comparable and subject require adjustment, then conclude that a busy street and delayed maintenance may lower value or require adjustment versus a cleaner, better-maintained subject.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q9",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Recall the explicit reason reproduction cost is preferred when possible: it helps calculate depreciation on the structure.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          },
+          {
+            "question_id": "q10",
+            "supported": true,
+            "single_answer": true,
+            "distinct_learning_point": true,
+            "easy_english": true,
+            "suitable_source": true,
+            "reasoning_type": "identify",
+            "reasoning_requirement": "Recall the first step named in the income capitalization method: estimate annual net operating income from the subject property.",
+            "matches_difficulty": false,
+            "matches_context": true,
+            "scope_consistent": true
+          }
+        ]
+      }
+    }
+  ],
+  "response": {
+    "outcome": "evidence_shortfall",
+    "message": "The evidence could not support a complete Quiz within this attempt. Narrow the Topic or period before trying again.",
+    "validation_check": null,
+    "clarification_field": null,
+    "metadata": {
+      "generated_at": "2026-12-04T02:53:47.489879Z",
+      "elapsed_ms": 28927,
+      "deadline_seconds": 90.0,
+      "search_engine": "exa",
+      "calls": [
+        {
+          "stage": "scope",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 700,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 2529,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 288,
+            "completion_tokens": 102,
+            "total_tokens": 390,
+            "cost": 0.000675
+          }
+        },
+        {
+          "stage": "research",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 1500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 7712,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 2388,
+            "completion_tokens": 1106,
+            "total_tokens": 3494,
+            "cost": 0.013768
+          }
+        },
+        {
+          "stage": "generation",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 6500,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 11193,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 3847,
+            "completion_tokens": 1854,
+            "total_tokens": 5701,
+            "cost": 0.01122825
+          }
+        },
+        {
+          "stage": "review",
+          "requested_model": "openai/gpt-5.4-mini",
+          "actual_model": "openai/gpt-5.4-mini",
+          "provider": "OpenAI",
+          "max_tokens": 4000,
+          "temperature": null,
+          "reasoning_effort": "low",
+          "elapsed_ms": 7487,
+          "status": "complete",
+          "usage": {
+            "prompt_tokens": 7870,
+            "completion_tokens": 1463,
+            "total_tokens": 9333,
+            "cost": 0.012486
+          }
+        }
+      ],
+      "review_notice": "Model review is fallible and does not guarantee correctness."
+    }
+  },
+  "code_snapshot": {
+    "base_commit": "96088586628316cb673a791e492a6f69d2bf9b8b",
+    "working_tree_files_sha256": {
+      "backend/models.py": "c6f9563526ab0f66b20de79528ab095c6135d1c3216455d83bf5cc7280265c0b",
+      "backend/pipeline.py": "def6803c148d93210344cd629c4f699bbd507502d6eca70bbe6078661090e04b"
+    }
+  }
+}

@@ -648,3 +648,35 @@ async def test_current_period_phrases_keep_the_publication_date_gate(
     research_context = json.loads(calls[1]["messages"][1]["content"])["context"]
     assert research_context["temporal_scope"] == "current"
     assert len(calls) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "difficulty,reasoning_type",
+    [("medium", "identify"), ("hard", "interpret"), ("easy", "apply")],
+)
+async def test_reasoning_type_must_match_even_when_review_claims_a_match(
+    monkeypatch, difficulty, reasoning_type
+):
+    def mutate(body, result):
+        if (
+            body.get("response_format", {}).get("json_schema", {}).get("name")
+            == "review"
+        ):
+            message = result["choices"][0]["message"]
+            review = json.loads(message["content"])
+            for question in review["questions"]:
+                question["matches_difficulty"] = True
+                question["reasoning_type"] = reasoning_type
+                question["reasoning_requirement"] = (
+                    "The Learner only identifies a fact stated directly in the passage."
+                )
+            message["content"] = json.dumps(review)
+
+    response, _ = await generate_with_fixture(
+        monkeypatch, mutate, payload={"difficulty": difficulty}
+    )
+    assert response.status_code == 422
+    assert response.json()["outcome"] == "evidence_shortfall"
+    assert response.json()["validation_check"] == "review_rejected"
+    assert "quiz" not in response.json()

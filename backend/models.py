@@ -146,6 +146,8 @@ class QuestionReview(Contract):
     distinct_learning_point: bool
     easy_english: bool
     suitable_source: bool
+    reasoning_type: Literal["identify", "interpret", "apply"]
+    reasoning_requirement: Annotated[str, Field(min_length=12, max_length=400)]
     matches_difficulty: bool
     matches_context: bool
     scope_consistent: bool
